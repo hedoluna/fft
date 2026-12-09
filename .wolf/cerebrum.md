@@ -56,3 +56,11 @@
 - **YIN CMND is now textbook (de Cheveigne & Kawahara 2002)**: diff function computes tau from 1; cmnd = d*tau/sum(d(1..tau)). Search still starts at minPeriod (=sr/MAX_FREQUENCY); applyHarmonicSieve and findBestTau keep minPeriod bounds. YIN mean error on the complex-tone suite is now ~0.9% with a uniform sub-1% low bias (tau*weight tilts minima to longer periods); pre-fix deviant normalization measured ~0.83%.
 - **PitchDetectionUtilsTest: YIN pure-tone tolerance is RELATIVE (1.5%)**, spectral keeps absolute 5 Hz. Don't merge the two semantics.
 - **Silence in YIN yields cmnd=NaN** (0/0) which findBestTau rejects (NaN < min is false) -> unvoiced result; do not add a runningSum==0 guard that changes this.
+- [2026-12] Full session reconstruction + lessons: docs/implementation/SESSION_RECONSTRUCTION_DEC2026.md — read it before optimization/CI/coverage work.
+- [2026-12] Toolchain on this machine: C:\dev\tools\mvn.bat wraps Temurin 17 + Maven 3.9.16 (not on PATH). Bash prefix binary is rtk, not tk.
+- [2026-12] GitHub workflows are disabled_manually (bug-025): no remote CI exists; mvn verify locally is the only gate. Never claim CI green from the badge — check workflow state via API.
+- [2026-12] JaCoCo excludes must live at plugin level (agent+report+check same list); demos excluded, LINE>=0.90 BRANCH>=0.80 measured honestly.
+- [2026-12] Timing tests: best-of-batches only, never single-shot nanoTime comparisons (structurally flaky).
+- [2026-12] Optimized FFT chain 8..65536: each size = 2×previous + twiddle combine via transformToInterleaved; coped pattern/template files FFTOptimized4096(+Test); grep output for leftover literals (fftoptimized64 characteristic bug).
+- [2026-12] JMH headline: 3-4x up to 32768, 1.57x at 65536 (cache/strided ceiling — do not extend beyond 65536 without measuring).
+- [2026-12] Demos must delegate to PitchDetectionUtils (bug-021 divergence); degenerate inputs (n=1 windows, nulls) are the recurring bug class (bug-022/024).

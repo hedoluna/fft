@@ -57,6 +57,7 @@ This index organizes all documentation in the FFT library for easy navigation. D
 |----------|---------|--------|
 | [P0_IMPLEMENTATION_SUMMARY.md](docs/implementation/P0_IMPLEMENTATION_SUMMARY.md) | P0 work (JMH, framework removal) | ✅ Complete |
 | [P1_IMPLEMENTATION_SUMMARY.md](docs/implementation/P1_IMPLEMENTATION_SUMMARY.md) | P1 work (profiling, validation) | ✅ Complete |
+| [SESSION_RECONSTRUCTION_DEC2026.md](docs/implementation/SESSION_RECONSTRUCTION_DEC2026.md) | Dec 2026 session: fixes bug-001…025, FFT chain 32–65536, JMH results, lessons learned | ✅ Complete |
 
 ---
 
@@ -163,7 +164,7 @@ See [docs/archive/README.md](docs/archive/README.md) for complete archive index.
 **Current State** (April 28, 2026):
 - **Root Directory**: 6 .md files
 - **docs/performance/**: 8 files
-- **docs/implementation/**: 2 files
+- **docs/implementation/**: 3 files
 - **docs/testing/**: 3 files
 - **docs/demos/**: 6 files
 - **docs/quality/**: 1 file
@@ -172,7 +173,7 @@ See [docs/archive/README.md](docs/archive/README.md) for complete archive index.
 **Breakdown by Location**:
 - **Root**: 6 (README, USER_GUIDE, CLAUDE, CONTRIBUTING, INDEX, REFACTORING_SUMMARY)
 - **docs/performance/**: 8 (APR2026_HANDOFF, BASELINE, CONSENSUS, FASE2_LESSONS, FASE2_REPORT, OPTIMIZATION_SUMMARY, PHASE3_BUTTERFLY, PROFILING)
-- **docs/implementation/**: 2 (P0_SUMMARY, P1_SUMMARY)
+- **docs/implementation/**: 3 (P0_SUMMARY, P1_SUMMARY, SESSION_RECONSTRUCTION_DEC2026)
 - **docs/testing/**: 3 (JMH_GUIDE, VALIDATION, PITCH_ANALYSIS)
 - **docs/demos/**: 6 (DEMO_DOCS, HOWTO_SONG, SONG_DB_GUIDE, SONG_LESSONS, DEMO_TESTING, FFT_LIBRARY)
 - **docs/archive/**: 25 files organized in completed/, historical/, fase2/
