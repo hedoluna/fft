@@ -52,3 +52,7 @@
 - **discoverImplementations() now returns equal-valued unmodifiable snapshots** - reference identity is NOT a stable contract; DiscoveredImplementation has no equals(), but cached instances are shared so list equals holds.
 - **Spectral confidence semantics (PitchDetectionResult from detectPitchSpectral)**: [0,1) = in-band energy fraction within +-2 bins of peak; YIN confidence = 1 - cmnd/YIN_THRESHOLD (+0.2 bonus). Both amplitude-invariant now.
 - **generateTestSignal(int,String) renamed to generateTypedSignal** - update any new code accordingly.
+
+- **YIN CMND is now textbook (de Cheveigne & Kawahara 2002)**: diff function computes tau from 1; cmnd = d*tau/sum(d(1..tau)). Search still starts at minPeriod (=sr/MAX_FREQUENCY); applyHarmonicSieve and findBestTau keep minPeriod bounds. YIN mean error on the complex-tone suite is now ~0.9% with a uniform sub-1% low bias (tau*weight tilts minima to longer periods); pre-fix deviant normalization measured ~0.83%.
+- **PitchDetectionUtilsTest: YIN pure-tone tolerance is RELATIVE (1.5%)**, spectral keeps absolute 5 Hz. Don't merge the two semantics.
+- **Silence in YIN yields cmnd=NaN** (0/0) which findBestTau rejects (NaN < min is false) -> unvoiced result; do not add a runningSum==0 guard that changes this.

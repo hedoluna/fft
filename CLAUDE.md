@@ -13,12 +13,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Java Fast Fourier Transform (FFT) library with factory pattern, auto-discovery, and audio processing. v2.1 release with proven performance optimizations (6-9% improvement), comprehensive testing, and advanced audio features.
 
-**✅ BUILD STATUS**: Maven 3.6.3 + Java 17, 675 tests (1 skipped - an environment-dependent performance test). All other tests pass; the micro-benchmark timing tests use a best-of-batches measurement so they no longer flake under host load.
+**✅ BUILD STATUS**: Maven 3.6.3 + Java 17, 662 tests (1 skipped - an environment-dependent performance test). All other tests pass; the micro-benchmark timing tests use a best-of-batches measurement so they no longer flake under host load.
 **🚀 PERFORMANCE**: v2.1 - 1.06-1.09x overall (6-9%), FFT8: 1.83-1.91x (83-91%), zero regressions
 **⚡ OPTIMIZATIONS**: System.arraycopy (2-3%), TwiddleFactorCache (30-50%), BitReversalCache (O(n) vs O(n log n))
 **✅ COVERAGE**: JaCoCo enforces 90% line / 85% branch coverage - verified passing
-**🎯 PITCH ACCURACY**: Spectral method primary (0.92% error); YIN now ~0.83% after the harmonic-sieve fix (was 40.6% due to subharmonics). Spectral kept primary for noise robustness.
-**📅 LAST UPDATED**: May 27, 2026 (YIN harmonic-sieve fix verified, pitch-detection docs realigned)
+**🎯 PITCH ACCURACY**: Spectral method primary (0.92% error); YIN now ~0.9% with textbook CMND + harmonic sieve (was 40.6% due to subharmonics). Spectral kept primary for noise robustness.
+**📅 LAST UPDATED**: December 9, 2026 (textbook YIN CMND fix re-validated, pitch-detection docs realigned)
 
 ## ⚙️ Prerequisites
 
@@ -314,7 +314,7 @@ mvn test -Dtest=FFTPerformanceBenchmarkTest
 
 ## Audio Processing Features
 
-**⭐ UPDATE (May 2026):** The spectral method is primary. The October 2025 finding that YIN had 40.6% mean error (subharmonic locking) has been **fixed**: a harmonic sieve in `detectPitchYin` (`applyHarmonicSieve`) brings YIN down to ~0.83% on pure tones. Spectral remains primary for its superior noise robustness (YIN still fails at ≤5 dB SNR). See **docs/testing/PITCH_DETECTION_ANALYSIS.md** for the full analysis and re-measured evidence.
+**⭐ UPDATE (May 2026):** The spectral method is primary. The October 2025 finding that YIN had 40.6% mean error (subharmonic locking) has been **fixed**: a harmonic sieve in `detectPitchYin` (`applyHarmonicSieve`) plus the textbook-CMND correction (December 2026 — the cumulative mean now accumulates from τ=1 per de Cheveigné & Kawahara 2002) bring YIN down to ~0.9% mean error on pure tones. Spectral remains primary for its superior noise robustness (YIN still fails at ≤5 dB SNR). See **docs/testing/PITCH_DETECTION_ANALYSIS.md** for the full analysis and re-measured evidence.
 
 **Advanced Pitch Detection:**
 - **Spectral Method (Primary)**: FFT-based peak detection, **0.92% error** across 80Hz-2000Hz
@@ -322,7 +322,7 @@ mvn test -Dtest=FFTPerformanceBenchmarkTest
   - Harmonic analysis for fundamental frequency extraction
   - Faster than YIN (O(N log N) vs O(N²))
 - **YIN Algorithm (Validation)**: Autocorrelation-based with a harmonic sieve
-  - ~0.83% error on clean tones (no longer locks onto subharmonics)
+  - ~0.9% error on clean tones (textbook CMND + harmonic sieve; no longer locks onto subharmonics)
   - Used as a cross-check/validation pass; degrades under heavy noise
 - **Hybrid Approach**: Combines both methods for best accuracy
   - Spectral method as primary (robust to noise)

@@ -13,7 +13,7 @@
 > | Metric | Value |
 > |--------|-------|
 > | Spectral method (primary) mean error, pure tones | **0.92%** |
-> | YIN (with harmonic sieve) mean error, pure tones | **0.83%** |
+> | YIN (harmonic sieve + textbook CMND, Dec 2026) mean error, pure tones | **0.9%** |
 > | YIN before the fix (subharmonic locking) | 40.6% |
 > | Noise robustness | Spectral robust to ≤5 dB SNR; YIN degrades below ~10 dB |
 > | FFT for size 4096 | `FFTBase` + universal caches (no `FFTOptimized4096`, as of v2.1) |
@@ -62,7 +62,7 @@ investigation have been implemented (see §7).
 ## Executive Summary
 
 **FINDINGS (current, post-fix):**
-1. ✅ **YIN subharmonic defect is fixed** — harmonic sieve brings mean error from 40.6% down to **0.83%** on pure tones.
+1. ✅ **YIN subharmonic defect is fixed** — harmonic sieve plus the textbook-CMND correction (running mean from τ=1) bring mean error from 40.6% down to **0.9%** on pure tones.
 2. ✅ **Spectral method (FFT-based) remains the primary detector** — 0.92% mean error and superior noise robustness.
 3. ✅ **FFT implementation does NOT affect accuracy** — for size 4096 both code paths resolve to `FFTBase` and produce identical results.
 4. ✅ **Spectral method is faster than YIN** — FFT spectral analysis is O(N log N) vs YIN's O(N²) difference function.

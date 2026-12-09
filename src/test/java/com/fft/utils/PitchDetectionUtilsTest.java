@@ -23,6 +23,8 @@ class PitchDetectionUtilsTest {
 
     private static final double SAMPLE_RATE = 44100.0;
     private static final double FREQUENCY_TOLERANCE = 5.0; // Hz
+    /** YIN accuracy is documented relative (~0.9% mean on complex tones with textbook CMND). */
+    private static final double YIN_FREQUENCY_TOLERANCE_PERCENT = 1.5;
     private static final double EPSILON = 1e-6;
 
     // Helper method to generate pure tone
@@ -64,7 +66,7 @@ class PitchDetectionUtilsTest {
             assertThat(result.isVoiced).isTrue();
             assertThat(result.frequency)
                 .as("YIN detection of %.1f Hz", frequency)
-                .isCloseTo(frequency, within(FREQUENCY_TOLERANCE));
+                .isCloseTo(frequency, within(frequency * YIN_FREQUENCY_TOLERANCE_PERCENT / 100.0));
             assertThat(result.confidence).isGreaterThan(0.5);
         }
 

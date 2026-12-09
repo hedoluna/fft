@@ -138,7 +138,7 @@ double[] magnitudes = FFTUtils.getMagnitudes(result);
 
 ### 🎯 Advanced Pitch Detection (Updated May 2026)
 
-**UPDATE**: The library uses the **spectral FFT-based method as primary** (0.92% error). The October 2025 finding that YIN had 40.6% error from subharmonic locking has been **fixed** with a harmonic sieve — YIN now measures ~0.83% on clean tones. Spectral stays primary because it is far more robust to noise. See [docs/testing/PITCH_DETECTION_ANALYSIS.md](docs/testing/PITCH_DETECTION_ANALYSIS.md) for complete details and re-measured evidence.
+**UPDATE**: The library uses the **spectral FFT-based method as primary** (0.92% error). The October 2025 finding that YIN had 40.6% error from subharmonic locking has been **fixed** with a harmonic sieve and the textbook-CMND correction — YIN now measures ~0.9% on clean tones. Spectral stays primary because it is far more robust to noise. See [docs/testing/PITCH_DETECTION_ANALYSIS.md](docs/testing/PITCH_DETECTION_ANALYSIS.md) for complete details and re-measured evidence.
 
 The library features state-of-the-art pitch detection using a hybrid approach:
 

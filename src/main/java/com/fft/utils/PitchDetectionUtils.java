@@ -146,21 +146,25 @@ public class PitchDetectionUtils {
             return new PitchResult(0.0, 0.0, false);
         }
 
-        // Calculate difference function with optimization
+        // Difference function for tau in [1, maxPeriod): the CMND denominator
+        // needs d(tau) from tau=1 (textbook YIN) even though the search starts
+        // at minPeriod
         double[] yinBuffer = new double[maxPeriod];
-        calculateOptimizedDifferenceFunction(processedSamples, yinBuffer, minPeriod, maxPeriod);
+        calculateOptimizedDifferenceFunction(processedSamples, yinBuffer, 1, maxPeriod);
 
-        // Calculate cumulative mean normalized difference
+        // Cumulative mean normalized difference (textbook YIN, de Cheveigné &
+        // Kawahara 2002): d'(tau) = d(tau) * tau / sum(d(1..tau)). The running
+        // sum starts at tau=1 so YIN_THRESHOLD semantics match the standard.
         double[] cmnd = new double[maxPeriod];
         cmnd[0] = 1.0;
         double runningSum = 0.0;
 
-        for (int tau = minPeriod; tau < maxPeriod; tau++) {
+        for (int tau = 1; tau < maxPeriod; tau++) {
             runningSum += yinBuffer[tau];
-            cmnd[tau] = yinBuffer[tau] / ((1.0 / tau) * runningSum);
+            cmnd[tau] = yinBuffer[tau] * tau / runningSum;
         }
 
-        // Find minimum with adaptive threshold and early stopping
+        // Find minimum below the YIN threshold
         int bestTau = findBestTau(cmnd, minPeriod, maxPeriod);
 
         if (bestTau == -1) {
