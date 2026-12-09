@@ -22,7 +22,7 @@ Enhanced and refactored in 2025 with modern Java patterns, comprehensive testing
 - **🧪 Comprehensive Testing**: large JUnit suite covering correctness, factory behavior, demos, performance checks, and regression scenarios
 - **🎵 Audio Processing**: Real-time pitch detection (0.92% error), song recognition using Parsons code, chord detection
 - **📦 Minimal Dependencies**: Core depends only on the SLF4J API (logging); audio demos use `javax.sound` from the JDK
-- **🔧 Maven Build**: Modern build system with JaCoCo coverage reporting (90% line, 85% branch coverage targets)
+- **🔧 Maven Build**: Modern build system with JaCoCo coverage gate at `verify` (≥90% line, ≥80% branch on library code)
 - **🆓 Public Domain**: Completely free for any use, commercial or academic
 
 ## 📦 Package Structure
@@ -268,7 +268,7 @@ The current optimization strategy is conservative:
 - **Property-Based Testing**: Mathematical properties (Parseval's theorem, energy conservation)
 - **Performance Regression Testing**: Automated detection of performance degradation
 - **Audio Processing Tests**: Pitch detection accuracy and song recognition validation
-- **JaCoCo Integration**: 90% line coverage, 85% branch coverage targets
+- **JaCoCo Integration**: enforced at `verify` — ≥90% line, ≥80% branch coverage on library code (demo package excluded from the gate)
 
 ### Quality Gates
 - **SpotBugs Analysis**: Static code analysis for bug detection

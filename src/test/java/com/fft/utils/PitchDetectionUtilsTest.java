@@ -548,18 +548,24 @@ class PitchDetectionUtilsTest {
         void shouldCacheIdenticalSignals() {
             double[] signal = generatePureTone(440.0, 0.5, 0.8);
 
+            // Warm up the JIT on a different signal so both measurements below
+            // are steady-state (single-shot nanoTime comparisons flake under load).
+            PitchDetectionUtils.detectPitchHybrid(generatePureTone(330.0, 0.5, 0.8), SAMPLE_RATE);
+
+            // Cold call on a new signal: full computation, then cached.
             long start1 = System.nanoTime();
             PitchDetectionUtils.detectPitchHybrid(signal, SAMPLE_RATE);
-            long time1 = System.nanoTime() - start1;
+            long coldNanos = System.nanoTime() - start1;
 
-            // Second call should be faster due to caching
-            long start2 = System.nanoTime();
-            PitchDetectionUtils.detectPitchHybrid(signal, SAMPLE_RATE);
-            long time2 = System.nanoTime() - start2;
+            // Best of many warm calls (cache hits): must not be slower than cold.
+            long bestWarmNanos = Long.MAX_VALUE;
+            for (int i = 0; i < 20; i++) {
+                long start = System.nanoTime();
+                PitchDetectionUtils.detectPitchHybrid(signal, SAMPLE_RATE);
+                bestWarmNanos = Math.min(bestWarmNanos, System.nanoTime() - start);
+            }
 
-            // Cache hit should be significantly faster (though not guaranteed on all systems)
-            // At minimum, it should not be slower
-            assertThat(time2).isLessThanOrEqualTo(time1);
+            assertThat(bestWarmNanos).isLessThanOrEqualTo(coldNanos);
         }
 
         @Test
