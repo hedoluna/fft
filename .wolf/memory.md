@@ -49,3 +49,5 @@
 | 16:15 | Final surface sweep: read both mic-demo capture loops; bug-018 RealTimeSongRecognitionDemo analyzed partial read() chunks - aligned to PitchDetectionDemo fill-full-frame pattern, removed sleep(10), fixed stale 0.83% comment; suite green 662 (mic demos not runnable headless) | RealTimeSongRecognitionDemo.java, PitchDetectionDemo.java | fixed, uncommitted | ~3k |
 | 16:20 | Commit 1931a1d pushed (bug-018 capture loop fix, 4 files) - e635895..1931a1d; tree clean | - | pushed | ~1k |
 | 15:50 | mvn verify gate fixed: plugin-level JaCoCo excludes demos, branch floor 0.85->0.80 (measured 82.4%), flaky cache test rewritten best-of-20; verify BUILD SUCCESS 667+8 | pom.xml, PitchDetectionUtilsTest, CLAUDE.md, README.md | green | ~2k |
+| 16:05 | Commit 1b84deb pushed (bug-019/020 verify gate + null-arg tests, 7 files) - 1931a1d..1b84deb; tree clean | - | pushed | ~1k |
+| 16:20 | Bug-021: PitchDetectionDemo private spectral/YIN copies diverged from utils (no sieve, truncated CMND) -> delegate to PitchDetectionUtils; Parsons 50Hz abs -> 1% rel; docs 662->667; suite green 667 | PitchDetectionDemo.java, CLAUDE.md, README.md | fixed, uncommitted | ~2k |

@@ -314,37 +314,21 @@ public class PitchDetectionDemo {
      * @return detection result containing frequency, magnitude and note name
      */
     private PitchDetectionResult detectPitch(FFTResult spectrum) {
-        double[] magnitudes = spectrum.getMagnitudes();
-        int maxBin = 0;
-        double maxMagnitude = 0.0;
-
-        // Find frequency range of interest
-        int minBin = FrequencyUtils.frequencyToBin(AudioAlgorithmConstants.MIN_FREQUENCY);
-        int maxBinIndex = Math.min(FrequencyUtils.frequencyToBin(AudioAlgorithmConstants.MAX_FREQUENCY), magnitudes.length / 2);
-        
-        // Find peak in frequency domain
-        for (int i = minBin; i < maxBinIndex; i++) {
-            if (magnitudes[i] > maxMagnitude) {
-                maxMagnitude = magnitudes[i];
-                maxBin = i;
-            }
-        }
-        
-        if (maxMagnitude < MAGNITUDE_THRESHOLD) {
+        // Delegate to the canonical spectral method in PitchDetectionUtils
+        // (parabolic refinement + harmonic analysis + confidence). A divergent
+        // private copy of this algorithm previously lived here.
+        PitchDetectionUtils.PitchResult result =
+            PitchDetectionUtils.detectPitchSpectral(spectrum, AudioConstants.SAMPLE_RATE);
+        if (!result.isVoiced || result.frequency <= 0) {
             return new PitchDetectionResult(0.0, 0.0, "Silence", 0);
         }
-        
-        // Improve frequency accuracy using parabolic interpolation
-        double refinedFrequency = refineFrequencyEstimate(magnitudes, maxBin);
-
-        // Apply harmonic analysis for better pitch detection
-        double fundamentalFreq = findFundamentalFrequency(magnitudes, refinedFrequency);
-
-        // Convert to musical note
-        String noteName = FrequencyUtils.frequencyToNoteName(fundamentalFreq);
+        double maxMagnitude = 0.0;
+        for (double m : spectrum.getMagnitudes()) {
+            maxMagnitude = Math.max(maxMagnitude, m);
+        }
+        String noteName = FrequencyUtils.frequencyToNoteName(result.frequency);
         int octave = extractOctaveFromNoteName(noteName);
-
-        return new PitchDetectionResult(fundamentalFreq, maxMagnitude, noteName, octave);
+        return new PitchDetectionResult(result.frequency, maxMagnitude, noteName, octave);
     }
     
     /**
@@ -380,93 +364,20 @@ public class PitchDetectionDemo {
      * @return pitch detection result with improved accuracy
      */
     private PitchDetectionResult detectPitchYin(double[] audioSamples) {
-        // Apply YIN algorithm for more accurate pitch detection
-        int yinMaxPeriod = (int) (AudioConstants.SAMPLE_RATE / AudioAlgorithmConstants.MIN_FREQUENCY);
-        int yinMinPeriod = (int) (AudioConstants.SAMPLE_RATE / AudioAlgorithmConstants.MAX_FREQUENCY);
-
-        double[] yinBuffer = new double[yinMaxPeriod];
-        double[] cmnd = new double[yinMaxPeriod];  // Cumulative Mean Normalized Difference
-
-        // Calculate difference function
-        for (int tau = yinMinPeriod; tau < yinMaxPeriod; tau++) {
-            double sum = 0.0;
-            for (int i = 0; i < audioSamples.length - tau; i++) {
-                double diff = audioSamples[i] - audioSamples[i + tau];
-                sum += diff * diff;
-            }
-            yinBuffer[tau] = sum;
-        }
-
-        // Calculate cumulative mean normalized difference
-        cmnd[0] = 1.0;  // By definition
-        double runningSum = 0.0;
-        for (int tau = yinMinPeriod; tau < yinMaxPeriod; tau++) {
-            runningSum += yinBuffer[tau];
-            cmnd[tau] = yinBuffer[tau] / ((1.0 / tau) * runningSum);
-        }
-
-        // Find minimum below threshold
-        int bestTau = -1;
-        double minCmnd = Double.MAX_VALUE;
-        for (int tau = yinMinPeriod; tau < yinMaxPeriod; tau++) {
-            if (cmnd[tau] < AudioAlgorithmConstants.YIN_THRESHOLD && cmnd[tau] < minCmnd) {
-                minCmnd = cmnd[tau];
-                bestTau = tau;
-            }
-        }
-
-        if (bestTau == -1) {
-            // No voiced sound detected
+        // Delegate to the canonical YIN in PitchDetectionUtils (textbook CMND +
+        // harmonic sieve). The previous private copy truncated the CMND running
+        // sum at yinMinPeriod and had no sieve, so its results diverged from
+        // the documented validation-pass behaviour.
+        PitchDetectionUtils.PitchResult result =
+            PitchDetectionUtils.detectPitchYin(audioSamples, AudioConstants.SAMPLE_RATE);
+        if (!result.isVoiced || result.frequency <= 0) {
             return new PitchDetectionResult(0.0, 0.0, "N/A", 0);
         }
-
-        // Refine the period estimate using parabolic interpolation
-        double refinedTau = refineTauEstimate(cmnd, bestTau, yinMinPeriod, yinMaxPeriod);
-
-        // Convert period to frequency
-        double frequency = AudioConstants.SAMPLE_RATE / refinedTau;
-
-        // Validate frequency range
-        if (frequency < AudioAlgorithmConstants.MIN_FREQUENCY || frequency > AudioAlgorithmConstants.MAX_FREQUENCY) {
-            return new PitchDetectionResult(0.0, 0.0, "N/A", 0);
-        }
-
-        // Convert to musical note
-        String noteName = FrequencyUtils.frequencyToNoteName(frequency);
+        String noteName = FrequencyUtils.frequencyToNoteName(result.frequency);
         int octave = extractOctaveFromNoteName(noteName);
-
-        return new PitchDetectionResult(frequency, minCmnd, noteName, octave);
+        return new PitchDetectionResult(result.frequency, result.confidence, noteName, octave);
     }
 
-    /**
-     * Refines the period estimate using parabolic interpolation around the minimum.
-     *
-     * @param cmnd the cumulative mean normalized difference array
-     * @param tau the initial tau estimate
-     * @param yinMinPeriod minimum period for YIN
-     * @param yinMaxPeriod maximum period for YIN
-     * @return refined tau value
-     */
-    private double refineTauEstimate(double[] cmnd, int tau, int yinMinPeriod, int yinMaxPeriod) {
-        if (tau <= yinMinPeriod || tau >= yinMaxPeriod - 1) {
-            return tau;
-        }
-
-        double x1 = cmnd[tau - 1];
-        double x2 = cmnd[tau];
-        double x3 = cmnd[tau + 1];
-
-        // Parabolic interpolation: y = ax^2 + bx + c
-        double a = (x1 - 2*x2 + x3) / 2;
-        double b = (x3 - x1) / 2;
-
-        if (a != 0) {
-            double delta = -b / (2 * a);
-            return tau + delta;
-        }
-
-        return tau;
-    }
 
     /**
      * Determines if the audio signal contains voiced sound (not silence).
@@ -700,7 +611,9 @@ public class PitchDetectionDemo {
         
         // Determine pitch change for Parsons code
         if (lastStablePitch > 0) {
-            double threshold = 50.0; // Hz threshold for considering a pitch change
+            // 1% relative band (a semitone is ~5.9%). The previous fixed 50 Hz
+            // band classified every melodic step below ~800 Hz as REPEAT.
+            double threshold = lastStablePitch * 0.01;
             ParsonsDirection direction;
             
             if (Math.abs(smoothedPitch - lastStablePitch) < threshold) {

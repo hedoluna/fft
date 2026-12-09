@@ -338,6 +338,23 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-09T15:50:00Z"
+    },
+    {
+      "id": "bug-021",
+      "timestamp": "2026-12-09T16:20:00Z",
+      "error_message": "PitchDetectionDemo live path used private copies of spectral/YIN pitch detection divergent from canonical PitchDetectionUtils: private YIN truncated CMND running sum at yinMinPeriod and had no harmonic sieve; Parsons sequence used absolute 50 Hz change threshold (every melodic step below ~800 Hz classified REPEAT).",
+      "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java",
+      "root_cause": "Demo duplicated algorithms instead of delegating (backward-compat wrapper section), so session fixes to utils (textbook CMND, sieve) never reached the demo despite docs claiming spectral-primary + YIN-validation behaviour.",
+      "fix": "detectPitch(FFTResult) delegates to PitchDetectionUtils.detectPitchSpectral, detectPitchYin delegates to PitchDetectionUtils.detectPitchYin (signatures and demo result type kept; untested refineTauEstimate deleted; reflection-tested helpers refineFrequencyEstimate/findFundamentalFrequency/calculateHarmonicScore kept). Parsons threshold 50 Hz absolute -> 1% of lastStablePitch. Docs test counts 662->667. Verified: mvn clean compile test BUILD SUCCESS, 667 run 0 failures 1 skipped (mic demo runtime still not headless-runnable).",
+      "tags": [
+        "demo",
+        "pitch",
+        "yin",
+        "duplication"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T16:20:00Z"
     }
   ]
 }
