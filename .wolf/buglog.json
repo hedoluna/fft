@@ -197,6 +197,22 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-09T12:05:00Z"
+    },
+    {
+      "id": "bug-013",
+      "timestamp": "2026-12-09T12:15:00Z",
+      "error_message": "SLF4J format specifiers Python-style '{:.1f}' / '{:.0f}' in RealTimeSongRecognitionDemo logger calls: SLF4J only substitutes {}, so Hz value and confidence percent were never printed (literal '{:.1f} Hz' in output).",
+      "file": "src/main/java/com/fft/demo/RealTimeSongRecognitionDemo.java",
+      "root_cause": "Confused Python/printf formatting with SLF4J placeholder syntax (2 occurrences: note detection line 206, top-matches listing line 258).",
+      "fix": "Pre-format numbers with String.format(Locale.ROOT, ...) and pass as plain {} placeholders. Logging-only change; mvn compile green.",
+      "tags": [
+        "slf4j",
+        "logging",
+        "format"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T12:15:00Z"
     }
   ]
 }

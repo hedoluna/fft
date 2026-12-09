@@ -203,7 +203,8 @@ public class RealTimeSongRecognitionDemo {
                             lastStablePitch = medianPitch;
                             noteCount++;
 
-                            logger.info("Note detected: {} ({:.1f} Hz)", noteName, medianPitch);
+                            logger.info("Note detected: {} ({} Hz)", noteName,
+                                String.format(java.util.Locale.ROOT, "%.1f", medianPitch));
 
                             // Try recognition every N notes
                             if (noteCount >= MIN_NOTES_FOR_RECOGNITION &&
@@ -255,8 +256,10 @@ public class RealTimeSongRecognitionDemo {
         for (RecognitionResult match : matches) {
             if (match.confidence >= MIN_CONFIDENCE_TO_DISPLAY) {
                 String confidenceBar = createConfidenceBar(match.confidence);
-                logger.info("  {}. {} - {:.0f}% {}",
-                    rank++, match.songTitle, match.confidence * 100, confidenceBar);
+                logger.info("  {}. {} - {}% {}",
+                    rank++, match.songTitle,
+                    String.format(java.util.Locale.ROOT, "%.0f", match.confidence * 100),
+                    confidenceBar);
             }
         }
         logger.info("");
