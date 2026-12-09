@@ -14,7 +14,7 @@ import com.fft.factory.FFTImplementation;
  * for performance, this implementation is clear, well-documented, and works for any
  * power-of-2 input size.</p>
  * 
- * <h3>Usage Examples:</h3>
+ * <h2>Usage Examples:</h2>
  * <pre>{@code
  * FFT fft = new FFTBase();
  * double[] real = {1, 2, 3, 4, 5, 6, 7, 8};
@@ -27,7 +27,7 @@ import com.fft.factory.FFTImplementation;
  * FFTResult inverse = fft.transform(result.getRealParts(), result.getImaginaryParts(), false);
  * }</pre>
  * 
- * <h3>Algorithm Details:</h3>
+ * <h2>Algorithm Details:</h2>
  * <ul>
  * <li>Complexity: O(n log n)</li>
  * <li>Memory: O(n) additional space for computation</li>
@@ -98,9 +98,14 @@ public class FFTBase implements FFT {
      * 
      * <h4>Mathematical Definition:</h4>
      * <ul>
-     * <li>Forward: X[k] = (1/√n) * Σ(j=0 to n-1) x[j] * e^(-2πijk/n)</li>
-     * <li>Inverse: x[j] = (1/√n) * Σ(k=0 to n-1) X[k] * e^(2πijk/n)</li>
+     * <li>Forward ({@code DIRECT=true}): X[k] = (1/√n) * Σ(j=0 to n-1) x[j] * e^(+2πijk/n)</li>
+     * <li>Inverse ({@code DIRECT=false}): x[j] = (1/√n) * Σ(k=0 to n-1) X[k] * e^(-2πijk/n)</li>
      * </ul>
+     * <p>Note: the forward kernel is e^(+2πijk/n), the conjugate of the common
+     * engineering convention (e^(-2πijk/n)). Peak bins and magnitudes for real
+     * signals are unchanged; only raw bin phases are conjugated. Round-trips
+     * (forward then inverse) are exact. See the {@link FFT} interface for the
+     * full sign-convention note.</p>
      * 
      * <h4>Performance Characteristics:</h4>
      * <ul>
@@ -112,7 +117,8 @@ public class FFTBase implements FFT {
      *
      * @param inputReal array of length n (must be a power of 2) containing real parts
      * @param inputImag array of length n (must be a power of 2) containing imaginary parts
-     * @param DIRECT true for forward transform (time→frequency), false for inverse transform (frequency→time)
+     * @param DIRECT true for forward transform (time→frequency, kernel e^(+2πijk/n)),
+     *               false for inverse transform (frequency→time, kernel e^(-2πijk/n))
      * @return new array of length 2n with interleaved real and imaginary parts:
      *         [real0, imag0, real1, imag1, ...]
      * @throws IllegalArgumentException if input size is not a power of 2

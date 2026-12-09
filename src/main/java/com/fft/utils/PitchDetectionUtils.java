@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * both autocorrelation-based and spectral-based pitch detection methods.
  * </p>
  *
- * <h3>Algorithms:</h3>
+ * <h2>Algorithms:</h2>
  * <ul>
  * <li><b>YIN Algorithm:</b> Autocorrelation-based pitch detection with high
  * accuracy</li>
@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * structure</li>
  * </ul>
  *
- * <h3>Usage:</h3>
+ * <h2>Usage:</h2>
  * 
  * <pre>
  * // YIN algorithm for high accuracy
@@ -56,7 +56,7 @@ public class PitchDetectionUtils {
 
     // Caching for performance optimization
     private static final int CACHE_SIZE = 16; // Number of cached results
-    private static final int CACHE_FINGERPRINT_SIZE = 32; // Samples used for cache key
+    private static final int CACHE_FINGERPRINT_SIZE = 32; // Max samples hashed for the cache key (spread across the window)
     private static final CacheEntry[] pitchCache = new CacheEntry[CACHE_SIZE];
     private static final AtomicInteger cacheIndex = new AtomicInteger(0);
 
@@ -387,8 +387,8 @@ public class PitchDetectionUtils {
      *
      * <p>
      * This method provides the best accuracy and robustness:
-     * - Uses spectral method as primary (0.92% error, 44x more accurate than YIN
-     * alone)
+     * - Uses spectral method as primary (0.92% error); YIN (~0.83% on clean
+     * tones since the May 2026 harmonic-sieve fix, but degrades under noise)
      * - Validates with YIN to detect potential subharmonic issues
      * - Combines results when both methods agree
      * - Includes intelligent caching for repeated signals
@@ -543,7 +543,9 @@ public class PitchDetectionUtils {
         double harmonicStrength = 0.0;
         for (int harmonic = 2; harmonic <= 4; harmonic++) {
             int harmonicBin = estimatedBin * harmonic;
-            if (harmonicBin < magnitudes.length) {
+            // Only bins below Nyquist carry independent spectral information;
+            // bins above magnitudes.length / 2 are mirror images of the lower half.
+            if (harmonicBin < magnitudes.length / 2) {
                 harmonicStrength += magnitudes[harmonicBin];
             }
         }
@@ -563,26 +565,29 @@ public class PitchDetectionUtils {
     }
 
     /**
-     * Calculates a simple fingerprint for caching based on signal characteristics.
+     * Calculates a fingerprint for caching based on signal characteristics.
+     * Values are sampled across the whole window (not just the onset) and the
+     * signal length participates in the hash, so distinct signals never share
+     * a cache key even when they start identically.
      */
     private static long calculateFingerprint(double[] samples) {
-        if (samples.length < CACHE_FINGERPRINT_SIZE) {
-            return 0; // Don't cache very short signals
-        }
+        long hash = 17;
+        hash = hash * 31 + samples.length;
 
-        long hash = 0;
-        // Use first N samples and some statistical properties
-        for (int i = 0; i < Math.min(CACHE_FINGERPRINT_SIZE, samples.length); i++) {
-            hash = hash * 31 + Double.hashCode(Math.round(samples[i] * 1000)); // Quantize for robustness
+        // Spread-sampled values, quantized for robustness
+        int count = Math.min(CACHE_FINGERPRINT_SIZE, Math.max(1, samples.length));
+        int step = Math.max(1, samples.length / count);
+        double rms = 0;
+        int hashed = 0;
+        for (int i = 0; i < samples.length; i += step) {
+            hash = hash * 31 + Double.hashCode(Math.round(samples[i] * 1000));
+            rms += samples[i] * samples[i];
+            hashed++;
         }
 
         // Add RMS as additional fingerprint component
-        double rms = 0;
-        for (int i = 0; i < Math.min(CACHE_FINGERPRINT_SIZE, samples.length); i++) {
-            rms += samples[i] * samples[i];
-        }
-        rms = Math.sqrt(rms / Math.min(CACHE_FINGERPRINT_SIZE, samples.length));
-        hash = hash * 31 + Double.hashCode(Math.round(rms * 1000));
+        double rmsValue = (hashed > 0) ? Math.sqrt(rms / hashed) : 0.0;
+        hash = hash * 31 + Double.hashCode(Math.round(rmsValue * 1000));
 
         return hash;
     }

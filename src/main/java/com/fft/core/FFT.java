@@ -7,7 +7,7 @@ package com.fft.core;
  * It provides a unified API for performing forward and inverse FFT operations,
  * enabling polymorphic usage of different optimization strategies.</p>
  * 
- * <h3>Key Features:</h3>
+ * <h2>Key Features:</h2>
  * <ul>
  * <li><b>Type Safety:</b> Strong typing for complex number operations</li>
  * <li><b>Polymorphism:</b> Unified interface for all implementation strategies</li>
@@ -15,7 +15,18 @@ package com.fft.core;
  * <li><b>Result Wrapper:</b> Returns structured FFTResult objects for easy processing</li>
  * </ul>
  * 
- * <h3>Implementation Guidelines:</h3>
+ * <h2>Sign Convention:</h2>
+ * <p><b>{@code forward=true} computes the kernel e<sup>+2&pi;ijk/n</sup></b>:
+ * X[k] = (1/&radic;n) &middot; &Sigma;<sub>j</sub> x[j] &middot; e<sup>+2&pi;ijk/n</sup>;
+ * {@code forward=false} computes the conjugate kernel e<sup>-2&pi;ijk/n</sup>.
+ * This is the opposite sign of the common engineering convention (e<sup>-2&pi;ijk/n</sup>
+ * for the forward DFT). In practice: peak bins and magnitudes for real signals
+ * are identical, forward-then-inverse round-trips are exact, and only raw bin
+ * phases are conjugated relative to the textbook forward DFT. All shipped
+ * implementations (FFTBase, FFTOptimized8, FFTOptimized16) share this
+ * convention, verified numerically against a reference DFT.</p>
+ *
+ * <h2>Implementation Guidelines:</h2>
  * <ul>
  * <li>All implementations must support both forward and inverse transforms</li>
  * <li>Input arrays must be power-of-2 in length</li>
@@ -24,7 +35,7 @@ package com.fft.core;
  * <li>Memory usage should be documented, especially for large transforms</li>
  * </ul>
  *
- * <h3>Memory Considerations:</h3>
+ * <h2>Memory Considerations:</h2>
  * <ul>
  * <li>FFT operations typically require O(n) additional memory</li>
  * <li>Large transforms (4096+) may require significant temporary buffers</li>
@@ -43,7 +54,8 @@ public interface FFT {
      * 
      * @param real real parts of the input signal
      * @param imaginary imaginary parts of the input signal  
-     * @param forward true for forward transform, false for inverse
+     * @param forward true for forward transform, false for inverse;
+     *                see the sign convention note in this interface's Javadoc
      * @return FFT result containing the transformed data
      * @throws IllegalArgumentException if arrays have different lengths or invalid size
      */
@@ -53,7 +65,8 @@ public interface FFT {
      * Performs FFT on real-valued input (imaginary part assumed zero).
      * 
      * @param real real-valued input signal
-     * @param forward true for forward transform, false for inverse
+     * @param forward true for forward transform, false for inverse;
+     *                see the sign convention note in this interface's Javadoc
      * @return FFT result containing the transformed data
      * @throws IllegalArgumentException if array size is not a power of 2
      */

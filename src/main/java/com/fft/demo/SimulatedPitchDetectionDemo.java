@@ -16,7 +16,7 @@ import java.util.*;
  * then demonstrates the pitch detection algorithm. It's perfect for testing and
  * showcasing the FFT-based pitch detection capabilities without requiring a microphone.</p>
  * 
- * <h3>Features:</h3>
+ * <h2>Features:</h2>
  * <ul>
  * <li><b>Realistic Signal Generation:</b> Creates audio signals with noise, harmonics, and vibrato</li>
  * <li><b>Known Test Melodies:</b> Includes famous melody snippets for testing</li>

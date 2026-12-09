@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
  * the direction of pitch changes, making it useful for melody recognition and
  * music information retrieval.</p>
  * 
- * <h3>Parsons Code Symbols:</h3>
+ * <h2>Parsons Code Symbols:</h2>
  * <ul>
  * <li><b>*</b> - Start of melody (always the first symbol)</li>
  * <li><b>U</b> - Up (pitch increases)</li>
@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
  * <li><b>R</b> - Repeat (pitch stays approximately the same)</li>
  * </ul>
  * 
- * <h3>Example:</h3>
+ * <h2>Example:</h2>
  * <p>The melody C-E-E-G-F would be encoded as "*URDU":</p>
  * <ul>
  * <li>C to E: Up (U)</li>

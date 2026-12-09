@@ -58,20 +58,6 @@ public final class AudioAlgorithmConstants {
      */
     public static final double YIN_PROBABILITY_THRESHOLD = 0.1;
 
-    /**
-     * Minimum period for YIN autocorrelation lag.
-     * Period < this value are ignored (prevents too-high frequencies).
-     * Used to set lower bound on detected pitch.
-     */
-    public static final int YIN_MIN_PERIOD = 100;
-
-    /**
-     * Maximum period for YIN autocorrelation lag.
-     * Period > this value are ignored (prevents too-low frequencies).
-     * Used to set upper bound on detected pitch.
-     */
-    public static final int YIN_MAX_PERIOD = 2000;
-
     // ========== Voicing Detection (Sound vs. Silence) ==========
 
     /**
@@ -132,12 +118,6 @@ public final class AudioAlgorithmConstants {
      */
     public static final int PITCH_MEDIAN_FILTER_SIZE = 5;
 
-    /**
-     * Moving average window size for magnitude smoothing.
-     * Reduces noise in spectral magnitude measurements.
-     */
-    public static final int MAGNITUDE_FILTER_SIZE = 3;
-
     // ========== Time-Domain Analysis ==========
 
     /**
@@ -170,20 +150,6 @@ public final class AudioAlgorithmConstants {
      * Spectral components below this are considered background noise.
      */
     public static final double NOISE_FLOOR_MAGNITUDE = 0.01;
-
-    // ========== Performance Tuning ==========
-
-    /**
-     * Cache size for FFT-based computations.
-     * Caches FFT results to avoid recomputation on same input.
-     */
-    public static final int FFT_CACHE_SIZE = 128;
-
-    /**
-     * LRU cache size for pitch detection results.
-     * Caches results for identical audio windows.
-     */
-    public static final int PITCH_CACHE_SIZE = 256;
 
     // ========== Private Constructor ==========
 

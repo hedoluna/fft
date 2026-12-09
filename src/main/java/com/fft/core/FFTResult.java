@@ -10,15 +10,15 @@ import java.util.Arrays;
  * The internal storage uses an interleaved format for efficiency, but provides
  * clean accessor methods for different use cases.</p>
  * 
- * <h3>Storage Format:</h3>
+ * <h2>Storage Format:</h2>
  * <p>Internally stores data as interleaved real and imaginary components:
  * [real0, imag0, real1, imag1, real2, imag2, ...]</p>
  * 
- * <h3>Thread Safety:</h3>
+ * <h2>Thread Safety:</h2>
  * <p>This class is immutable and thread-safe. All accessor methods return new arrays
  * to prevent external modification of the internal state.</p>
  *
- * <h3>Example Usage:</h3>
+ * <h2>Example Usage:</h2>
  * <pre>{@code
  * FFTResult result = fft.transform(inputSignal);
  * double[] powerSpectrum = result.getPowerSpectrum();

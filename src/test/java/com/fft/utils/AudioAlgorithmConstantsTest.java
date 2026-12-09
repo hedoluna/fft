@@ -96,54 +96,6 @@ class AudioAlgorithmConstantsTest {
                 .isLessThan(AudioAlgorithmConstants.YIN_THRESHOLD);
     }
 
-    @Test
-    @DisplayName("YIN_MIN_PERIOD should be 100 samples")
-    void testYINMinPeriod() {
-        assertThat(AudioAlgorithmConstants.YIN_MIN_PERIOD)
-                .isEqualTo(100);
-    }
-
-    @Test
-    @DisplayName("YIN_MAX_PERIOD should be 2000 samples")
-    void testYINMaxPeriod() {
-        assertThat(AudioAlgorithmConstants.YIN_MAX_PERIOD)
-                .isEqualTo(2000);
-    }
-
-    @Test
-    @DisplayName("YIN_MAX_PERIOD should be greater than YIN_MIN_PERIOD")
-    void testYINPeriodRange() {
-        assertThat(AudioAlgorithmConstants.YIN_MAX_PERIOD)
-                .isGreaterThan(AudioAlgorithmConstants.YIN_MIN_PERIOD);
-    }
-
-    @Test
-    @DisplayName("YIN periods should be positive")
-    void testYINPeriodsPositive() {
-        assertThat(AudioAlgorithmConstants.YIN_MIN_PERIOD)
-                .isPositive();
-        assertThat(AudioAlgorithmConstants.YIN_MAX_PERIOD)
-                .isPositive();
-    }
-
-    @Test
-    @DisplayName("YIN_MIN_PERIOD should correspond to reasonable upper frequency")
-    void testYINMinPeriodFrequency() {
-        // Min period 100 at 44.1 kHz → max freq ~441 Hz
-        double maxFreqFromPeriod = AudioConstants.SAMPLE_RATE / AudioAlgorithmConstants.YIN_MIN_PERIOD;
-        assertThat(maxFreqFromPeriod)
-                .isGreaterThan(400.0); // Reasonable upper limit
-    }
-
-    @Test
-    @DisplayName("YIN_MAX_PERIOD should correspond to reasonable lower frequency")
-    void testYINMaxPeriodFrequency() {
-        // Max period 2000 at 44.1 kHz → min freq ~22 Hz
-        double minFreqFromPeriod = AudioConstants.SAMPLE_RATE / AudioAlgorithmConstants.YIN_MAX_PERIOD;
-        assertThat(minFreqFromPeriod)
-                .isLessThan(30.0); // Reasonable lower limit
-    }
-
     // ========== Voicing Detection Tests ==========
 
     @Test
@@ -250,20 +202,6 @@ class AudioAlgorithmConstantsTest {
                 .isBetween(3, 7);
     }
 
-    @Test
-    @DisplayName("MAGNITUDE_FILTER_SIZE should be 3")
-    void testMagnitudeFilterSize() {
-        assertThat(AudioAlgorithmConstants.MAGNITUDE_FILTER_SIZE)
-                .isEqualTo(3);
-    }
-
-    @Test
-    @DisplayName("MAGNITUDE_FILTER_SIZE should be odd")
-    void testMagnitudeFilterSizeIsOdd() {
-        assertThat(AudioAlgorithmConstants.MAGNITUDE_FILTER_SIZE % 2)
-                .isEqualTo(1);
-    }
-
     // ========== Time-Domain Analysis Tests ==========
 
     @Test
@@ -327,48 +265,6 @@ class AudioAlgorithmConstantsTest {
                 .isGreaterThan(0.0);
     }
 
-    // ========== Cache Size Tests ==========
-
-    @Test
-    @DisplayName("FFT_CACHE_SIZE should be 128")
-    void testFFTCacheSize() {
-        assertThat(AudioAlgorithmConstants.FFT_CACHE_SIZE)
-                .isEqualTo(128);
-    }
-
-    @Test
-    @DisplayName("PITCH_CACHE_SIZE should be 256")
-    void testPitchCacheSize() {
-        assertThat(AudioAlgorithmConstants.PITCH_CACHE_SIZE)
-                .isEqualTo(256);
-    }
-
-    @Test
-    @DisplayName("Cache sizes should be positive")
-    void testCacheSizesPositive() {
-        assertThat(AudioAlgorithmConstants.FFT_CACHE_SIZE)
-                .isPositive();
-        assertThat(AudioAlgorithmConstants.PITCH_CACHE_SIZE)
-                .isPositive();
-    }
-
-    @Test
-    @DisplayName("PITCH_CACHE_SIZE should be larger than FFT_CACHE_SIZE (more pitch results)")
-    void testCacheSizesOrdered() {
-        assertThat(AudioAlgorithmConstants.PITCH_CACHE_SIZE)
-                .isGreaterThan(AudioAlgorithmConstants.FFT_CACHE_SIZE);
-    }
-
-    @Test
-    @DisplayName("Cache sizes should be powers of 2 (efficient hashing)")
-    void testCacheSizesPowerOfTwo() {
-        int fftSize = AudioAlgorithmConstants.FFT_CACHE_SIZE;
-        int pitchSize = AudioAlgorithmConstants.PITCH_CACHE_SIZE;
-
-        assertThat(fftSize & (fftSize - 1)).isEqualTo(0);
-        assertThat(pitchSize & (pitchSize - 1)).isEqualTo(0);
-    }
-
     // ========== Cross-Parameter Consistency Tests ==========
 
     @Test
@@ -378,13 +274,6 @@ class AudioAlgorithmConstantsTest {
         double nyquist = AudioConstants.SAMPLE_RATE / 2.0;
         assertThat(AudioAlgorithmConstants.MAX_FREQUENCY)
                 .isLessThan(nyquist);
-
-        // YIN periods should be reasonable for sample rate
-        double minPeriodFreq = AudioConstants.SAMPLE_RATE / AudioAlgorithmConstants.YIN_MAX_PERIOD;
-        double maxPeriodFreq = AudioConstants.SAMPLE_RATE / AudioAlgorithmConstants.YIN_MIN_PERIOD;
-
-        assertThat(minPeriodFreq).isPositive();
-        assertThat(maxPeriodFreq).isPositive();
     }
 
     @Test

@@ -11,7 +11,7 @@ import java.util.Map;
  * FFT loop accounts for 43-56% of execution time (measured via profiling). Precomputing
  * these values provides a 2.3-3.2x speedup for twiddle factor operations.</p>
  *
- * <h3>Performance Impact:</h3>
+ * <h2>Performance Impact:</h2>
  * <ul>
  * <li>Without precomputation: 43-56% of FFT time spent on Math.cos/sin</li>
  * <li>With precomputation: Reduces to 15-36% (memory lookup only)</li>
@@ -19,14 +19,14 @@ import java.util.Map;
  * <li>Memory cost: ~16 bytes per twiddle factor (2 doubles)</li>
  * </ul>
  *
- * <h3>Cache Strategy:</h3>
+ * <h2>Cache Strategy:</h2>
  * <ul>
  * <li>Common sizes (8-4096) are precomputed at class initialization</li>
  * <li>Uncommon sizes fall back to on-the-fly computation</li>
  * <li>Thread-safe: Cache is immutable after initialization</li>
  * </ul>
  *
- * <h3>Mathematical Definition:</h3>
+ * <h2>Mathematical Definition:</h2>
  * <pre>
  * W_N^k = e^(-2πik/N) = cos(2πk/N) - i*sin(2πk/N)
  *
@@ -64,7 +64,7 @@ public final class TwiddleFactorCache {
      * Gets cosine component of twiddle factor W_N^k for forward transform.
      *
      * @param n FFT size
-     * @param k twiddle index (0 ≤ k < n)
+     * @param k twiddle index (0 &le; k &lt; n)
      * @param forward true for forward transform, false for inverse
      * @return cos(±2πk/n) where sign depends on forward flag
      */
@@ -82,7 +82,7 @@ public final class TwiddleFactorCache {
      * Gets sine component of twiddle factor W_N^k for forward transform.
      *
      * @param n FFT size
-     * @param k twiddle index (0 ≤ k < n)
+     * @param k twiddle index (0 &le; k &lt; n)
      * @param forward true for forward transform, false for inverse
      * @return sin(±2πk/n) where sign depends on forward flag
      */

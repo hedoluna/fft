@@ -14,14 +14,14 @@ import java.util.concurrent.TimeUnit;
  * <p>PROFILING DATA: System.arraycopy measured at 155ns vs manual copy 216ns
  * for size 32 (28% faster).</p>
  *
- * <h3>Expected Results:</h3>
+ * <h2>Expected Results:</h2>
  * <ul>
  * <li>Manual copy (current): ~216ns for size 32</li>
  * <li>System.arraycopy (optimized): ~155ns for size 32 (28% improvement)</li>
  * <li>Overall FFT impact: ~2-3% speedup (copy is ~8% of total FFT time)</li>
  * </ul>
  *
- * <h3>Run Instructions:</h3>
+ * <h2>Run Instructions:</h2>
  * <pre>{@code
  * # Quick benchmark (5 iterations)
  * mvn clean test-compile exec:java \

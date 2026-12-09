@@ -1,4 +1,170 @@
 {
   "version": 1,
-  "bugs": []
+  "bugs": [
+    {
+      "id": "bug-001",
+      "timestamp": "2026-12-09T11:50:00Z",
+      "error_message": "FFTBase Javadoc says forward = sum(x * e^(-2*pi*i*j*k/n)), but forward=true actually computes e^(+2*pi*i*j*k/n) (textbook inverse). Verified by numeric port (numpy reference) on n=4 and n=8.",
+      "file": "src/main/java/com/fft/core/FFTBase.java",
+      "root_cause": "Selenu-derived DIF butterfly multiplies bottom branch by conj(c+is) with c=cos(-theta), s=sin(-theta), yielding e^(+i*theta) for the forward flag; flag semantics swapped relative to documented math convention. Self-consistent across FFTBase/FFT8/FFT16, so round-trip and magnitude tests all pass.",
+      "fix": "PARTIALLY FIXED (2026-12-09): Javadoc corrected to document the actual e^(+2pi*i*j*k/n) forward kernel - authoritative note in FFT interface + corrected formulas in FFTBase.fft + @param DIRECT + FFTOptimized8 twiddle comment. Kernel behavior intentionally left unchanged (magnitudes/round-trips correct; flipping it would conjugate every raw phase consumer). Verified: mvn compile javadoc:javadoc -Ddoclint=none BUILD SUCCESS, no new warnings; doclint-strict failure is pre-existing repo-wide (h3-after-H1 style in all classes).",
+      "tags": [
+        "fft",
+        "sign-convention",
+        "docs-mismatch",
+        "phase",
+        "docs-fixed"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:45:00Z"
+    },
+    {
+      "id": "bug-002",
+      "timestamp": "2026-12-09T11:30:00Z",
+      "error_message": "Harmonic bins bounded by magnitudes.length instead of magnitudes.length/2 (Nyquist): mirror-image bins above Nyquist counted as real harmonics.",
+      "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java; src/main/java/com/fft/demo/SongRecognitionDemo.java",
+      "root_cause": "FFTResult.getMagnitudes() returns full size n; bins n/2+1..n-1 are conjugate mirrors of the lower half. harmonicBin checks used the array length, so aliased magnitudes inflated harmonic strength.",
+      "fix": "Bound harmonic bin checks to magnitudes.length/2 (PitchDetectionUtils.findFundamentalFrequency, SongRecognitionDemo.checkHarmonicConsistency).",
+      "tags": [
+        "pitch-detection",
+        "nyquist",
+        "bounds"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:30:00Z"
+    },
+    {
+      "id": "bug-003",
+      "timestamp": "2026-12-09T11:30:00Z",
+      "error_message": "FrequencyUtils.frequencyToBin/binToFrequency hardcoded AudioConstants.SAMPLE_RATE (44.1 kHz); any capture rate != 44.1 kHz produced wrong bins silently.",
+      "file": "src/main/java/com/fft/utils/FrequencyUtils.java",
+      "root_cause": "No sampleRate-parameterized overload in FrequencyUtils (only PitchDetectionUtils had one); default-rate variants did not document the 44.1 kHz assumption.",
+      "fix": "Added frequencyToBin(f, sampleRate, fftSize) and binToFrequency(bin, sampleRate, fftSize) overloads; 2-arg variants now delegate with the documented default. No caller migration needed: PitchDetectionDemo hardcodes 44.1 kHz in its AudioFormat, so existing calls are consistent.",
+      "tags": [
+        "api",
+        "sample-rate",
+        "bin-conversion"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:30:00Z"
+    },
+    {
+      "id": "bug-004",
+      "timestamp": "2026-12-09T11:30:00Z",
+      "error_message": "Stale accuracy claims in code docs: '44x better/more accurate than YIN' and 'YIN's 40.6%' contradict the May 2026 harmonic-sieve fix (YIN ~0.83% on clean tones).",
+      "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java; src/main/java/com/fft/utils/PitchDetectionUtils.java",
+      "root_cause": "Docs updated in PITCH_DETECTION_ANALYSIS.md and CLAUDE.md but code Javadocs/comments were left with pre-fix figures.",
+      "fix": "Updated 3 spots to canonical figures: spectral primary 0.92%, YIN ~0.83% clean tones / degrades under noise, kept as validation pass.",
+      "tags": [
+        "docs",
+        "stale-claims",
+        "yin"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:30:00Z"
+    },
+    {
+      "id": "bug-005",
+      "timestamp": "2026-12-09T11:30:00Z",
+      "error_message": "scanJarPackage was a stub ('JAR scanning not fully implemented'): packaged-jar deployments discovered 0 implementations via package scan.",
+      "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
+      "root_cause": "Unimplemented branch for jar: protocol resources in scanPackage; only ServiceLoader path worked, and resources contain no META-INF/services entries.",
+      "fix": "Implemented scanJarPackage: JarURLConnection (useCaches=false), try-with-resources JarFile, enumerate entries under <package>/ ending .class, delegate to existing checkClass. Verified end-to-end: packaged the project jar, ran a launcher against it - discovery reports FFTOptimized8 (size 8, prio 50) and FFTOptimized16 (size 16, prio 45), getImplementationCount(8)=2 (one optimized + FFTBase fallback), class-based dedup correctly skipped the duplicate safety-net registration.",
+      "tags": [
+        "auto-discovery",
+        "jar",
+        "factory"
+      ],
+      "related_bugs": [
+        "bug-007"
+      ],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:30:00Z"
+    },
+    {
+      "id": "bug-006",
+      "timestamp": "2026-12-09T11:30:00Z",
+      "error_message": "createSupplier multi-catch missed InaccessibleObjectException/SecurityException from Constructor.setAccessible(true): under JPMS discovery fails with unhandled throw instead of warn path.",
+      "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
+      "root_cause": "setAccessible can throw java.lang.reflect.InaccessibleObjectException (a RuntimeException) when the package is not open; it was not in the caught set.",
+      "fix": "Added InaccessibleObjectException and SecurityException to the multi-catch; failures now follow the same warn+wrap path as the other reflection failures.",
+      "tags": [
+        "reflection",
+        "jpms",
+        "error-handling"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:30:00Z"
+    },
+    {
+      "id": "bug-007",
+      "timestamp": "2026-12-09T11:30:00Z",
+      "error_message": "DefaultFFTFactory.registerImplementation instantiated a full FFT (supplier.get()) on every registration just to read its class for dedup - 18+ allocations per factory construction.",
+      "file": "src/main/java/com/fft/factory/DefaultFFTFactory.java",
+      "root_cause": "Dedup key needs the implementation class, but a bare Supplier carries no type info, so the code instantiated to getClass().",
+      "fix": "Added registerImplementation(int, Class<? extends FFT>, Supplier, int) which dedupes/annotation-checks without instantiating; migrated safety-net and discovery registrations to it. Supplier-only overload keeps old behavior for API compat (one lazy instantiation at registration).",
+      "tags": [
+        "factory",
+        "performance",
+        "allocation"
+      ],
+      "related_bugs": [
+        "bug-005"
+      ],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:30:00Z"
+    },
+    {
+      "id": "bug-008",
+      "timestamp": "2026-12-09T11:40:00Z",
+      "error_message": "5 dead constants in AudioAlgorithmConstants (YIN_MIN_PERIOD, YIN_MAX_PERIOD, MAGNITUDE_FILTER_SIZE, FFT_CACHE_SIZE, PITCH_CACHE_SIZE) referenced only by their own test class; YIN_MIN_PERIOD=100 (441 Hz ceiling) contradicted MIN_FREQUENCY=75 used by actual YIN code.",
+      "file": "src/main/java/com/fft/utils/AudioAlgorithmConstants.java; src/test/java/com/fft/utils/AudioAlgorithmConstantsTest.java",
+      "root_cause": "Constants written for features that were later implemented with computed values (e.g. PitchDetectionDemo derives yin min/max periods from MIN/MAX_FREQUENCY at runtime) but never removed.",
+      "fix": "Deleted the 5 constants and their 13 pinning tests (+ trimmed the YIN-period block of testConsistencyWithAudioConstants). Test count 675 -> 662, exactly the 13 removed.",
+      "tags": [
+        "dead-code",
+        "constants"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:40:00Z"
+    },
+    {
+      "id": "bug-009",
+      "timestamp": "2026-12-09T11:40:00Z",
+      "error_message": "PitchDetectionUtils.calculateFingerprint returned 0 for signals <32 samples (all collide) and hashed only the first 32 samples + RMS: different tones with identical onsets collided within the 100 ms TTL, so checkCache could return the WRONG pitch.",
+      "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
+      "root_cause": "Fingerprint keyed on onset-only samples without length; short signals short-circuited to a shared constant key.",
+      "fix": "Fingerprint now includes samples.length and spreads 32 hash samples across the whole window (stride sampling); empty array safe (no division by zero). Port-verified: identical-onset/different-tone and distinct short signals no longer collide; identical signal still hashes equal (cache hits preserved).",
+      "tags": [
+        "cache",
+        "fingerprint",
+        "collision"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:40:00Z"
+    },
+    {
+      "id": "bug-010",
+      "timestamp": "2026-12-09T11:40:00Z",
+      "error_message": "PitchDetectionDemo capture loop analyzed partially-filled frames (single microphone.read can return fewer bytes than requested) and slept 100 ms per frame, overflowing the TargetDataLine buffer and dropping audio.",
+      "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java",
+      "root_cause": "Loop trusted read() to fill the whole 8192-byte frame in one call; display pacing sleep ran inside the capture loop while the line kept producing ~8820 bytes per 100 ms.",
+      "fix": "Inner fill loop reads until the frame is complete (breaks on read<=0 or shutdown, skips partial frames); removed the Thread.sleep(100) - blocking read now paces the loop naturally at ~93 ms/frame (~10 fps display). Note: earlier stale-sample claim corrected - convertBytesToSamples already zero-padded the tail; the real defect was analyzing half-empty frames + buffer overrun.",
+      "tags": [
+        "audio-capture",
+        "real-time",
+        "buffer-overrun"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T11:40:00Z"
+    }
+  ]
 }

@@ -19,12 +19,27 @@ public final class FrequencyUtils {
      * sampleRate / fftSize (e.g., 44100 / 4096 ≈ 10.77 Hz per bin)
      *
      * @param frequency Frequency in Hz
+     * @param sampleRate Actual sample rate in Hz (e.g., from AudioFormat.getSampleRate())
+     * @param fftSize FFT window size (typically 4096 for 44.1 kHz)
+     * @return Bin index (0 to fftSize/2)
+     */
+    public static int frequencyToBin(double frequency, double sampleRate, int fftSize) {
+        double binFrequency = sampleRate / fftSize;
+        return (int) Math.round(frequency / binFrequency);
+    }
+
+    /**
+     * Convert a frequency (Hz) to the nearest FFT bin index at the default
+     * sample rate ({@link AudioConstants#SAMPLE_RATE}, 44.1 kHz).
+     * For audio captured at any other rate, use
+     * {@link #frequencyToBin(double, double, int)} with the actual rate.
+     *
+     * @param frequency Frequency in Hz
      * @param fftSize FFT window size (typically 4096 for 44.1 kHz)
      * @return Bin index (0 to fftSize/2)
      */
     public static int frequencyToBin(double frequency, int fftSize) {
-        double binFrequency = AudioConstants.SAMPLE_RATE / fftSize;
-        return (int) Math.round(frequency / binFrequency);
+        return frequencyToBin(frequency, AudioConstants.SAMPLE_RATE, fftSize);
     }
 
     /**
@@ -43,11 +58,26 @@ public final class FrequencyUtils {
      * Uses formula: frequency = bin * (sampleRate / fftSize)
      *
      * @param bin Bin index (0 to fftSize/2)
+     * @param sampleRate Actual sample rate in Hz (e.g., from AudioFormat.getSampleRate())
+     * @param fftSize FFT window size (typically 4096)
+     * @return Frequency in Hz
+     */
+    public static double binToFrequency(int bin, double sampleRate, int fftSize) {
+        return bin * sampleRate / fftSize;
+    }
+
+    /**
+     * Convert an FFT bin index to frequency (Hz) at the default sample rate
+     * ({@link AudioConstants#SAMPLE_RATE}, 44.1 kHz).
+     * For audio captured at any other rate, use
+     * {@link #binToFrequency(int, double, int)} with the actual rate.
+     *
+     * @param bin Bin index (0 to fftSize/2)
      * @param fftSize FFT window size (typically 4096)
      * @return Frequency in Hz
      */
     public static double binToFrequency(int bin, int fftSize) {
-        return bin * AudioConstants.SAMPLE_RATE / fftSize;
+        return binToFrequency(bin, AudioConstants.SAMPLE_RATE, fftSize);
     }
 
     /**

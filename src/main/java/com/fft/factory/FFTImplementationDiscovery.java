@@ -3,9 +3,13 @@ package com.fft.factory;
 import com.fft.core.FFT;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.InaccessibleObjectException;
 import java.lang.reflect.InvocationTargetException;
 import java.net.URL;
+import java.net.JarURLConnection;
 import java.util.*;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 import java.util.function.Supplier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,7 +26,7 @@ import org.slf4j.LoggerFactory;
  * and reflection to find and instantiate implementations.
  * </p>
  * 
- * <h3>Discovery Methods:</h3>
+ * <h2>Discovery Methods:</h2>
  * <ol>
  * <li><strong>Package-based scanning</strong>: Scans specific packages for
  * annotated classes</li>
@@ -32,7 +36,7 @@ import org.slf4j.LoggerFactory;
  * annotations</li>
  * </ol>
  * 
- * <h3>Performance Considerations:</h3>
+ * <h2>Performance Considerations:</h2>
  * <p>
  * Discovery is performed once during initialization and results are cached.
  * The discovery process uses lazy initialization to minimize startup overhead.
@@ -114,7 +118,7 @@ public class FFTImplementationDiscovery {
                     constructor.setAccessible(true);
                     return constructor.newInstance();
                 } catch (NoSuchMethodException | InstantiationException | IllegalAccessException
-                        | InvocationTargetException e) {
+                        | InvocationTargetException | InaccessibleObjectException | SecurityException e) {
                     LOGGER.warn("Failed to create instance of {}", clazz.getName(), e);
                     throw new RuntimeException("Failed to create FFT implementation: " + clazz.getName(), e);
                 }
@@ -227,13 +231,26 @@ public class FFTImplementationDiscovery {
      */
     private static void scanJarPackage(URL resource, String packageName,
             Map<Integer, List<DiscoveredImplementation>> implementations) {
-        // For simplicity, we'll use a known class list approach for JAR scanning
-        // In a production environment, you might want to use a more sophisticated
-        // JAR scanning mechanism or a library like Reflections
-
-        // For now, we'll rely on explicit registration through the service loader
-        // pattern
-        LOGGER.debug("JAR scanning not fully implemented, relying on service loader pattern");
+        try {
+            JarURLConnection connection = (JarURLConnection) resource.openConnection();
+            connection.setUseCaches(false);
+            try (JarFile jarFile = connection.getJarFile()) {
+                String packagePath = packageName.replace('.', '/');
+                Enumeration<JarEntry> entries = jarFile.entries();
+                while (entries.hasMoreElements()) {
+                    JarEntry entry = entries.nextElement();
+                    String name = entry.getName();
+                    if (name.startsWith(packagePath + "/") && name.endsWith(".class")) {
+                        String className = name
+                                .substring(0, name.length() - ".class".length())
+                                .replace('/', '.');
+                        checkClass(className, implementations);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            LOGGER.warn("Failed to scan JAR package: {}", packageName, e);
+        }
     }
 
     /**
@@ -307,7 +324,8 @@ public class FFTImplementationDiscovery {
             int size = entry.getKey();
             for (DiscoveredImplementation impl : entry.getValue()) {
                 if (impl.isAutoRegister()) {
-                    factory.registerImplementation(size, impl.getSupplier(), impl.getPriority());
+                    factory.registerImplementation(size, impl.getImplementationClass(), impl.getSupplier(),
+                            impl.getPriority());
                     LOGGER.debug("Auto-registered {} for size {} with priority {}",
                             impl.getImplementationClass().getSimpleName(), size, impl.getPriority());
                 }

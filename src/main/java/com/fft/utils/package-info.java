@@ -20,7 +20,7 @@
  *
  * <h2>FFTUtils: Convenience Methods</h2>
  *
- * <h3>Simple FFT Operations</h3>
+ * <h2>Simple FFT Operations</h2>
  * <pre>{@code
  * // Forward FFT with automatic implementation selection
  * double[] signal = {1, 2, 3, 4, 5, 6, 7, 8};
@@ -32,7 +32,7 @@
  * double[] powerSpectrum = result.getPowerSpectrum();
  * }</pre>
  *
- * <h3>Implementation Information</h3>
+ * <h2>Implementation Information</h2>
  * <pre>{@code
  * // Get details about implementation for a size
  * String info = FFTUtils.getImplementationInfo(1024);
@@ -45,7 +45,7 @@
  *
  * <h2>PitchDetectionUtils: Audio Processing</h2>
  *
- * <h3>YIN Algorithm (Recommended)</h3>
+ * <h2>YIN Algorithm (Recommended)</h2>
  * <pre>{@code
  * double[] audioSamples = new double[2048];
  * int sampleRate = 44100;
@@ -64,7 +64,7 @@
  * }
  * }</pre>
  *
- * <h3>Spectral Peak Detection</h3>
+ * <h2>Spectral Peak Detection</h2>
  * <pre>{@code
  * double[] audioSamples = new double[2048];
  * int sampleRate = 44100;
@@ -76,7 +76,7 @@
  * );
  * }</pre>
  *
- * <h3>Voicing Detection</h3>
+ * <h2>Voicing Detection</h2>
  * <pre>{@code
  * double[] frame = new double[2048];
  *
@@ -87,7 +87,7 @@
  * );
  * }</pre>
  *
- * <h3>Median Filtering for Pitch Stability</h3>
+ * <h2>Median Filtering for Pitch Stability</h2>
  * <pre>{@code
  * double[] pitchSequence = {440.1, 440.3, 450.0, 440.2, 440.4};
  *
@@ -101,7 +101,7 @@
  *
  * <h2>Pitch Detection Algorithms</h2>
  *
- * <h3>YIN Algorithm (Best Accuracy)</h3>
+ * <h2>YIN Algorithm (Best Accuracy)</h2>
  * <ul>
  * <li><b>Method:</b> Autocorrelation with cumulative mean normalized difference</li>
  * <li><b>Accuracy:</b> &lt;0.5% error across 80Hz-2000Hz range</li>
@@ -110,7 +110,7 @@
  * <li><b>Use Cases:</b> Voice, solo instruments, pitch tracking</li>
  * </ul>
  *
- * <h3>Spectral Peak Detection (Fast)</h3>
+ * <h2>Spectral Peak Detection (Fast)</h2>
  * <ul>
  * <li><b>Method:</b> FFT-based frequency domain analysis</li>
  * <li><b>Speed:</b> Very fast (FFT-based)</li>

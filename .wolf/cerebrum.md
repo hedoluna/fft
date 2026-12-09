@@ -21,3 +21,29 @@
 ## Decision Log
 
 <!-- Significant technical decisions with rationale. Why X was chosen over Y. -->
+
+## Key Learnings (session 2026-12-09)
+
+- **`tk` wrapper does not exist** despite RTK instructions saying "prefix with tk". The installed binary is `rtk` (winget). Use `rtk <cmd>` or plain commands.
+- **Toolchain (this machine, C:\dev):** JDK 17 = Temurin 17.0.21 at `C:\Program Files\Eclipse Adoptium\jdk-17.0.21.102-hotspot`; Maven 3.9.16 at `C:\dev\tools\apache-maven-3.9.16` (zip install; winget id `Apache.Maven` does not exist). Neither is on PATH and JAVA_HOME is unset: export both per shell before mvn. Run Maven via `cmd /c "C:\dev\tools\mvn.bat <goals>"` (wrapper sets JAVA_HOME+PATH; direct `sh bin/mvn` and bash->cmd inline quoting both fail).
+- **FFT sign convention:** all three implementations (FFTBase, FFTOptimized8, FFTOptimized16) compute kernel e^(+2πijk/n) for `forward=true` — i.e. the textbook INVERSE — while Javadocs document e^(-2πijk/n). Self-consistent: round-trips correct, magnitudes unaffected, which is why the 675-test suite passes. DO NOT "fix" the kernel without auditing every phase consumer (FFTResult.getPhase, correlations).
+- **FFT algorithm structure (FFTOptimized8):** DIF variant with twiddle distribution shifted toward later stages (stage twiddle powers: [0,0,0,0], [0,0,2,2], [0,2,1,3]); verified numerically equivalent to FFTBase.
+
+## Key Learnings (session 2026-12-09)
+
+- **`tk` wrapper does not exist** despite RTK instructions saying "prefix with tk". The installed binary is `rtk` (winget). Use `rtk <cmd>` or plain commands.
+- **Toolchain (this machine, C:\dev):** JDK 17 = Temurin 17.0.21 at `C:\Program Files\Eclipse Adoptium\jdk-17.0.21.102-hotspot`; Maven 3.9.16 at `C:\dev\tools\apache-maven-3.9.16` (zip install; winget id `Apache.Maven` does not exist). Neither is on PATH and JAVA_HOME is unset: export both per shell before mvn. Run Maven via `cmd /c "C:\dev\tools\mvn.bat <goals>"` (wrapper sets JAVA_HOME+PATH; direct `sh bin/mvn` and bash->cmd inline quoting both fail).
+- **FFT sign convention:** all three implementations (FFTBase, FFTOptimized8, FFTOptimized16) compute kernel e^(+2*pi*i*j*k/n) for `forward=true` — i.e. the textbook INVERSE — while Javadocs document e^(-2*pi*i*j*k/n). Self-consistent: round-trips correct, magnitudes unaffected, which is why the 675-test suite passes. DO NOT "fix" the kernel without auditing every phase consumer (FFTResult.getPhase, correlations).
+- **FFT algorithm structure (FFTOptimized8):** DIF variant with twiddle distribution shifted toward later stages (stage twiddle powers: [0,0,0,0], [0,0,2,2], [0,2,1,3]); verified numerically equivalent to FFTBase.
+
+- **JaCoCo gate NOT enforced by the build**: pom has only prepare-agent + report executions, no check goal - CLAUDE.md's "enforces 90% line / 85% branch" claim does not match the pom. Coverage is reported, never enforced.
+- **JAR-path verification recipe** (for auto-discovery changes): `mvn package -DskipTests`, then run a launcher with `-cp <project jar>;<~/.m2 slf4j-api jar>;...` (SLF4J is compile-scope, not shaded into the jar; jar lacks META-INF/services). Set MSYS2_ARG_CONV_EXCL='*' + MSYS_NO_PATHCONV=1 to keep Windows-style `;` classpaths intact from bash.
+- **FFTResult.getMagnitudes() returns length n (full spectrum)**: valid bins are 0..n/2, upper half mirrors. Any harmonic/peak indexing must bound at n/2.
+- **PitchDetectionDemo pins capture at AudioConstants.SAMPLE_RATE** (AudioFormat line 105) - default-rate bin conversions in demos are consistent today; don't "fix" callers without wiring format.getSampleRate() through.
+
+- **TargetDataLine.read in loops**: fills are partial-capable; always loop until frame complete. A pacing sleep INSIDE the capture loop overflows the line buffer (audio dropped) - block on read instead; 4096-sample frames pace the loop naturally (~93 ms at 44.1 kHz).
+- **PitchDetectionUtils fingerprint now spread-samples the window and hashes length** (bug-009). If touching cache logic again: quantize to 1e-3, stride = len/min(32,len), include len + RMS.
+- **Demo "BACKWARD COMPATIBILITY WRAPPER METHODS"** in PitchDetectionDemo exist for reflection-based tests; PitchDetectionDemoTest does NOT exercise processAudioStream (hardware path untested by design).
+
+- **Javadoc heading hierarchy (enforced by strict doclint in javadoc:javadoc)**: class/package docs = implicit H1 -> use `<h2>` for sections; method docs = implicit H3 -> use `<h4>`; escape raw `<` in `@param` text as `&lt;` (e.g. ranges "0 <= k < n"). `mvn javadoc:javadoc` (maven-javadoc-plugin 3.12) now passes strict; keep it that way.
+- **ci javadoc.yml runs `mvn javadoc:javadoc`** - it must have been failing/red before this fix (strict doclint errors repo-wide).

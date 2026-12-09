@@ -26,23 +26,11 @@
  *     <td>Specialized</td>
  *     <td>FFT8 decomposition with precomputed FFT16 twiddles</td>
  * </tr>
- * <tr>
- *     <td>Helpers</td>
- *     <td>{@link com.fft.optimized.OptimizedFFTUtils}</td>
- *     <td>N/A</td>
- *     <td>Shared utility methods</td>
- * </tr>
- * <tr>
- *     <td>Historical scaffold</td>
- *     <td>{@link com.fft.optimized.OptimizedFFTFramework}</td>
- *     <td>N/A</td>
- *     <td>Legacy framework retained for reference</td>
- * </tr>
  * </table>
  *
  * <h2>Optimization Strategies</h2>
  *
- * <h3>FFT8: Manual Optimization</h3>
+ * <h2>FFT8: Manual Optimization</h2>
  * <ul>
  * <li><b>Complete Loop Unrolling:</b> All 3 stages manually unrolled (8 = 2³)</li>
  * <li><b>Hardcoded Twiddles:</b> W₈⁰, W₈¹, W₈², W₈³ as static final constants</li>
@@ -50,7 +38,7 @@
  * <li><b>Zero Loop Overhead:</b> Straight-line code eliminates all branching</li>
  * </ul>
  *
- * <h3>Universal: Twiddle Factor Cache (30-50% speedup)</h3>
+ * <h2>Universal: Twiddle Factor Cache (30-50% speedup)</h2>
  * <ul>
  * <li><b>Precomputed Tables:</b> cos/sin values cached for sizes 8-4096</li>
  * <li><b>Array Lookup:</b> Replaces Math.cos/sin calls (43-56% of original time)</li>
@@ -58,7 +46,7 @@
  * <li><b>Universal Benefit:</b> All implementations gain 30-50% speedup</li>
  * </ul>
  *
- * <h3>Why Manual Unrolling Only for FFT8</h3>
+ * <h2>Why Manual Unrolling Only for FFT8</h2>
  * <ul>
  * <li><b>Complexity:</b> FFT16+ has 4+ stages, 32+ butterflies, 6+ bit-reversal swaps</li>
  * <li><b>Diminishing Returns:</b> Twiddle cache already provides 30-50% speedup</li>
@@ -68,7 +56,7 @@
  *
  * <h2>Implementation Guidelines</h2>
  *
- * <h3>For Contributors Adding New Optimizations</h3>
+ * <h2>For Contributors Adding New Optimizations</h2>
  * <ol>
  * <li><b>Start with Correctness:</b> Verify against FFTBase output (error &lt;1e-10)</li>
  * <li><b>Measure Baseline:</b> Profile current performance with heavy warmup (10K+ iterations)</li>
@@ -78,7 +66,7 @@
  * <li><b>Document Technique:</b> Explain optimization in class JavaDoc</li>
  * </ol>
  *
- * <h3>Annotation Requirements</h3>
+ * <h2>Annotation Requirements</h2>
  * <pre>{@code
  * @FFTImplementation(
  *     size = 512,                    // Exact size supported
@@ -90,7 +78,7 @@
  *
  * <h2>Usage Examples</h2>
  *
- * <h3>Direct Usage (Optimal)</h3>
+ * <h2>Direct Usage (Optimal)</h2>
  * <pre>{@code
  * // Direct instantiation for known size
  * FFTOptimized8 fft = new FFTOptimized8();
@@ -98,7 +86,7 @@
  * FFTResult result = fft.transform(real, true);
  * }</pre>
  *
- * <h3>Factory-Based Usage (Flexible)</h3>
+ * <h2>Factory-Based Usage (Flexible)</h2>
  * <pre>{@code
  * // Factory selects optimal implementation
  * FFTFactory factory = new DefaultFFTFactory();
@@ -108,7 +96,7 @@
  *
  * <h2>Performance Measurement</h2>
  *
- * <h3>Proper Benchmarking Technique</h3>
+ * <h2>Proper Benchmarking Technique</h2>
  * <pre>{@code
  * FFTOptimized8 fft = new FFTOptimized8();
  * double[] real = new double[8];

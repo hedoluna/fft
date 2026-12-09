@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
  * methodology. It combines the pitch detection capabilities with melody pattern matching
  * to identify songs from hummed or played melodies.</p>
  * 
- * <h3>Recognition Process:</h3>
+ * <h2>Recognition Process:</h2>
  * <ol>
  * <li><b>Pitch Detection:</b> Extract fundamental frequencies from audio signal</li>
  * <li><b>Melody Segmentation:</b> Group frequencies into discrete notes</li>
@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
  * <li><b>Ranking:</b> Score matches and return most likely candidates</li>
  * </ol>
  * 
- * <h3>Features:</h3>
+ * <h2>Features:</h2>
  * <ul>
  * <li><b>Robust Melody Database:</b> Extensive collection of well-known songs</li>
  * <li><b>Partial Matching:</b> Can identify songs from melody fragments</li>
@@ -1574,7 +1574,8 @@ public class SongRecognitionDemo {
             int secondHarmonicBin = fundamentalBin * 2;
             int thirdHarmonicBin = fundamentalBin * 3;
 
-            if (secondHarmonicBin >= magnitudes.length || thirdHarmonicBin >= magnitudes.length) {
+            int nyquistBin = magnitudes.length / 2;
+            if (secondHarmonicBin >= nyquistBin || thirdHarmonicBin >= nyquistBin) {
                 return false;
             }
 

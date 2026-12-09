@@ -13,7 +13,7 @@ import java.util.List;
  * the FFTBase reference implementation. This addresses the CONSENSUS_ANALYSIS.md
  * P1 recommendation for automated validation infrastructure.</p>
  *
- * <h3>Key Features:</h3>
+ * <h2>Key Features:</h2>
  * <ul>
  *   <li>Capture intermediate values after each FFT stage</li>
  *   <li>Compare optimized implementation against FFTBase at each stage</li>
@@ -21,7 +21,7 @@ import java.util.List;
  *   <li>Generate detailed validation reports</li>
  * </ul>
  *
- * <h3>Usage Example:</h3>
+ * <h2>Usage Example:</h2>
  * <pre>{@code
  * FFTValidationFramework validator = new FFTValidationFramework(8, 1e-10);
  * validator.setInput(realData, imagData);

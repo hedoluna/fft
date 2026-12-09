@@ -22,7 +22,7 @@ import java.util.function.Supplier;
  * selection when multiple implementations are available for the same size.
  * </p>
  * 
- * <h3>Implementation Selection Strategy:</h3>
+ * <h2>Implementation Selection Strategy:</h2>
  * <ol>
  * <li>Look for registered optimized implementations for the exact size</li>
  * <li>Select the implementation with the highest priority</li>
@@ -30,7 +30,7 @@ import java.util.function.Supplier;
  * exists</li>
  * </ol>
  * 
- * <h3>Thread Safety:</h3>
+ * <h2>Thread Safety:</h2>
  * <p>
  * This implementation is thread-safe and can be used concurrently from multiple
  * threads.
@@ -79,12 +79,12 @@ public class DefaultFFTFactory implements FFTFactory {
     private void registerDefaultImplementations() {
         // Register known optimized implementations explicitly as safety net.
         // Auto-discovery may fail in JAR/security-restricted environments.
-        registerImplementation(8, com.fft.optimized.FFTOptimized8::new, 50);
-        registerImplementation(16, com.fft.optimized.FFTOptimized16::new, 45);
+        registerImplementation(8, com.fft.optimized.FFTOptimized8.class, com.fft.optimized.FFTOptimized8::new, 50);
+        registerImplementation(16, com.fft.optimized.FFTOptimized16.class, com.fft.optimized.FFTOptimized16::new, 45);
 
         // Register FFTBase as fallback for all power-of-two sizes up to 65536
         for (int size = 2; size <= 65536; size *= 2) {
-            registerImplementation(size, FFTBase::new, 0);
+            registerImplementation(size, FFTBase.class, FFTBase::new, 0);
         }
     }
 
@@ -145,15 +145,12 @@ public class DefaultFFTFactory implements FFTFactory {
 
     @Override
     public synchronized void registerImplementation(int size, Supplier<FFT> implementation, int priority) {
-        if (!isPowerOfTwo(size)) {
-            throw new IllegalArgumentException("Size must be a power of 2, got: " + size);
-        }
+        validateRegistration(size, implementation);
 
-        if (implementation == null) {
-            throw new IllegalArgumentException("Implementation supplier cannot be null");
-        }
-
-        // Verify annotation presence (lenient for testing) and dedupe by (size, class)
+        // Dedupe by (size, class); resolving the class requires one instantiation
+        // because a bare supplier carries no type info. Prefer the
+        // registerImplementation(int, Class, Supplier, int) overload, which
+        // dedupes without instantiating anything.
         String dedupKey = null;
         try {
             Class<?> clazz = implementation.get().getClass();
@@ -170,6 +167,47 @@ public class DefaultFFTFactory implements FFTFactory {
             return;
         }
 
+        addEntry(size, implementation, priority);
+    }
+
+    /**
+     * Registers an implementation with its class for deduplication.
+     * Preferred over the supplier-only variant: no instantiation is needed
+     * to build the dedup key or verify the annotation.
+     *
+     * @param size FFT size this implementation supports
+     * @param clazz implementation class, used for dedup and annotation check
+     * @param implementation supplier creating the instances
+     * @param priority selection priority (highest wins)
+     */
+    public synchronized void registerImplementation(int size, Class<? extends FFT> clazz,
+            Supplier<FFT> implementation, int priority) {
+        validateRegistration(size, implementation);
+
+        if (!clazz.isAnnotationPresent(FFTImplementation.class)) {
+            logger.warn("FFT implementation {} should be annotated with @FFTImplementation", clazz.getName());
+        }
+
+        String dedupKey = size + "::" + clazz.getName() + "::" + priority;
+        if (!registeredKeys.add(dedupKey)) {
+            logger.debug("Skipping duplicate registration for {}", dedupKey);
+            return;
+        }
+
+        addEntry(size, implementation, priority);
+    }
+
+    private static void validateRegistration(int size, Supplier<FFT> implementation) {
+        if (!isPowerOfTwo(size)) {
+            throw new IllegalArgumentException("Size must be a power of 2, got: " + size);
+        }
+
+        if (implementation == null) {
+            throw new IllegalArgumentException("Implementation supplier cannot be null");
+        }
+    }
+
+    private void addEntry(int size, Supplier<FFT> implementation, int priority) {
         implementations.computeIfAbsent(size, k -> new CopyOnWriteArrayList<>())
                 .add(new ImplementationEntry(implementation, priority));
 

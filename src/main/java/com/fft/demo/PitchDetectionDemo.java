@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * and detects the fundamental frequency (pitch) in real-time. It provides the
  * foundation for the second goal of song recognition using Parsons code.</p>
  * 
- * <h3>Features:</h3>
+ * <h2>Features:</h2>
  * <ul>
  * <li><b>Real-time Audio Capture:</b> Uses Java Sound API to capture microphone input</li>
  * <li><b>FFT-based Analysis:</b> Leverages optimized FFT implementations for frequency analysis</li>
@@ -32,7 +32,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * <li><b>Parsons Code Preparation:</b> Tracks pitch changes for melody analysis</li>
  * </ul>
  * 
- * <h3>Algorithm Overview:</h3>
+ * <h2>Algorithm Overview:</h2>
  * <pre>
  * 1. Capture audio samples from microphone
  * 2. Apply windowing function (Hamming window) to reduce spectral leakage
@@ -44,9 +44,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * 8. Track pitch changes for Parsons code generation
  * </pre>
  *
- * <h3>Key Improvements:</h3>
+ * <h2>Key Improvements:</h2>
  * <ul>
- * <li><b>Spectral Method:</b> FFT-based pitch detection with 44x better accuracy than YIN</li>
+ * <li><b>Spectral Method (primary):</b> FFT-based pitch detection with 0.92% error; YIN (~0.83% on clean tones) as validation pass</li>
  * <li><b>Subharmonic Detection:</b> Validates YIN results to avoid octave errors</li>
  * <li><b>Voicing Detection:</b> Distinguishes between sound and silence</li>
  * <li><b>Median Filtering:</b> Reduces pitch jitter for stable detection</li>
@@ -196,10 +196,21 @@ public class PitchDetectionDemo {
         int frameCount = 0;
         
         while (running.get()) {
-            // Read audio data
-            int bytesRead = microphone.read(buffer, 0, buffer.length);
-            if (bytesRead <= 0) continue;
-            
+            // Fill the entire frame before analyzing: TargetDataLine.read may
+            // return fewer bytes than requested (start-up transient, line
+            // stopping), and a partially-filled frame would distort the FFT window.
+            int bytesRead = 0;
+            while (bytesRead < buffer.length && running.get()) {
+                int read = microphone.read(buffer, bytesRead, buffer.length - bytesRead);
+                if (read <= 0) {
+                    break;
+                }
+                bytesRead += read;
+            }
+            if (bytesRead < buffer.length) {
+                continue;
+            }
+
             // Convert bytes to double samples
             convertBytesToSamples(buffer, audioSamples, bytesRead);
             
@@ -224,7 +235,7 @@ public class PitchDetectionDemo {
             PitchDetectionResult pitchResult;
 
             if (isVoiced) {
-                // Detect pitch using spectral method (most accurate: 0.92% error vs YIN's 40.6%)
+                // Detect pitch using spectral method (primary: 0.92% error; YIN ~0.83% kept as validation pass)
                 pitchResult = detectPitch(spectrum);
 
                 // Validate with YIN to detect potential issues
@@ -261,13 +272,6 @@ public class PitchDetectionDemo {
             updateParsonsSequence(pitchResult);
             
             frameCount++;
-            
-            // Small delay to make output readable
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException e) {
-                break;
-            }
         }
     }
     

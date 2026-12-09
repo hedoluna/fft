@@ -9,7 +9,7 @@ import java.lang.annotation.*;
  * in the factory system. Annotated classes will be discovered at runtime and automatically
  * registered with the appropriate priority.</p>
  * 
- * <h3>Usage Example:</h3>
+ * <h2>Usage Example:</h2>
  * <pre>{@code
  * @FFTImplementation(size = 1024, priority = 50, description = "Optimized for size 1024")
  * public class FFTOptimized1024 implements FFT {

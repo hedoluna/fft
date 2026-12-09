@@ -12,7 +12,7 @@ import java.util.function.Supplier;
  * allows for extensible implementation selection and registration of new
  * optimized implementations.</p>
  * 
- * <h3>Design Goals:</h3>
+ * <h2>Design Goals:</h2>
  * <ul>
  * <li><b>Extensibility:</b> Allow runtime registration of new implementations</li>
  * <li><b>Performance:</b> Automatic selection of optimal implementations</li>

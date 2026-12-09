@@ -2,3 +2,29 @@
 
 > Chronological action log. Hooks and AI append to this file automatically.
 > Old sessions are consolidated by the daemon weekly.
+| 11:30 | Full codebase check started; static review of core/optimized/utils/factory + scout on audio layer | src/**, docs | 27 findings collected, 1 significant (FFT forward convention) | ~18k |
+| 11:40 | Installed Temurin JDK 17.0.21 via winget (machine-wide UAC) | - | OK | ~1k |
+| 11:45 | Installed Maven 3.9.16 zip to C:/dev/tools (winget has no Apache.Maven pkg; dlcdn 3.9.11 URL 404s) | C:/dev/tools | OK | ~1k |
+| 11:50 | Python port verification: FFTBase forward=true = e^(+i-theta) kernel (= textbook inverse); FFTOptimized8/16 consistent with FFTBase (max diff 9e-16, 200 random complex signals); magnitudes/round-trips unaffected | FFTBase.java, FFTOptimized8.java, FFTOptimized16.java | Confirmed convention-vs-Javadoc mismatch | ~3k |
+| 11:52 | `tk` prefix from RTK instructions does not exist on this machine; binary is `rtk` | - | Use `rtk <cmd>` or plain commands | ~1k |
+
+| 11:30 | Full codebase check started; static review of core/optimized/utils/factory + scout on audio layer | src/**, docs | 27 findings collected, 1 significant (FFT forward convention) | ~18k |
+| 11:40 | Installed Temurin JDK 17.0.21 via winget (machine-wide UAC) | - | OK | ~1k |
+| 11:45 | Installed Maven 3.9.16 zip to C:/dev/tools (winget has no Apache.Maven pkg; dlcdn 3.9.11 URL 404s) | C:/dev/tools | OK | ~1k |
+| 11:50 | Python port verification: FFTBase forward=true = e^(+i*theta) kernel (= textbook inverse); FFTOptimized8/16 consistent with FFTBase (max diff 9e-16, 200 random complex signals); magnitudes/round-trips unaffected | FFTBase.java, FFTOptimized8.java, FFTOptimized16.java | Confirmed convention-vs-Javadoc mismatch | ~3k |
+| 11:52 | `tk` prefix from RTK instructions does not exist on this machine; binary is `rtk` | - | Use `rtk <cmd>` or plain commands | ~1k |
+
+| 11:58 | mvn clean compile test on fresh toolchain | pom.xml, src/** | BUILD SUCCESS: 675 tests, 0 failures, 1 skipped (env-dependent perf test), 1:43 min - matches CLAUDE.md claims | ~2k |
+| 11:59 | Spot-verified scout claims in source: PitchDetectionUtils.java:546 mirror-bin bound, FrequencyUtils.java:26/50 hardcoded SAMPLE_RATE, FFTImplementationDiscovery.java:236 JAR stub + 114 setAccessible uncaught InaccessibleObjectException, DefaultFFTFactory.java:159 dedup instantiation, stale 44x/40.6% claims (PitchDetectionDemo.java:49,227; PitchDetectionUtils.java:390), 5 dead constants | src/main/java | All confirmed | ~2k |
+
+| 12:05 | Fix #1-6: Nyquist bounds (PitchDetectionUtils:548, SongRecognitionDemo:1577), sampleRate overloads (FrequencyUtils), stale accuracy claims (3 spots), JAR scan implemented (FFTImplementationDiscovery), setAccessible multicatch, class-based factory dedup (DefaultFFTFactory) | 6 files | 14 edits applied | ~6k |
+| 12:10 | Targeted tests (10 classes incl. accuracy+factory+integration) | - | 207 tests, 0 failures | ~1k |
+| 12:15 | JAR end-to-end: mvn package -DskipTests + launcher vs packaged jar (slf4j-api from ~/.m2 needed on cp; JarURLConnection import is java.net not java.util.jar) | FFTImplementationDiscovery | Discovery in-jar: 2 impls found, count(8)=2, dedup OK | ~2k |
+| 12:20 | Full suite after all fixes | pom.xml | BUILD SUCCESS: 675 tests, 0 failures, 1 skipped (documented env-dependent) | ~1k |
+
+| 11:33 | Final 3 fixes: 5 dead constants + 13 pinning tests removed (675->662), spread-length fingerprint (collision-proof), fill-frame capture loop + sleep(100) removed (natural ~93ms pacing) | AudioAlgorithmConstants(.Test), PitchDetectionUtils, PitchDetectionDemo | 12 edits; targeted 102 tests green; port-verified fingerprint edge cases (old collided, new no; same-signal hits preserved; empty safe) | ~5k |
+| 11:35 | Full gate after all session fixes | - | BUILD SUCCESS 1:26; surefire total 662 tests, 0 failures, 1 skipped (documented env-dependent) | ~1k |
+
+| 11:45 | bug-001 docs fix: sign-convention note in FFT interface, corrected kernels in FFTBase (formulas + @param DIRECT), twiddle comment in FFTOptimized8; TwiddleFactorCache left (table docs accurate) | FFT.java, FFTBase.java, FFTOptimized8.java | 5 edits; mvn compile javadoc:javadoc -Ddoclint=none SUCCESS, zero new warnings; doclint-strict failure pre-existing repo-wide | ~3k |
+
+| 11:50 | Javadoc headings fixed repo-wide: h3->h2 at class level (75 occurrences, 23 main files + 2 test files), method-level h4 restored in FFTBase.fft, raw '<' escaped in TwiddleFactorCache params, 2 dead @link rows (OptimizedFFTUtils/OptimizedFFTFramework, removed classes) deleted from optimized/package-info | 25 files | mvn javadoc:javadoc strict doclint: BUILD SUCCESS (was failing repo-wide); mvn clean compile test: BUILD SUCCESS | ~4k |

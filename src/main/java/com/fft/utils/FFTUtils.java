@@ -13,7 +13,7 @@ import com.fft.factory.FFTFactory;
  * includes helper methods for common signal processing tasks, data manipulation, and
  * result extraction.</p>
  * 
- * <h3>Key Features:</h3>
+ * <h2>Key Features:</h2>
  * <ul>
  * <li><b>Automatic Implementation Selection:</b> Chooses the fastest available FFT implementation</li>
  * <li><b>Convenient Wrapper Methods:</b> Simplified interfaces for common use cases</li>
@@ -23,7 +23,7 @@ import com.fft.factory.FFTFactory;
  * <li><b>Zero Padding:</b> Automatic extension of signals to power-of-2 lengths</li>
  * </ul>
  * 
- * <h3>Usage Examples:</h3>
+ * <h2>Usage Examples:</h2>
  * <pre>{@code
  * // Simple FFT with automatic implementation selection
  * double[] signal = {1, 2, 3, 4, 5, 6, 7, 8};

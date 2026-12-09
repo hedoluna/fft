@@ -11,7 +11,7 @@ import com.fft.factory.FFTImplementation;
  * through complete loop unrolling, hardcoded twiddle factors, and inline bit-reversal.
  * Target: 2.0x speedup over FFTBase.</p>
  *
- * <h3>FASE 2 Optimization Techniques:</h3>
+ * <h2>FASE 2 Optimization Techniques:</h2>
  * <ul>
  * <li><b>Complete Loop Unrolling:</b> All 3 stages manually unrolled (8 = 2³)</li>
  * <li><b>Hardcoded Twiddle Factors:</b> W₈⁰, W₈¹, W₈², W₈³ precomputed</li>
@@ -37,7 +37,9 @@ public class FFTOptimized8 implements FFT {
     private static final double NORM_FACTOR = 1.0 / Math.sqrt(8.0);  // 1/√8 ≈ 0.353553
 
     // Twiddle factors for FFT-8 (hardcoded for maximum performance)
-    // W₈ᵏ = e^(-2πik/8) = cos(2πk/8) - i*sin(2πk/8)
+    // W₈ᵏ = cos(2πk/8) + i*sin(2πk/8); the sign flag selects the kernel:
+    // forward multiplies by e^(+2πik/8), inverse by e^(-2πik/8)
+    // (library-wide sign convention: see the FFT interface Javadoc)
     private static final double W8_1_COS = 0.7071067811865476;   // cos(π/4) = √2/2
     private static final double W8_1_SIN = 0.7071067811865475;   // sin(π/4) = √2/2
     private static final double W8_3_COS = -0.7071067811865475;  // cos(3π/4) = -√2/2

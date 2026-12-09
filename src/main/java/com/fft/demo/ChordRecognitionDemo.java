@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
  * multiple simultaneous frequencies and identifying chord types (major, minor, etc.).
  * It extends melody recognition to include harmonic analysis for complete music understanding.</p>
  *
- * <h3>Chord Recognition Process:</h3>
+ * <h2>Chord Recognition Process:</h2>
  * <ol>
  * <li><b>Multi-Pitch Detection:</b> Extract multiple fundamental frequencies from spectrum</li>
  * <li><b>Chord Identification:</b> Analyze frequency relationships to identify chord types</li>
@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  * <li><b>Harmony Matching:</b> Compare against known chord progressions</li>
  * </ol>
  *
- * <h3>Features:</h3>
+ * <h2>Features:</h2>
  * <ul>
  * <li><b>Real-time Chord Detection:</b> Identify chords in audio streams</li>
  * <li><b>Progression Recognition:</b> Recognize common chord sequences</li>

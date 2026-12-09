@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * database matching (like SongRecognitionDemo) to recognize melodies as you
  * whistle, hum, or sing them!</p>
  *
- * <h3>Features:</h3>
+ * <h2>Features:</h2>
  * <ul>
  * <li><b>Live Microphone Input:</b> Captures audio from your microphone in real-time</li>
  * <li><b>Spectral Pitch Detection:</b> 0.92% error rate using FFT-based analysis</li>
@@ -38,7 +38,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * <li><b>Partial Matching:</b> Works with melody fragments (60-80% accuracy)</li>
  * </ul>
  *
- * <h3>How to Use:</h3>
+ * <h2>How to Use:</h2>
  * <pre>
  * 1. Run: mvn exec:java -Dexec.mainClass="com.fft.demo.RealTimeSongRecognitionDemo"
  * 2. Whistle, hum, or sing a melody into your microphone
@@ -46,7 +46,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * 4. Press Ctrl+C to stop
  * </pre>
  *
- * <h3>Algorithm:</h3>
+ * <h2>Algorithm:</h2>
  * <pre>
  * 1. Capture audio from microphone (44.1 kHz)
  * 2. Detect pitch using spectral FFT method

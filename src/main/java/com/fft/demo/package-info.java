@@ -7,7 +7,7 @@
  *
  * <h2>Demonstration Applications</h2>
  *
- * <h3>{@link com.fft.demo.PitchDetectionDemo} - Real-Time Pitch Detection</h3>
+ * <h2>{@link com.fft.demo.PitchDetectionDemo} - Real-Time Pitch Detection</h2>
  * <ul>
  * <li><b>Purpose:</b> Real-time pitch detection from microphone input</li>
  * <li><b>Algorithm:</b> YIN algorithm with voicing detection</li>
@@ -16,7 +16,7 @@
  * <li><b>Run:</b> {@code mvn exec:java -Dexec.mainClass="com.fft.demo.PitchDetectionDemo"}</li>
  * </ul>
  *
- * <h3>{@link com.fft.demo.SongRecognitionDemo} - Melody Recognition</h3>
+ * <h2>{@link com.fft.demo.SongRecognitionDemo} - Melody Recognition</h2>
  * <ul>
  * <li><b>Purpose:</b> Recognize songs from hummed or played melodies</li>
  * <li><b>Method:</b> Parsons code generation and pattern matching</li>
@@ -25,7 +25,7 @@
  * <li><b>Run:</b> {@code mvn exec:java -Dexec.mainClass="com.fft.demo.SongRecognitionDemo"}</li>
  * </ul>
  *
- * <h3>{@link com.fft.demo.ChordRecognitionDemo} - Harmonic Analysis</h3>
+ * <h2>{@link com.fft.demo.ChordRecognitionDemo} - Harmonic Analysis</h2>
  * <ul>
  * <li><b>Purpose:</b> Detect musical chords and progressions</li>
  * <li><b>Method:</b> Multi-pitch detection with harmonic matching</li>
@@ -33,7 +33,7 @@
  * <li><b>Run:</b> {@code mvn exec:java -Dexec.mainClass="com.fft.demo.ChordRecognitionDemo"}</li>
  * </ul>
  *
- * <h3>{@link com.fft.demo.SimulatedPitchDetectionDemo} - Performance Validation</h3>
+ * <h2>{@link com.fft.demo.SimulatedPitchDetectionDemo} - Performance Validation</h2>
  * <ul>
  * <li><b>Purpose:</b> Validate pitch detection accuracy with synthetic signals</li>
  * <li><b>Features:</b> Single tones, chords, noisy signals, melody sequences</li>
@@ -41,7 +41,7 @@
  * <li><b>Run:</b> {@code mvn exec:java -Dexec.mainClass="com.fft.demo.SimulatedPitchDetectionDemo"}</li>
  * </ul>
  *
- * <h3>{@link com.fft.demo.RefactoringDemo} - API Migration Guide</h3>
+ * <h2>{@link com.fft.demo.RefactoringDemo} - API Migration Guide</h2>
  * <ul>
  * <li><b>Purpose:</b> Demonstrate migration from legacy to modern API</li>
  * <li><b>Coverage:</b> Factory pattern, immutable results, type safety</li>
@@ -50,7 +50,7 @@
  *
  * <h2>Utility Classes</h2>
  *
- * <h3>{@link com.fft.demo.ParsonsCodeUtils} - Music Information Retrieval</h3>
+ * <h2>{@link com.fft.demo.ParsonsCodeUtils} - Music Information Retrieval</h2>
  * <ul>
  * <li><b>Parsons Code Generation:</b> Convert pitch sequences to *UDUDRR format</li>
  * <li><b>Pattern Matching:</b> Fuzzy matching with configurable thresholds</li>
@@ -60,7 +60,7 @@
  *
  * <h2>Running the Demos</h2>
  *
- * <h3>From Maven</h3>
+ * <h2>From Maven</h2>
  * <pre>{@code
  * # Pitch detection
  * mvn exec:java -Dexec.mainClass="com.fft.demo.PitchDetectionDemo"
@@ -75,7 +75,7 @@
  * mvn exec:java -Dexec.mainClass="com.fft.demo.SimulatedPitchDetectionDemo"
  * }</pre>
  *
- * <h3>From IDE</h3>
+ * <h2>From IDE</h2>
  * <pre>{@code
  * // Simply run the main() method in any demo class
  * public static void main(String[] args) {
@@ -86,7 +86,7 @@
  *
  * <h2>Integration Examples</h2>
  *
- * <h3>Building a Musical Tuner</h3>
+ * <h2>Building a Musical Tuner</h2>
  * <pre>{@code
  * // Use pitch detection utilities from demos
  * AudioFormat format = new AudioFormat(44100, 16, 1, true, false);
@@ -108,7 +108,7 @@
  * }
  * }</pre>
  *
- * <h3>Song Recognition from Humming</h3>
+ * <h2>Song Recognition from Humming</h2>
  * <pre>{@code
  * // Capture melody and recognize song
  * List<Double> pitches = new ArrayList<>();
@@ -123,7 +123,7 @@
  * }
  * }</pre>
  *
- * <h3>Chord Recognition from Guitar</h3>
+ * <h2>Chord Recognition from Guitar</h2>
  * <pre>{@code
  * // Analyze audio frame for chord
  * FFTResult result = FFTUtils.fft(audioFrame);

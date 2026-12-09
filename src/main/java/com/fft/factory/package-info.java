@@ -35,7 +35,7 @@
  *
  * <h2>Usage Examples</h2>
  *
- * <h3>Basic Factory Usage</h3>
+ * <h2>Basic Factory Usage</h2>
  * <pre>{@code
  * FFTFactory factory = new DefaultFFTFactory();
  *
@@ -48,7 +48,7 @@
  * System.out.println("Available sizes: " + sizes);
  * }</pre>
  *
- * <h3>Implementation Information</h3>
+ * <h2>Implementation Information</h2>
  * <pre>{@code
  * FFTFactory factory = new DefaultFFTFactory();
  *
@@ -61,7 +61,7 @@
  * boolean supported = factory.supportsSize(2048);
  * }</pre>
  *
- * <h3>Custom Implementation Registration</h3>
+ * <h2>Custom Implementation Registration</h2>
  * <pre>{@code
  * FFTFactory factory = new DefaultFFTFactory();
  *
@@ -76,7 +76,7 @@
  * FFT fft = factory.createFFT(512);
  * }</pre>
  *
- * <h3>Creating Annotated Implementation</h3>
+ * <h2>Creating Annotated Implementation</h2>
  * <pre>{@code
  * @FFTImplementation(
  *     size = 256,

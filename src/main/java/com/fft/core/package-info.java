@@ -38,7 +38,7 @@
  *
  * <h2>Usage Examples</h2>
  *
- * <h3>Basic Forward Transform</h3>
+ * <h2>Basic Forward Transform</h2>
  * <pre>{@code
  * FFT fft = new FFTBase();
  * double[] real = {1, 2, 3, 4, 5, 6, 7, 8};
@@ -49,7 +49,7 @@
  * double[] phases = result.getPhases();
  * }</pre>
  *
- * <h3>Real-Valued Input</h3>
+ * <h2>Real-Valued Input</h2>
  * <pre>{@code
  * FFT fft = new FFTBase();
  * double[] signal = new double[256];
@@ -59,7 +59,7 @@
  * double[] powerSpectrum = result.getPowerSpectrum();
  * }</pre>
  *
- * <h3>Round-Trip Transform</h3>
+ * <h2>Round-Trip Transform</h2>
  * <pre>{@code
  * FFTBase fft = new FFTBase();
  * double[] original = {1, 2, 3, 4};

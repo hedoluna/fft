@@ -10,7 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Computing bit-reversal on-the-fly has O(n log n) complexity. This cache
  * precomputes lookup tables for common FFT sizes, reducing complexity to O(n).</p>
  *
- * <h3>Performance Impact:</h3>
+ * <h2>Performance Impact:</h2>
  * <ul>
  * <li>Without cache: O(n log n) - each of n elements requires O(log n) bit operations</li>
  * <li>With cache: O(n) - direct table lookup for each element</li>
@@ -18,14 +18,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * <li>Overall FFT impact: 4-6% faster (bit-reversal is ~8% of total time)</li>
  * </ul>
  *
- * <h3>Memory Usage:</h3>
+ * <h2>Memory Usage:</h2>
  * <ul>
  * <li>Each table uses 4 * size bytes (e.g., 512 bytes for size=128)</li>
  * <li>Precomputed sizes: 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096</li>
  * <li>Total memory: ~40 KB for all precomputed sizes</li>
  * </ul>
  *
- * <h3>Thread Safety:</h3>
+ * <h2>Thread Safety:</h2>
  * <p>This class is thread-safe. Multiple threads can safely access cached tables
  * and compute new tables for uncached sizes concurrently.</p>
  *
