@@ -249,6 +249,25 @@
       ],
       "occurrences": 1,
       "last_seen": "2026-12-09T15:30:00Z"
+    },
+    {
+      "id": "bug-016",
+      "timestamp": "2026-12-09T15:45:00Z",
+      "error_message": "Four of six demos (PitchDetectionDemo, SongRecognitionDemo, ChordRecognitionDemo, RealTimeSongRecognitionDemo) are logger-only (0 println) and logback-classic is test-scope, so the documented 'mvn exec:java' demo commands ran silently (SLF4J NOP) for ~55s with only the no-provider warning. exec-maven-plugin was not even declared in pom.xml (resolved by prefix).",
+      "file": "pom.xml",
+      "root_cause": "exec:java defaults to compile-scope classpath, excluding test-scope logback; logger-only demos therefore emit nothing via the documented run commands",
+      "fix": "Declared exec-maven-plugin 3.1.0 in pom.xml with <classpathScope>test</classpathScope> so logback is on the exec classpath; no scope/dependency change for library consumers. Verified: SongRecognitionDemo banner + scenarios now print; mvn clean compile test green (662)",
+      "tags": [
+        "demos",
+        "slf4j",
+        "exec-plugin",
+        "silent-output"
+      ],
+      "related_bugs": [
+        "bug-013"
+      ],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T15:45:00Z"
     }
   ]
 }
