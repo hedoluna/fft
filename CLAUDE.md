@@ -14,9 +14,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Java Fast Fourier Transform (FFT) library with factory pattern, auto-discovery, and audio processing. v2.1 release with proven performance optimizations (6-9% improvement), comprehensive testing, and advanced audio features.
 
 **✅ BUILD STATUS**: Maven 3.6.3 + Java 17, 662 tests (1 skipped - an environment-dependent performance test). All other tests pass; the micro-benchmark timing tests use a best-of-batches measurement so they no longer flake under host load.
-**🚀 PERFORMANCE**: v2.1 - 1.06-1.09x overall (6-9%), FFT8: 1.83-1.91x (83-91%), zero regressions
+**🚀 PERFORMANCE**: FFT8 up to 8.6x, FFT16 6.0x vs FFTBase (JMH measured Dec 2026 on dev workstation; Jan 2026 reference machine: FFT8 1.83-1.91x, overall 1.06-1.09x, zero regressions)
 **⚡ OPTIMIZATIONS**: System.arraycopy (2-3%), TwiddleFactorCache (30-50%), BitReversalCache (O(n) vs O(n log n))
-**✅ COVERAGE**: JaCoCo enforces 90% line / 85% branch coverage - verified passing
+**✅ COVERAGE**: JaCoCo report generated on every test run; 90% line / 85% branch are documented targets (no enforced `check` gate in pom.xml)
 **🎯 PITCH ACCURACY**: Spectral method primary (0.92% error); YIN now ~0.9% with textbook CMND + harmonic sieve (was 40.6% due to subharmonics). Spectral kept primary for noise robustness.
 **📅 LAST UPDATED**: December 9, 2026 (textbook YIN CMND fix re-validated, pitch-detection docs realigned)
 
@@ -240,7 +240,7 @@ git push origin <branch>           # Push to feature branch
   - ✅ **BitReversalCache**: O(n) vs O(n log n) complexity (universal, all sizes)
   - ✅ **System.arraycopy**: 33% faster array initialization (confirmed)
   - ✅ **Overall**: 1.06-1.09x speedup (6-9% improvement) - proven via real measurement
-  - ✅ All sizes: 100% correctness maintained (675 tests, 1 skipped)
+  - ✅ All sizes: 100% correctness maintained (662 tests, 1 skipped)
 
 **What Worked (Verified in v2.1):**
 - ✅ **Precomputed caches** (TwiddleFactorCache, BitReversalCache): Measurable production gains
@@ -291,7 +291,7 @@ mvn test -Dtest=FFTPerformanceBenchmarkTest
 ## Testing & Quality
 
 **Test Organization:**
-- Unit tests: `src/test/java/**/*Test.java` (675 tests, 1 skipped)
+- Unit tests: `src/test/java/**/*Test.java` (662 tests, 1 skipped)
 - **Skipped Tests**: 1 test skipped - `PerformanceRegressionTest$TwiddleCachePerformance` (too environment-dependent: cache speedup varies wildly across hosts). No tests are disabled for YIN — the subharmonic defect was fixed (see PITCH_DETECTION_ANALYSIS.md).
 - **Timing tests**: `PerformanceRegressionTest` micro-benchmarks use a best-of-batches measurement (`bestNanosPerOp`) to stay stable under host load rather than failing intermittently.
 - Accuracy tests: `src/test/java/com/fft/analysis/PitchDetectionAccuracyTest.java` (4 test scenarios)
@@ -301,7 +301,7 @@ mvn test -Dtest=FFTPerformanceBenchmarkTest
 - Failsafe runs integration tests during `mvn verify`
 
 **Quality Gates:**
-- JaCoCo enforces 90% line coverage, 85% branch coverage
+- JaCoCo report: 90% line / 85% branch coverage targets (report only — pom.xml binds `jacoco:report`, no enforced `check` gate)
 - SpotBugs static analysis (see spotbugs-exclude.xml for exclusions)
 - All tests must pass for build success
 - Property-based testing validates Parseval's theorem, energy conservation
@@ -355,8 +355,8 @@ mvn test -Dtest=FFTPerformanceBenchmarkTest
 
 **Performance Characteristics:**
 - Real-time capability: 44.1 kHz sampling rate
-- Pitch detection: 12,000+ detections/second
-- FFT processing: 4096-point in ~75ms
+- Pitch detection: ~3,700 spectral detections/second on 4096-sample buffers (measured Dec 2026; YIN cross-check ~600/second at 1.65 ms/op)
+- FFT processing (FFTBase, JMH `FFTLargeSizeBenchmark`): 512-pt ~21µs, 1024-pt ~41µs, 2048-pt ~89µs, 4096-pt ~0.21ms
 - Spectral method: faster than YIN (O(N log N); 4096-point FFT uses FFTBase + universal caches, no size-specific optimized class exists for 4096)
 - YIN algorithm: slower (O(N²) difference function); use JMH for rigorous figures
 
@@ -598,7 +598,7 @@ mvn test -Djava.util.logging.config.file=logging.properties
 - Full git history preserved for reference
 
 **Important Notes (v2.1 - January 2026):**
-- **Test suite**: 675 tests, 1 skipped
+- **Test suite**: 662 tests, 1 skipped
   - **1 skipped test**: `PerformanceRegressionTest$TwiddleCachePerformance` (environment-dependent timing, not a YIN issue)
   - **No YIN-disabled tests**: the subharmonic defect was fixed via the harmonic sieve
   - Includes PitchDetectionAccuracyTest.java with 4 comprehensive test scenarios (now with regression-guard assertions)
@@ -613,7 +613,7 @@ mvn test -Djava.util.logging.config.file=logging.properties
   - Overall: 1.06-1.09x with zero regressions
 - **Build configuration**:
   - Maven forkCount=0: Tests run in-process for faster execution
-  - JaCoCo coverage enforces 90% line / 85% branch
+  - JaCoCo coverage report (90% line / 85% branch targets; not enforced by a build gate)
   - SpotBugs disabled (Java 17 compatibility issue)
 - **Logging**: All code uses SLF4J API with Logback configuration (test scope only)
 

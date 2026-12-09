@@ -230,6 +230,25 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-09T12:30:00Z"
+    },
+    {
+      "id": "bug-015",
+      "timestamp": "2026-12-09T15:30:00Z",
+      "error_message": "Stale doc claims: JaCoCo 'enforces 90/85 gate' (pom binds only jacoco:report, no check goal); '4096-point FFT in ~75ms' (JMH measured 0.21ms, ~360x off); '12,000+ pitch detections/sec' (measured ~3,700 spectral, ~600 YIN); test count 675 (actual 662 after bug-012 pinning-test removal)",
+      "file": "CLAUDE.md, README.md",
+      "root_cause": "Claims written against older machine/code state and never re-measured; test count drifted when tests were removed",
+      "fix": "Re-measured with JMH (new FFTLargeSizeBenchmark 512-4096: 21us/41us/89us/0.21ms; PitchDetectionBenchmark YIN 1.65ms/op; spectral 271us/op) and corrected all claims in CLAUDE.md + README.md; header PERFORMANCE updated with Dec 2026 local JMH figures (FFT8 8.6x, FFT16 6.0x)",
+      "tags": [
+        "docs",
+        "stale-claims",
+        "benchmark",
+        "jacoco"
+      ],
+      "related_bugs": [
+        "bug-012"
+      ],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T15:30:00Z"
     }
   ]
 }

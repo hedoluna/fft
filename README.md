@@ -22,7 +22,7 @@ Enhanced and refactored in 2025 with modern Java patterns, comprehensive testing
 - **🧪 Comprehensive Testing**: large JUnit suite covering correctness, factory behavior, demos, performance checks, and regression scenarios
 - **🎵 Audio Processing**: Real-time pitch detection (0.92% error), song recognition using Parsons code, chord detection
 - **📦 Minimal Dependencies**: Core depends only on the SLF4J API (logging); audio demos use `javax.sound` from the JDK
-- **🔧 Maven Build**: Modern build system with quality gates (JaCoCo: 90% line, 85% branch coverage)
+- **🔧 Maven Build**: Modern build system with JaCoCo coverage reporting (90% line, 85% branch coverage targets)
 - **🆓 Public Domain**: Completely free for any use, commercial or academic
 
 ## 📦 Package Structure
@@ -229,7 +229,7 @@ The current optimization strategy is conservative:
 
 ### Audio Processing Performance
 - **Real-time Capability**: 44.1 kHz sampling rate supported
-- **Pitch Detection Speed**: 12,000+ detections/second (spectral method, faster than YIN's O(N²))
+- **Pitch Detection Speed**: ~3,700 spectral detections/second on 4096-sample buffers (measured Dec 2026; YIN cross-check ~600/second)
 - **Song Recognition**: 60-80% accuracy for partial melody sequences with improved pitch detection
 - **Noise Robustness**: Maintains accuracy down to 6dB SNR with voicing detection
 - **Pitch Accuracy**: 0.92% error across musical range (80Hz-2000Hz) with the spectral method
@@ -264,7 +264,7 @@ The current optimization strategy is conservative:
 ## 🧪 Testing and Quality
 
 ### Test Coverage
-- **675 Tests (1 skipped)**: Comprehensive coverage of all functionality (the skipped test is an environment-dependent performance check)
+- **662 Tests (1 skipped)**: Comprehensive coverage of all functionality (the skipped test is an environment-dependent performance check)
 - **Property-Based Testing**: Mathematical properties (Parseval's theorem, energy conservation)
 - **Performance Regression Testing**: Automated detection of performance degradation
 - **Audio Processing Tests**: Pitch detection accuracy and song recognition validation
@@ -284,7 +284,7 @@ cd fast-fourier-transform
 mvn clean compile test
 ```
 
-**Status**: Build succeeds with 675 tests (1 skipped, an environment-dependent performance check). Core functionality is operational with working auto-discovery and factory pattern.
+**Status**: Build succeeds with 662 tests (1 skipped, an environment-dependent performance check). Core functionality is operational with working auto-discovery and factory pattern.
 
 ### Running Demos
 ```bash
