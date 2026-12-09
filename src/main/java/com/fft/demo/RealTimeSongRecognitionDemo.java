@@ -72,6 +72,9 @@ public class RealTimeSongRecognitionDemo {
     // Pitch detection parameters
     private static final double MAGNITUDE_THRESHOLD = 0.01;
     private static final int SMOOTHING_WINDOW = 5;
+    // Voiced frames a stable pitch must hold before a REPEAT note is emitted:
+    // FFT_SIZE frames at 44.1kHz is ~93ms, so 2 frames ~ 190ms of hold.
+    private static final int STABLE_FRAMES_PER_REPEAT_NOTE = 2;
 
     // Song recognition parameters
     private static final int MIN_NOTES_FOR_RECOGNITION = 3;
@@ -83,6 +86,9 @@ public class RealTimeSongRecognitionDemo {
     private final List<DetectedNote> detectedNotes = new ArrayList<>();
     private final Map<String, MelodyEntry> melodyDatabase;
     private double lastStablePitch = 0.0;
+    private int stablePitchFrames = 0;
+    private int noteCount = 0;
+    private String lastParsonsCode = "";
 
     public RealTimeSongRecognitionDemo() {
         this.melodyDatabase = createMelodyDatabase();
@@ -158,8 +164,9 @@ public class RealTimeSongRecognitionDemo {
      */
     private void processAudioStream(TargetDataLine microphone) {
         byte[] buffer = new byte[AudioConstants.FFT_SIZE * 2]; // 16-bit samples
-        int noteCount = 0;
-        String lastParsonsCode = "";
+        noteCount = 0;
+        lastParsonsCode = "";
+        detectedNotes.clear();
 
         while (running.get()) {
             // Fill the entire frame before analyzing (as in PitchDetectionDemo):
@@ -207,27 +214,20 @@ public class RealTimeSongRecognitionDemo {
                     // Calculate median pitch for stability
                     double medianPitch = calculateMedian(new ArrayList<>(recentPitches));
 
-                    // Detect note change
                     if (isSignificantPitchChange(medianPitch, lastStablePitch)) {
-                        String noteName = FrequencyUtils.frequencyToNoteName(medianPitch);
-                        detectedNotes.add(new DetectedNote(medianPitch, noteName,
-                            System.currentTimeMillis()));
-                        lastStablePitch = medianPitch;
-                        noteCount++;
-
-                        logger.info("Note detected: {} ({} Hz)", noteName,
-                            String.format(java.util.Locale.ROOT, "%.1f", medianPitch));
-
-                        // Try recognition every N notes
-                        if (noteCount >= MIN_NOTES_FOR_RECOGNITION &&
-                            noteCount % UPDATE_EVERY_N_NOTES == 0) {
-
-                            String parsonsCode = generateParsonsCode(detectedNotes);
-
-                            if (!parsonsCode.equals(lastParsonsCode)) {
-                                lastParsonsCode = parsonsCode;
-                                recognizeAndDisplay(parsonsCode, noteCount);
-                            }
+                        // Pitch moved: emit a new (U/D) note and restart the hold counter.
+                        emitNote(medianPitch);
+                        stablePitchFrames = 0;
+                    } else {
+                        // Pitch held: after enough stable frames emit a REPEAT note.
+                        // Without this, consecutive emitted notes always differ by
+                        // more than the change threshold, so the 'R' branch of
+                        // generateParsonsCode could never fire and repeat-heavy
+                        // melodies in the database were unmatchable.
+                        stablePitchFrames++;
+                        if (stablePitchFrames >= STABLE_FRAMES_PER_REPEAT_NOTE) {
+                            emitNote(medianPitch);
+                            stablePitchFrames = 0;
                         }
                     }
                 }
@@ -237,6 +237,7 @@ public class RealTimeSongRecognitionDemo {
                     recentPitches.clear();
                     lastStablePitch = 0.0;
                 }
+                stablePitchFrames = 0;
             }
         }
     }
@@ -355,6 +356,31 @@ public class RealTimeSongRecognitionDemo {
 
         int distance = ParsonsCodeUtils.calculateEditDistance(s1, s2);
         return 1.0 - ((double) distance / maxLen);
+    }
+
+    /**
+     * Emits a detected (or repeated) note and triggers recognition on cadence.
+     */
+    private void emitNote(double pitch) {
+        String noteName = FrequencyUtils.frequencyToNoteName(pitch);
+        detectedNotes.add(new DetectedNote(pitch, noteName, System.currentTimeMillis()));
+        lastStablePitch = pitch;
+        noteCount++;
+
+        logger.info("Note detected: {} ({} Hz)", noteName,
+            String.format(java.util.Locale.ROOT, "%.1f", pitch));
+
+        // Try recognition every N notes
+        if (noteCount >= MIN_NOTES_FOR_RECOGNITION &&
+            noteCount % UPDATE_EVERY_N_NOTES == 0) {
+
+            String parsonsCode = generateParsonsCode(detectedNotes);
+
+            if (!parsonsCode.equals(lastParsonsCode)) {
+                lastParsonsCode = parsonsCode;
+                recognizeAndDisplay(parsonsCode, noteCount);
+            }
+        }
     }
 
     /**

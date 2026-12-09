@@ -23,5 +23,5 @@ jobs:
     - name: Check for outdated dependencies
       run: mvn versions:display-dependency-updates
 
-    - name: Check for dependency vulnerabilities
+    - name: Check dependency usage (unused/undeclared; not a vulnerability scan)
       run: mvn dependency:analyze

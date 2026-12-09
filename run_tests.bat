@@ -82,7 +82,11 @@ if not exist "src\test\java\com\fft\performance\*.java" (
     )
 ) else (
     echo Running JMH performance benchmarks...
-    mvn -q test-compile exec:java -Dexec.mainClass="org.openjdk.jmh.Main" -Dexec.args="-rf json -rff benchmark-results.json"
+    REM exec-maven-plugin cannot locate META-INF/BenchmarkList (documented in
+    REM run-jmh-benchmarks.bat); use direct java -cp instead.
+    call mvn -q test-compile
+    set "JMH_CP=target\test-classes;target\classes;%USERPROFILE%\.m2\repository\org\openjdk\jmh\jmh-core\1.37\jmh-core-1.37.jar;%USERPROFILE%\.m2\repository\org\openjdk\jmh\jmh-generator-annprocess\1.37\jmh-generator-annprocess-1.37.jar;%USERPROFILE%\.m2\repository\net\sf\jopt-simple\jopt-simple\5.0.4\jopt-simple-5.0.4.jar;%USERPROFILE%\.m2\repository\org\apache\commons\commons-math3\3.6.1\commons-math3-3.6.1.jar;%USERPROFILE%\.m2\repository\org\slf4j\slf4j-api\2.0.9\slf4j-api-2.0.9.jar;%USERPROFILE%\.m2\repository\ch\qos\logback\logback-classic\1.5.19\logback-classic-1.5.19.jar;%USERPROFILE%\.m2\repository\ch\qos\logback\logback-core\1.5.19\logback-core-1.5.19.jar"
+    java -cp "%JMH_CP%" org.openjdk.jmh.Main -rf json -rff benchmark-results.json
     
     if %errorlevel% neq 0 (
         echo.
@@ -125,17 +129,18 @@ echo ===============================================
 echo.
 echo The following optimized FFT implementations are available:
 echo.
-echo - FFTOptimized8    (8-point)   : Loop unrolling, precomputed trig
-echo - FFTOptimized16   (16-point)  : Complete loop unrolling, hardcoded bit-reversal
-echo - FFTOptimized32   (32-point)  : Unrolled loops, zero overhead
-echo - FFTOptimized64   (64-point)  : Precomputed trig, stage optimization
-echo - FFTOptimized128  (128-point) : Divide-and-conquer with optimized FFT16
-echo - FFTOptimized256  (256-point) : Recursive, decomposed, vectorized
-echo - FFTOptimized512  (512-point) : Block processing, cache-friendly
-echo - FFTOptimized1024 (1024-point): Hierarchical blocking, SIMD-ready
-echo - FFTOptimized2048 (2048-point): Advanced blocking, parallel-ready
-echo - FFTOptimized4096 (4096-point): Multi-level cache, vector-ready
-echo - FFTOptimized8192 (8192-point): High-performance, cache-optimized
+echo - FFTOptimized8    (8-point)   : Complete loop unrolling, hardcoded twiddles
+echo - FFTOptimized16   (16-point)  : Radix-2 split on two FFTOptimized8 blocks
+echo - FFTOptimized32   (32-point)  : Radix-2 split on two FFTOptimized16 blocks
+echo - FFTOptimized64   (64-point)  : Radix-2 split on two FFTOptimized32 blocks
+echo - FFTOptimized128  (128-point) : Radix-2 split on two FFTOptimized64 blocks
+echo - FFTOptimized256  (256-point) : Radix-2 split on two FFTOptimized128 blocks
+echo - FFTOptimized512  (512-point) : Radix-2 split on two FFTOptimized256 blocks
+echo - FFTOptimized1024 (1024-point): Radix-2 split on two FFTOptimized512 blocks
+echo - FFTOptimized2048 (2048-point): Radix-2 split on two FFTOptimized1024 blocks
+echo - FFTOptimized4096 (4096-point): Radix-2 split on two FFTOptimized2048 blocks
+echo - FFTOptimized8192 (8192-point): Radix-2 split on two FFTOptimized4096 blocks
+echo - (chain continues to FFTOptimized65536; sizes 2/4 and >65536 use FFTBase)
 echo.
 echo Each implementation is automatically tested for correctness
 echo against the baseline recursive FFT implementation.

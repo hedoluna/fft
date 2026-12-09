@@ -26,11 +26,8 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
-    - name: Build with Maven
-      run: mvn -B clean compile
-
-    - name: Run tests
-      run: mvn -B test
+    - name: Run tests and integration tests (coverage gate bound to verify)
+      run: mvn -B clean verify
 
     - name: Generate code coverage report
       if: matrix.java == '17'
@@ -42,9 +39,6 @@ jobs:
       with:
         file: ./target/site/jacoco/jacoco.xml
         fail_ci_if_error: false
-
-    - name: Run integration tests
-      run: mvn -B verify
 
     - name: Check for dependency issues
       if: matrix.java == '17'

@@ -539,8 +539,6 @@ public class SongRecognitionDemo {
             double conf1 = confidences[i-1];
             double conf2 = confidences[i];
 
-            // Weighted comparison based on confidence
-            double weightedRatio = (freq2 * conf2 + freq1 * conf1) / (conf1 + conf2);
             double ratio = freq2 / freq1;
 
             char direction;

@@ -526,6 +526,26 @@
    ],
    "occurrences": 1,
    "last_seen": "2026-12-09"
+  },
+  {
+   "id": "bug-031",
+   "timestamp": "2026-12-09T21:10:00+01:00",
+   "error_message": "Remaining review findings fixed: run_tests.bat JMH branch used mvn exec:java (documented broken, BenchmarkList not found); ci.yml uploaded coverage before verify ran the failing gate (red builds published green coverage) and dependency-check.yml labeled dependency:analyze as vulnerability scan; DefaultFFTFactory supplier overload instantiated per registration (17 throwaway FFTBase + spurious annotation warns); RealTimeSongRecognitionDemo Parsons 'R' branch unreachable (notes emitted only on >4% change, R band <=3%) making repeat-heavy DB melodies unmatchable; SongRecognitionDemo computed confidence-weighted ratio then discarded it.",
+   "file": "run_tests.bat, .github/workflows/ci.yml, dependency-check.yml, DefaultFFTFactory.java, RealTimeSongRecognitionDemo.java, SongRecognitionDemo.java",
+   "root_cause": "Script copied a broken invocation pattern; CI step ordering predates the coverage gate; supplier dedupe keyed on class requiring instantiation; note-detection threshold excludes repeats by construction; leftover dead computation.",
+   "fix": "Direct java -cp JMH invocation + corrected optimization summary claims in run_tests.bat; ci.yml runs clean verify before jacoco report/upload; dependency step renamed; supplier overload dedupes by (size,priority) without instantiating; realtime demo emits a REPEAT note after STABLE_FRAMES_PER_REPEAT_NOTE voiced frames of held pitch (note counters promoted to fields, emitNote helper); dead weightedRatio removed. Probe: supplier dedupe silent, FFTOptimized1024 still selected. Suite 752 green.",
+   "tags": [
+    "ci",
+    "scripts",
+    "factory",
+    "parsons",
+    "review"
+   ],
+   "related_bugs": [
+    "bug-030"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09"
   }
  ]
 }

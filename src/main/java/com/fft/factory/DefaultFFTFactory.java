@@ -143,22 +143,13 @@ public class DefaultFFTFactory implements FFTFactory {
     public synchronized void registerImplementation(int size, Supplier<FFT> implementation, int priority) {
         validateRegistration(size, implementation);
 
-        // Dedupe by (size, class); resolving the class requires one instantiation
-        // because a bare supplier carries no type info. Prefer the
-        // registerImplementation(int, Class, Supplier, int) overload, which
-        // dedupes without instantiating anything.
-        String dedupKey = null;
-        try {
-            Class<?> clazz = implementation.get().getClass();
-            if (!clazz.isAnnotationPresent(FFTImplementation.class)) {
-                logger.warn("FFT implementation {} should be annotated with @FFTImplementation", clazz.getName());
-            }
-            dedupKey = size + "::" + clazz.getName() + "::" + priority;
-        } catch (Exception e) {
-            logger.warn("Could not verify FFT implementation: {}", e.getMessage());
-        }
-
-        if (dedupKey != null && !registeredKeys.add(dedupKey)) {
+        // A bare supplier carries no type info, so dedupe by (size, priority)
+        // only: keying on the class would require an instantiation per
+        // registration (17 throwaway FFTBase instances + spurious warnings).
+        // Prefer the registerImplementation(int, Class, Supplier, int)
+        // overload, which dedupes by class without instantiating.
+        String dedupKey = size + "::<supplier>::" + priority;
+        if (!registeredKeys.add(dedupKey)) {
             logger.debug("Skipping duplicate registration for {}", dedupKey);
             return;
         }
