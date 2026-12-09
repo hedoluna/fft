@@ -51,6 +51,9 @@ public class FFTBase implements FFT {
     
     @Override
     public FFTResult transform(double[] real, double[] imaginary, boolean forward) {
+        if (real == null || imaginary == null) {
+            throw new IllegalArgumentException("Real and imaginary arrays cannot be null");
+        }
         if (real.length != imaginary.length) {
             throw new IllegalArgumentException("Real and imaginary arrays must have same length");
         }
@@ -65,6 +68,9 @@ public class FFTBase implements FFT {
     
     @Override
     public FFTResult transform(double[] real, boolean forward) {
+        if (real == null) {
+            throw new IllegalArgumentException("Real array cannot be null");
+        }
         double[] imaginary = new double[real.length];
         return transform(real, imaginary, forward);
     }

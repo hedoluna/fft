@@ -47,6 +47,9 @@ public class FFTOptimized8 implements FFT {
 
     @Override
     public FFTResult transform(double[] real, double[] imaginary, boolean forward) {
+        if (real == null || imaginary == null) {
+            throw new IllegalArgumentException("Real and imaginary arrays cannot be null");
+        }
         if (real.length != SIZE || imaginary.length != SIZE) {
             throw new IllegalArgumentException("Arrays must be of length " + SIZE);
         }

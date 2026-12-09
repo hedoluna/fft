@@ -268,6 +268,22 @@
       ],
       "occurrences": 1,
       "last_seen": "2026-12-09T15:45:00Z"
+    },
+    {
+      "id": "bug-017",
+      "timestamp": "2026-12-09T16:00:00Z",
+      "error_message": "FFTBase.transform(null,...) and FFTOptimized8/16.transform(null,...) threw raw NullPointerException (array length dereference), inconsistent with FFTResult constructors (IllegalArgumentException with message) and the FFT interface contract which declares only IllegalArgumentException",
+      "file": "src/main/java/com/fft/core/FFTBase.java, src/main/java/com/fft/optimized/FFTOptimized8.java, src/main/java/com/fft/optimized/FFTOptimized16.java",
+      "root_cause": "Transform entry points dereferenced real.length before any validation; only length/size checks existed",
+      "fix": "Added explicit null checks throwing IllegalArgumentException ('Real and imaginary arrays cannot be null') at the top of FFTBase.transform (both overloads) and FFTOptimized8/16.transform. Edge probe verified all five null paths; full suite green 662 (no test pinned the old NPE)",
+      "tags": [
+        "api-consistency",
+        "null-handling",
+        "edge-cases"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T16:00:00Z"
     }
   ]
 }
