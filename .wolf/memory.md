@@ -53,3 +53,5 @@
 | 16:20 | Bug-021: PitchDetectionDemo private spectral/YIN copies diverged from utils (no sieve, truncated CMND) -> delegate to PitchDetectionUtils; Parsons 50Hz abs -> 1% rel; docs 662->667; suite green 667 | PitchDetectionDemo.java, CLAUDE.md, README.md | fixed, uncommitted | ~2k |
 | 16:35 | Commit 5926e04 pushed (bug-021 demo delegation + Parsons threshold + docs counts, 5 files) - 1b84deb..5926e04; tree clean | - | pushed | ~1k |
 | 16:50 | Bug-022: Hamming/Hann n=1 -> NaN (/(n-1)); guards <2 + demo wrapper delegates; ParsonsCodeUtils null IAE + extractSubsequence '*' fix; +2 tests (669) | AudioProcessingUtils, PitchDetectionDemo, ParsonsCodeUtils | fixed, uncommitted | ~2k |
+| 17:05 | Commit b5ff101 pushed (bug-022 window NaN + Parsons nulls, 8 files) - 5926e04..b5ff101; tree clean | - | pushed | ~1k |
+| 17:20 | Bug-023/024: run-jmh .sh CRLF broken in Git Bash -> .gitattributes + LF renormalize (bash -n OK); TwiddleFactorCache n<=0/non-pow2 -> IAE + test (670) | run-jmh-benchmarks.sh, .gitattributes, TwiddleFactorCache | fixed, uncommitted | ~2k |

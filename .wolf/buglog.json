@@ -374,6 +374,40 @@
       ],
       "occurrences": 1,
       "last_seen": "2026-12-09T16:50:00Z"
+    },
+    {
+      "id": "bug-023",
+      "timestamp": "2026-12-09T17:20:00Z",
+      "error_message": "run-jmh-benchmarks.sh unusable from a Windows checkout: bash -n fails with 'syntax error: unexpected end of file from if on line 35' because the working-tree file has CRLF endings ('fi\\r' is not the fi keyword). No .gitattributes pinned line endings.",
+      "file": "run-jmh-benchmarks.sh",
+      "root_cause": "Windows autocrlf checkout converted LF to CRLF; repo had no .gitattributes. Committed blob was LF (works on typical Linux clones), broken under Git Bash/WSL from a Windows checkout.",
+      "fix": "Added .gitattributes (* text=auto, *.sh eol=lf, *.bat eol=crlf) and renormalized run-jmh-benchmarks.sh to LF. Verified: file(1) reports no CRLF, bash -n OK. Full JMH run via .sh not executed here (mvn not on Git Bash PATH; .bat route used all session).",
+      "tags": [
+        "scripts",
+        "line-endings",
+        "gitattributes"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T17:20:00Z"
+    },
+    {
+      "id": "bug-024",
+      "timestamp": "2026-12-09T17:20:00Z",
+      "error_message": "TwiddleFactorCache.getCos(0,...) returned NaN silently and getCos(-8,...) returned 1.0 (garbage) instead of rejecting invalid FFT sizes; BitReversalCache already threw IAE for the same inputs.",
+      "file": "src/main/java/com/fft/core/TwiddleFactorCache.java",
+      "root_cause": "On-the-fly fallback computed cos(2*pi*k/n) without validating n; n=0 -> division by zero -> NaN, negative n -> meaningless angle.",
+      "fix": "getCos/getSin now throw IllegalArgumentException('Size must be a power of 2, got: '+n) via FFTMath.isPowerOfTwo (which excludes n<=0), mirroring BitReversalCache. k intentionally unvalidated (periodic twiddles, tests use k>=n). Added rejection test (+1 -> 670; docs counts updated). Verified: probe before/after semantics, mvn clean compile test BUILD SUCCESS 670 run 0 failures 1 skipped.",
+      "tags": [
+        "core",
+        "validation",
+        "twiddle"
+      ],
+      "related_bugs": [
+        "bug-017"
+      ],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T17:20:00Z"
     }
   ]
 }

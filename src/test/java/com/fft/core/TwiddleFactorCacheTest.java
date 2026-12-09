@@ -315,4 +315,16 @@ class TwiddleFactorCacheTest {
         assertThat(sin2).isEqualTo(sin1);
         assertThat(sin3).isEqualTo(sin1);
     }
+
+    @Test
+    @DisplayName("Should reject non-power-of-two and non-positive sizes")
+    void testRejectsInvalidSizes() {
+        // n=0 previously returned NaN silently; negative sizes returned garbage.
+        assertThatThrownBy(() -> TwiddleFactorCache.getCos(0, 0, true))
+            .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> TwiddleFactorCache.getSin(-8, 0, true))
+            .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> TwiddleFactorCache.getCos(3, 1, true))
+            .isInstanceOf(IllegalArgumentException.class);
+    }
 }

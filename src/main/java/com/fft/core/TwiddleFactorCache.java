@@ -69,6 +69,9 @@ public final class TwiddleFactorCache {
      * @return cos(±2πk/n) where sign depends on forward flag
      */
     public static double getCos(int n, int k, boolean forward) {
+        if (!FFTMath.isPowerOfTwo(n)) {
+            throw new IllegalArgumentException("Size must be a power of 2, got: " + n);
+        }
         TwiddleFactorTable table = CACHE.get(n);
         if (table != null) {
             return table.getCos(k);
@@ -87,6 +90,9 @@ public final class TwiddleFactorCache {
      * @return sin(±2πk/n) where sign depends on forward flag
      */
     public static double getSin(int n, int k, boolean forward) {
+        if (!FFTMath.isPowerOfTwo(n)) {
+            throw new IllegalArgumentException("Size must be a power of 2, got: " + n);
+        }
         TwiddleFactorTable table = CACHE.get(n);
         if (table != null) {
             return forward ? table.getSin(k) : -table.getSin(k);

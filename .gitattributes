@@ -1,0 +1,5 @@
+# Prevent CRLF conversion from breaking shell scripts on Windows checkouts
+# (bash treats a trailing \r as part of the last word: 'fi\r' != 'fi').
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
