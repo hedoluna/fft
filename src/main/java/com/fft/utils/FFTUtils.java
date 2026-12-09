@@ -169,6 +169,9 @@ public class FFTUtils {
      * @return generated signal
      */
     public static double[] generateTypedSignal(int size, String type) {
+        if (size < 0) {
+            throw new IllegalArgumentException("Signal size must not be negative, got: " + size);
+        }
         double[] signal = new double[size];
         
         switch (type.toLowerCase()) {
@@ -234,6 +237,12 @@ public class FFTUtils {
      */
     public static int nextPowerOfTwo(int n) {
         if (n <= 0) return 1;
+        // Bit-twiddling overflows to Integer.MIN_VALUE for n > 2^30 (largest
+        // representable power of two); fail loudly instead of returning garbage.
+        if (n > (1 << 30)) {
+            throw new IllegalArgumentException(
+                "nextPowerOfTwo overflows int for n=" + n + " (max supported: " + (1 << 30) + ")");
+        }
         n--;
         n |= n >> 1;
         n |= n >> 2;

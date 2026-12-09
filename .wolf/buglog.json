@@ -464,6 +464,26 @@
    ],
    "occurrences": 1,
    "last_seen": "2026-12-09"
+  },
+  {
+   "id": "bug-028",
+   "timestamp": "2026-12-09T20:25:00+01:00",
+   "error_message": "FFTUtils.nextPowerOfTwo((1<<30)+1) overflowed to -2147483648 (bit-twiddling wraps above 2^30), so zeroPadToPowerOfTwo would throw raw NegativeArraySizeException; generateTypedSignal(-8,...) threw raw NegativeArraySizeException too.",
+   "file": "src/main/java/com/fft/utils/FFTUtils.java",
+   "root_cause": "n--/or-shifts/n+1 sequence overflows int for n>2^30 with no guard; generateTypedSignal allocated new double[size] without checking sign.",
+   "fix": "IAE guard for n>2^30 in nextPowerOfTwo (max representable pow2); IAE for negative size in generateTypedSignal; overflow assertions added to testNextPowerOfTwo. Suite 747 green.",
+   "tags": [
+    "overflow",
+    "integer",
+    "validation",
+    "fftutils"
+   ],
+   "related_bugs": [
+    "bug-026",
+    "bug-027"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09"
   }
  ]
 }

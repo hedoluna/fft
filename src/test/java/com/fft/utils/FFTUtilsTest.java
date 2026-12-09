@@ -157,6 +157,11 @@ class FFTUtilsTest {
         assertThat(FFTUtils.nextPowerOfTwo(100)).isEqualTo(128);
         assertThat(FFTUtils.nextPowerOfTwo(0)).isEqualTo(1);
         assertThat(FFTUtils.nextPowerOfTwo(-5)).isEqualTo(1);
+        assertThat(FFTUtils.nextPowerOfTwo(1 << 30)).isEqualTo(1 << 30);
+        // Above 2^30 the bit-twiddling would overflow to Integer.MIN_VALUE;
+        // the method must fail loudly instead of returning garbage.
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+            () -> FFTUtils.nextPowerOfTwo((1 << 30) + 1));
     }
     
     @Test

@@ -63,3 +63,4 @@
 | 19:25 | Wrote SESSION_RECONSTRUCTION_DEC2026.md (full session reconstruction + lessons), registered in DOCUMENTATION_INDEX, cerebrum updated | docs/implementation/, .wolf/ | done, uncommitted |
 | 19:40 | Sweep found+fixed bug-026: NaN->C-1 in frequencyToNoteName, raw NPE in FFTUtils.fft/detectPitchSpectral nulls -> IAE + tests; suite 746 | utils/*, tests, docs | done |
 | 20:05 | Sweep found+fixed bug-027: invalid sampleRate crashed YIN/hybrid (AIOOBE/NegativeArraySize) -> IAE guards in YIN+spectral; test with non-colliding freqs; suite 747 | PitchDetectionUtils, test, docs | done |
+| 20:25 | Sweep found+fixed bug-028: nextPowerOfTwo int overflow >2^30 (returned MIN_VALUE), generateTypedSignal negative size -> IAE guards + assertions; suite 747 | FFTUtils, test | done |
