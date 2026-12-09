@@ -524,6 +524,32 @@ class PitchDetectionUtilsTest {
         }
 
         @Test
+        @DisplayName("Should reject non-positive or non-finite sample rates with IAE")
+        void shouldRejectInvalidSampleRates() {
+            // Distinct signals per rate: the hybrid method returns cached
+            // results by fingerprint before validating the rate, so a shared
+            // signal would short-circuit after the first rate is cached.
+            int i = 0;
+            for (double badRate : new double[]{0.0, -44100.0, Double.NaN, Double.POSITIVE_INFINITY}) {
+                // 433.7 Hz base: avoid frequencies other tests use (440 etc.) so the
+                // hybrid fingerprint cache cannot short-circuit with a valid-rate entry.
+                double[] signal = generatePureTone(433.7 + i, 0.5, 0.8);
+                FFTResult spectrum = FFTUtils.fft(FFTUtils.zeroPadToPowerOfTwo(signal));
+                final double rate = badRate;
+                org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> PitchDetectionUtils.detectPitchYin(signal, rate),
+                    "YIN must reject sampleRate " + rate);
+                org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> PitchDetectionUtils.detectPitchSpectral(spectrum, rate),
+                    "spectral must reject sampleRate " + rate);
+                org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> PitchDetectionUtils.detectPitchHybrid(signal, rate),
+                    "hybrid must reject sampleRate " + rate);
+                i++;
+            }
+        }
+
+        @Test
         @DisplayName("Should handle alternating signal")
         void shouldHandleAlternatingSignal() {
             double[] alternating = new double[1000];

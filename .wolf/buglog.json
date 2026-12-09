@@ -445,6 +445,25 @@
    ],
    "occurrences": 1,
    "last_seen": "2026-12-09"
+  },
+  {
+   "id": "bug-027",
+   "timestamp": "2026-12-09T20:05:00+01:00",
+   "error_message": "detectPitchYin/Hybrid with invalid sampleRate (0, negative, NaN, Inf) crashed with raw ArrayIndexOutOfBoundsException/NegativeArraySizeException (e.g. hybrid sr=-44100 -> NegativeArraySizeException: -588); spectral silently scanned an empty/negative bin range and returned 0.0.",
+   "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
+   "root_cause": "No validation of sampleRate: maxPeriod = sampleRate/MIN_FREQUENCY goes negative or zero with bad rates -> new double[maxPeriod] negative / empty loops; NaN slipped the same !(x>0) pattern as bug-026. Frequency cache returns cached results by fingerprint without rate validation (benign: rate is constant per deployment).",
+   "fix": "Explicit IllegalArgumentException guard at entry of detectPitchYin and detectPitchSpectral (hybrid routes through both); test shouldRejectInvalidSampleRates covers 0/-44100/NaN/Inf on all three methods with non-colliding frequencies (fingerprint cache short-circuits shared signals). Suite 747 green.",
+   "tags": [
+    "sample-rate",
+    "pitch-detection",
+    "validation",
+    "crash"
+   ],
+   "related_bugs": [
+    "bug-026"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09"
   }
  ]
 }

@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Java Fast Fourier Transform (FFT) library with factory pattern, auto-discovery, and audio processing. v2.1 release with proven performance optimizations (6-9% improvement), comprehensive testing, and advanced audio features.
 
-**✅ BUILD STATUS**: Maven 3.6.3 + Java 17, 746 tests (1 skipped - an environment-dependent performance test). All other tests pass; the micro-benchmark timing tests use a best-of-batches measurement so they no longer flake under host load.
+**✅ BUILD STATUS**: Maven 3.6.3 + Java 17, 747 tests (1 skipped - an environment-dependent performance test). All other tests pass; the micro-benchmark timing tests use a best-of-batches measurement so they no longer flake under host load.
 **🚀 PERFORMANCE**: FFT8 up to 8.6x, FFT16 6.0x vs FFTBase (JMH measured Dec 2026 on dev workstation; Jan 2026 reference machine: FFT8 1.83-1.91x, overall 1.06-1.09x, zero regressions)
 **⚡ OPTIMIZATIONS**: System.arraycopy (2-3%), TwiddleFactorCache (30-50%), BitReversalCache (O(n) vs O(n log n))
 **✅ COVERAGE**: JaCoCo `check` gate enforced at `verify` (≥90% line / ≥80% branch on library code; `com.fft.demo` excluded from the gate, still in reports)
@@ -240,7 +240,7 @@ git push origin <branch>           # Push to feature branch
   - ✅ **BitReversalCache**: O(n) vs O(n log n) complexity (universal, all sizes)
   - ✅ **System.arraycopy**: 33% faster array initialization (confirmed)
   - ✅ **Overall**: 1.06-1.09x speedup (6-9% improvement) - proven via real measurement
-  - ✅ All sizes: 100% correctness maintained (746 tests, 1 skipped)
+  - ✅ All sizes: 100% correctness maintained (747 tests, 1 skipped)
 
 **What Worked (Verified in v2.1):**
 - ✅ **Precomputed caches** (TwiddleFactorCache, BitReversalCache): Measurable production gains
@@ -291,7 +291,7 @@ mvn test -Dtest=FFTPerformanceBenchmarkTest
 ## Testing & Quality
 
 **Test Organization:**
-- Unit tests: `src/test/java/**/*Test.java` (746 tests, 1 skipped)
+- Unit tests: `src/test/java/**/*Test.java` (747 tests, 1 skipped)
 - **Skipped Tests**: 1 test skipped - `PerformanceRegressionTest$TwiddleCachePerformance` (too environment-dependent: cache speedup varies wildly across hosts). No tests are disabled for YIN — the subharmonic defect was fixed (see PITCH_DETECTION_ANALYSIS.md).
 - **Timing tests**: `PerformanceRegressionTest` micro-benchmarks use a best-of-batches measurement (`bestNanosPerOp`) to stay stable under host load rather than failing intermittently.
 - Accuracy tests: `src/test/java/com/fft/analysis/PitchDetectionAccuracyTest.java` (4 test scenarios)
@@ -601,7 +601,7 @@ mvn test -Djava.util.logging.config.file=logging.properties
 - Full git history preserved for reference
 
 **Important Notes (v2.1 - January 2026):**
-- **Test suite**: 746 tests, 1 skipped
+- **Test suite**: 747 tests, 1 skipped
   - **1 skipped test**: `PerformanceRegressionTest$TwiddleCachePerformance` (environment-dependent timing, not a YIN issue)
   - **No YIN-disabled tests**: the subharmonic defect was fixed via the harmonic sieve
   - Includes PitchDetectionAccuracyTest.java with 4 comprehensive test scenarios (now with regression-guard assertions)

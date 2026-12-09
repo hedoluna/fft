@@ -62,3 +62,4 @@
 | 19:05 | Extended radix-2 chain to 65536 (8192/16384/32768/65536, priorities 4/3/2/1); fixed fftoptimized64 characteristic strings in 256..65536; JMH 3.84/3.45/3.48/1.57x; verify BUILD SUCCESS 744 tests | optimized/*, benchmark, docs | done |
 | 19:25 | Wrote SESSION_RECONSTRUCTION_DEC2026.md (full session reconstruction + lessons), registered in DOCUMENTATION_INDEX, cerebrum updated | docs/implementation/, .wolf/ | done, uncommitted |
 | 19:40 | Sweep found+fixed bug-026: NaN->C-1 in frequencyToNoteName, raw NPE in FFTUtils.fft/detectPitchSpectral nulls -> IAE + tests; suite 746 | utils/*, tests, docs | done |
+| 20:05 | Sweep found+fixed bug-027: invalid sampleRate crashed YIN/hybrid (AIOOBE/NegativeArraySize) -> IAE guards in YIN+spectral; test with non-colliding freqs; suite 747 | PitchDetectionUtils, test, docs | done |

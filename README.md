@@ -308,7 +308,7 @@ cd fast-fourier-transform
 mvn clean compile test
 ```
 
-**Status**: Build succeeds with 746 tests (1 skipped, an environment-dependent performance check). Core functionality is operational with working auto-discovery and factory pattern.
+**Status**: Build succeeds with 747 tests (1 skipped, an environment-dependent performance check). Core functionality is operational with working auto-discovery and factory pattern.
 
 ### Running Demos
 ```bash

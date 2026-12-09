@@ -128,6 +128,12 @@ public class PitchDetectionUtils {
      * @return pitch detection result
      */
     public static PitchResult detectPitchYin(double[] audioSamples, double sampleRate) {
+        // Reject invalid sample rates: with sr <= 0 or NaN, minPeriod/maxPeriod
+        // collapse (or go negative) and the difference-function allocation/loop
+        // blows up downstream (NegativeArraySizeException / AIOOBE).
+        if (!(sampleRate > 0) || Double.isInfinite(sampleRate)) {
+            throw new IllegalArgumentException("Sample rate must be finite and positive, got: " + sampleRate);
+        }
         // Guard: need enough samples for at least one full period at MIN_FREQUENCY
         int minRequiredSamples = (int) (sampleRate / MIN_FREQUENCY) * 2;
         if (audioSamples == null || audioSamples.length < minRequiredSamples) {
@@ -322,6 +328,11 @@ public class PitchDetectionUtils {
     public static PitchResult detectPitchSpectral(FFTResult spectrum, double sampleRate) {
         if (spectrum == null) {
             throw new IllegalArgumentException("Spectrum must not be null");
+        }
+        // Invalid rates make the scan-range bins meaningless (negative or
+        // inverted ranges); fail loudly instead of silently scanning nothing.
+        if (!(sampleRate > 0) || Double.isInfinite(sampleRate)) {
+            throw new IllegalArgumentException("Sample rate must be finite and positive, got: " + sampleRate);
         }
         double[] magnitudes = spectrum.getMagnitudes();
 
