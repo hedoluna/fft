@@ -11,6 +11,10 @@ import com.fft.optimized.FFTOptimized512;
 import com.fft.optimized.FFTOptimized1024;
 import com.fft.optimized.FFTOptimized2048;
 import com.fft.optimized.FFTOptimized4096;
+import com.fft.optimized.FFTOptimized8192;
+import com.fft.optimized.FFTOptimized16384;
+import com.fft.optimized.FFTOptimized32768;
+import com.fft.optimized.FFTOptimized65536;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -28,7 +32,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * JMH benchmark: FFTBase vs dedicated optimized implementation for the
- * generalized radix-2 chain sizes (32..4096).
+ * generalized radix-2 chain sizes (32..65536).
  *
  *  * <pre>
  * run-jmh-benchmarks.bat FFTOptimizedSizes
@@ -42,7 +46,7 @@ import java.util.concurrent.TimeUnit;
 @Fork(value = 3, jvmArgs = {"-Xms2G", "-Xmx2G"})
 public class FFTOptimizedSizesBenchmark {
 
-    @Param({"32", "64", "128", "256", "512", "1024", "2048", "4096"})
+    @Param({"32", "64", "128", "256", "512", "1024", "2048", "4096", "8192", "16384", "32768", "65536"})
     private int size;
 
     private FFTBase fftBase;
@@ -62,6 +66,10 @@ public class FFTOptimizedSizesBenchmark {
             case 1024 -> new FFTOptimized1024();
             case 2048 -> new FFTOptimized2048();
             case 4096 -> new FFTOptimized4096();
+            case 8192 -> new FFTOptimized8192();
+            case 16384 -> new FFTOptimized16384();
+            case 32768 -> new FFTOptimized32768();
+            case 65536 -> new FFTOptimized65536();
             default -> throw new IllegalArgumentException("No optimized impl for size " + size);
         };
         testReal = new double[size];

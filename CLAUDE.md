@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Java Fast Fourier Transform (FFT) library with factory pattern, auto-discovery, and audio processing. v2.1 release with proven performance optimizations (6-9% improvement), comprehensive testing, and advanced audio features.
 
-**✅ BUILD STATUS**: Maven 3.6.3 + Java 17, 720 tests (1 skipped - an environment-dependent performance test). All other tests pass; the micro-benchmark timing tests use a best-of-batches measurement so they no longer flake under host load.
+**✅ BUILD STATUS**: Maven 3.6.3 + Java 17, 744 tests (1 skipped - an environment-dependent performance test). All other tests pass; the micro-benchmark timing tests use a best-of-batches measurement so they no longer flake under host load.
 **🚀 PERFORMANCE**: FFT8 up to 8.6x, FFT16 6.0x vs FFTBase (JMH measured Dec 2026 on dev workstation; Jan 2026 reference machine: FFT8 1.83-1.91x, overall 1.06-1.09x, zero regressions)
 **⚡ OPTIMIZATIONS**: System.arraycopy (2-3%), TwiddleFactorCache (30-50%), BitReversalCache (O(n) vs O(n log n))
 **✅ COVERAGE**: JaCoCo `check` gate enforced at `verify` (≥90% line / ≥80% branch on library code; `com.fft.demo` excluded from the gate, still in reports)
@@ -197,7 +197,7 @@ git push origin <branch>           # Push to feature branch
 
 **Package Structure:**
 - `com.fft.core`: Core FFT implementation (FFTBase) plus performance caches (TwiddleFactorCache, BitReversalCache)
-- `com.fft.optimized`: Size-specific implementations (FFTOptimized8 through FFTOptimized4096, powers of two — radix-2 decomposition chain)
+- `com.fft.optimized`: Size-specific implementations (FFTOptimized8 through FFTOptimized65536, powers of two — radix-2 decomposition chain)
 - `com.fft.factory`: Factory pattern and auto-discovery (DefaultFFTFactory, FFTImplementationDiscovery)
 - `com.fft.utils`: FFTUtils (legacy API), PitchDetectionUtils (spectral + YIN methods)
 - `com.fft.demo`: Audio processing demos (pitch detection, song recognition, chord recognition)
@@ -240,7 +240,7 @@ git push origin <branch>           # Push to feature branch
   - ✅ **BitReversalCache**: O(n) vs O(n log n) complexity (universal, all sizes)
   - ✅ **System.arraycopy**: 33% faster array initialization (confirmed)
   - ✅ **Overall**: 1.06-1.09x speedup (6-9% improvement) - proven via real measurement
-  - ✅ All sizes: 100% correctness maintained (720 tests, 1 skipped)
+  - ✅ All sizes: 100% correctness maintained (744 tests, 1 skipped)
 
 **What Worked (Verified in v2.1):**
 - ✅ **Precomputed caches** (TwiddleFactorCache, BitReversalCache): Measurable production gains
@@ -291,7 +291,7 @@ mvn test -Dtest=FFTPerformanceBenchmarkTest
 ## Testing & Quality
 
 **Test Organization:**
-- Unit tests: `src/test/java/**/*Test.java` (720 tests, 1 skipped)
+- Unit tests: `src/test/java/**/*Test.java` (744 tests, 1 skipped)
 - **Skipped Tests**: 1 test skipped - `PerformanceRegressionTest$TwiddleCachePerformance` (too environment-dependent: cache speedup varies wildly across hosts). No tests are disabled for YIN — the subharmonic defect was fixed (see PITCH_DETECTION_ANALYSIS.md).
 - **Timing tests**: `PerformanceRegressionTest` micro-benchmarks use a best-of-batches measurement (`bestNanosPerOp`) to stay stable under host load rather than failing intermittently.
 - Accuracy tests: `src/test/java/com/fft/analysis/PitchDetectionAccuracyTest.java` (4 test scenarios)
@@ -357,7 +357,7 @@ mvn test -Dtest=FFTPerformanceBenchmarkTest
 - Real-time capability: 44.1 kHz sampling rate
 - Pitch detection: ~3,700 spectral detections/second on 4096-sample buffers (measured Dec 2026; YIN cross-check ~600/second at 1.65 ms/op)
 - FFT processing (FFTBase, JMH `FFTLargeSizeBenchmark`): 512-pt ~21µs, 1024-pt ~41µs, 2048-pt ~89µs, 4096-pt ~0.21ms
-- Spectral method: faster than YIN (O(N log N); 4096-point FFT uses FFTBase + universal caches, no size-specific optimized class exists for 4096)
+- Spectral method: faster than YIN (O(N log N); the 4096-point FFT used for pitch detection has a dedicated optimized class, FFTOptimized4096)
 - YIN algorithm: slower (O(N²) difference function); use JMH for rigorous figures
 
 ## Demo Applications
@@ -523,7 +523,7 @@ mvn test -Djava.util.logging.config.file=logging.properties
 
 **Architecture Principles:**
 - Factory pattern provides automatic implementation selection based on size and priority
-- **FFTOptimized8…4096** (every power of two): dedicated optimized implementations (radix-2 decomposition chain: each size = two halves of the previous + twiddle combine)
+- **FFTOptimized8…65536** (every power of two): dedicated optimized implementations (radix-2 decomposition chain: each size = two halves of the previous + twiddle combine)
 - **All other sizes**: Use FFTBase with universal cache optimizations (TwiddleFactorCache, BitReversalCache)
 - FFTBase is the reference implementation and correctness baseline
 - Never modify implementations without verifying correctness against test suite
@@ -586,6 +586,7 @@ mvn test -Djava.util.logging.config.file=logging.properties
 - `src/main/java/com/fft/optimized/FFTOptimized16.java`: Radix-2 split built on two FFTOptimized8 blocks
 - `FFTOptimized32.java` / `64` / `128`: Same radix-2 split generalized (Dec 2026; measured 4.2x / 5.2x / 4.9x vs FFTBase)
 - `FFTOptimized256.java` / `512` / `1024` / `2048` / `4096`: Chain extended to 4096 (Dec 2026; measured 3.4x / 3.0x / 3.0x / 2.9x / 2.9x vs FFTBase, best-of-batches micro-bench)
+- `FFTOptimized8192.java` / `16384` / `32768` / `65536`: Chain extended to 65536 (Dec 2026; JMH `FFTOptimizedSizesBenchmark`: 3.84x / 3.45x / 3.48x / 1.57x vs FFTBase — 65536 gain drops due to strided access/cache effects, still faster)
 - `src/main/java/com/fft/optimized/OptimizedFFTFramework.java`: DEPRECATED (framework overhead eliminated)
 
 **User Documentation:**
@@ -600,7 +601,7 @@ mvn test -Djava.util.logging.config.file=logging.properties
 - Full git history preserved for reference
 
 **Important Notes (v2.1 - January 2026):**
-- **Test suite**: 720 tests, 1 skipped
+- **Test suite**: 744 tests, 1 skipped
   - **1 skipped test**: `PerformanceRegressionTest$TwiddleCachePerformance` (environment-dependent timing, not a YIN issue)
   - **No YIN-disabled tests**: the subharmonic defect was fixed via the harmonic sieve
   - Includes PitchDetectionAccuracyTest.java with 4 comprehensive test scenarios (now with regression-guard assertions)

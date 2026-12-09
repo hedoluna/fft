@@ -17,7 +17,7 @@ import com.fft.factory.FFTImplementation;
     size = 512,
     priority = 20,
     description = "Optimized with FFTOptimized256 decomposition for size 512",
-    characteristics = {"fftoptimized64-decomposition", "precomputed-twiddles", "size-512"}
+    characteristics = {"fftoptimized256-decomposition", "precomputed-twiddles", "size-512"}
 )
 public class FFTOptimized512 implements FFT {
 

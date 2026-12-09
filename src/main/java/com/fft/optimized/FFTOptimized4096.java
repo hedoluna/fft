@@ -17,7 +17,7 @@ import com.fft.factory.FFTImplementation;
     size = 4096,
     priority = 5,
     description = "Optimized with FFTOptimized2048 decomposition for size 4096",
-    characteristics = {"fftoptimized64-decomposition", "precomputed-twiddles", "size-4096"}
+    characteristics = {"fftoptimized2048-decomposition", "precomputed-twiddles", "size-4096"}
 )
 public class FFTOptimized4096 implements FFT {
 

@@ -15,7 +15,7 @@ Enhanced and refactored in 2025 with modern Java patterns, comprehensive testing
 
 ## ✨ Key Features
 
-- **🚀 Performance-Oriented Core**: `FFTOptimized8` through `FFTOptimized4096` (every power of two, radix-2 decomposition chain, each built on the previous size) are auto-selected; sizes 2/4 and above 4096 use `FFTBase`
+- **🚀 Performance-Oriented Core**: `FFTOptimized8` through `FFTOptimized65536` (every power of two, radix-2 decomposition chain, each built on the previous size) are auto-selected; sizes 2/4 and above 65536 use `FFTBase`
 - **🏭 Factory Pattern**: Automatic implementation selection via `DefaultFFTFactory`
 - **⚡ Core Optimizations**: cached twiddle factors, cached bit-reversal tables, and efficient array copying in `FFTBase`
 - **🎯 Type Safety**: Modern API with immutable result objects and rich data extraction
@@ -52,6 +52,10 @@ com.fft.optimized/    # Size-specific optimized implementations
 ├── FFTOptimized1024.java     # 1024-point FFT, radix-2 split on FFT-512 blocks
 ├── FFTOptimized2048.java     # 2048-point FFT, radix-2 split on FFT-1024 blocks
 ├── FFTOptimized4096.java     # 4096-point FFT, radix-2 split on FFT-2048 blocks
+├── FFTOptimized8192.java     # 8192-point FFT, radix-2 split on FFT-4096 blocks
+├── FFTOptimized16384.java    # 16384-point FFT, radix-2 split on FFT-8192 blocks
+├── FFTOptimized32768.java    # 32768-point FFT, radix-2 split on FFT-16384 blocks
+├── FFTOptimized65536.java    # 65536-point FFT, radix-2 split on FFT-32768 blocks
 ├── OptimizedFFTFramework.java # Historical/deprecated optimization scaffold
 └── OptimizedFFTUtils.java    # Shared optimized helpers
 
@@ -216,6 +220,10 @@ System.out.println("Parsons code: " + parsonsCode); // e.g., "*UDUDRDU"
 | 1024 | `FFTOptimized1024` | Radix-2 split built on two `FFTOptimized512` blocks |
 | 2048 | `FFTOptimized2048` | Radix-2 split built on two `FFTOptimized1024` blocks |
 | 4096 | `FFTOptimized4096` | Radix-2 split built on two `FFTOptimized2048` blocks |
+| 8192 | `FFTOptimized8192` | Radix-2 split built on two `FFTOptimized4096` blocks |
+| 16384 | `FFTOptimized16384` | Radix-2 split built on two `FFTOptimized8192` blocks |
+| 32768 | `FFTOptimized32768` | Radix-2 split built on two `FFTOptimized16384` blocks |
+| 65536 | `FFTOptimized65536` | Radix-2 split built on two `FFTOptimized32768` blocks |
 | other power-of-two sizes | `FFTBase` | Uses cached twiddle factors and cached bit-reversal tables |
 | non power-of-two sizes | not supported directly | Use `FFTUtils.zeroPadToPowerOfTwo(...)` first |
 
@@ -300,7 +308,7 @@ cd fast-fourier-transform
 mvn clean compile test
 ```
 
-**Status**: Build succeeds with 720 tests (1 skipped, an environment-dependent performance check). Core functionality is operational with working auto-discovery and factory pattern.
+**Status**: Build succeeds with 744 tests (1 skipped, an environment-dependent performance check). Core functionality is operational with working auto-discovery and factory pattern.
 
 ### Running Demos
 ```bash
@@ -332,7 +340,7 @@ project documentation:
 ## Current Status
 
 - Core FFT support is provided by `FFTBase` for power-of-two sizes without a dedicated specialization.
-- `FFTOptimized8` through `FFTOptimized4096` (every power of two from 8 to 4096) are the active dedicated optimized implementations currently present.
+- `FFTOptimized8` through `FFTOptimized65536` (every power of two from 8 to 65536) are the active dedicated optimized implementations currently present.
 - Factory auto-discovery is active and currently finds both optimized implementations.
 - Audio demos and utilities for pitch, melody, and chord analysis are included.
 - Current local verification: `622` tests passed, `0` failures, `0` errors, `8` skipped via `mvn test`.
