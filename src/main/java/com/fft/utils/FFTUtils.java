@@ -156,13 +156,13 @@ public class FFTUtils {
     }
     
     /**
-     * Generates test signals with predefined types for testing purposes.
-     * 
+     * Generates a test signal of a named predefined type for testing purposes.
+     *
      * @param size size of the signal
      * @param type type of signal ("impulse", "dc", "sine", "cosine", "mixed", "random")
      * @return generated signal
      */
-    public static double[] generateTestSignal(int size, String type) {
+    public static double[] generateTypedSignal(int size, String type) {
         double[] signal = new double[size];
         
         switch (type.toLowerCase()) {

@@ -139,7 +139,11 @@ public class FFTImplementationDiscovery {
                 }
             }
         }
-        return discoveredImplementations;
+
+        // Defensive snapshot: external mutation must not corrupt the cache
+        Map<Integer, List<DiscoveredImplementation>> snapshot = new HashMap<>();
+        discoveredImplementations.forEach((size, impls) -> snapshot.put(size, List.copyOf(impls)));
+        return Collections.unmodifiableMap(snapshot);
     }
 
     /**

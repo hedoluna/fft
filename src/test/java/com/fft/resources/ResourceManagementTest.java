@@ -353,7 +353,7 @@ class ResourceManagementTest {
 
             try {
                 // Perform FFT operations under pressure
-                double[] signal = FFTUtils.generateTestSignal(512, "random");
+                double[] signal = FFTUtils.generateTypedSignal(512, "random");
                 FFTResult result1 = FFTUtils.fft(signal.clone());
 
                 // Should still produce consistent results

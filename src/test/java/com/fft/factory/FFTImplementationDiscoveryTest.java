@@ -36,14 +36,19 @@ class FFTImplementationDiscoveryTest {
         }
 
         @Test
-        @DisplayName("should return same instance on repeated calls (caching)")
+        @DisplayName("should return equal snapshots on repeated calls (caching, read-only)")
         void shouldReturnCachedInstance() {
             Map<Integer, List<FFTImplementationDiscovery.DiscoveredImplementation>> first =
                 FFTImplementationDiscovery.discoverImplementations();
             Map<Integer, List<FFTImplementationDiscovery.DiscoveredImplementation>> second =
                 FFTImplementationDiscovery.discoverImplementations();
 
-            assertThat(first).isSameAs(second);
+            // Snapshots are equal-valued and read-only: external mutation cannot
+            // corrupt the internal cache (snapshot copy is never the same object).
+            assertThat(first).isEqualTo(second);
+            assertThat(first).isNotSameAs(second);
+            assertThatThrownBy(() -> first.clear())
+                .isInstanceOf(UnsupportedOperationException.class);
         }
 
         @Test
@@ -205,9 +210,9 @@ class FFTImplementationDiscoveryTest {
                 thread.join();
             }
 
-            // All threads should get the same cached instance
+            // All threads should get equal, read-only cached snapshots
             for (int i = 1; i < threadCount; i++) {
-                assertThat(results[i]).isSameAs(results[0]);
+                assertThat(results[i]).isEqualTo(results[0]);
             }
         }
     }

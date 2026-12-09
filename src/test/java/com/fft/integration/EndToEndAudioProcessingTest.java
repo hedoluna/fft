@@ -179,7 +179,7 @@ class EndToEndAudioProcessingTest {
         @DisplayName("Should handle inverse transform round-trip")
         void shouldHandleInverseTransformRoundTrip() {
             // Generate original signal
-            double[] original = FFTUtils.generateTestSignal(512, "mixed");
+            double[] original = FFTUtils.generateTypedSignal(512, "mixed");
 
             // Forward transform
             FFTResult forward = FFTUtils.fft(original.clone(), true);

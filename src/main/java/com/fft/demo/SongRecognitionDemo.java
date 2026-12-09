@@ -2,6 +2,7 @@ package com.fft.demo;
 
 import com.fft.core.FFTResult;
 import com.fft.utils.AudioConstants;
+import com.fft.utils.FrequencyUtils;
 import com.fft.utils.AudioProcessingUtils;
 import com.fft.utils.FFTUtils;
 import com.fft.utils.PitchDetectionUtils;
@@ -1955,18 +1956,8 @@ public class SongRecognitionDemo {
      * Maps a note name to its frequency in Hz.
      */
     private double noteToFrequency(String note) {
-        // Map note names to frequencies (A4 = 440 Hz)
-        Map<String, Double> noteFreqs = new HashMap<>();
-        noteFreqs.put("C4", 261.63);
-        noteFreqs.put("D4", 293.66);
-        noteFreqs.put("E4", 329.63);
-        noteFreqs.put("F4", 349.23);
-        noteFreqs.put("G4", 392.00);
-        noteFreqs.put("A4", 440.00);
-        noteFreqs.put("B4", 493.88);
-        noteFreqs.put("C5", 523.25);
-        
-        return noteFreqs.getOrDefault(note, 440.0);
+        double frequency = FrequencyUtils.noteNameToFrequency(note);
+        return frequency > 0.0 ? frequency : 440.0; // Unknown notes default to A4
     }
     
     /**

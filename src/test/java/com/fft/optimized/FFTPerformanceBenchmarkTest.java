@@ -196,7 +196,7 @@ class FFTPerformanceBenchmarkTest {
                                 Runtime.getRuntime().freeMemory();
 
                         // Perform transforms
-                        double[] real = FFTUtils.generateTestSignal(size, "mixed");
+                        double[] real = FFTUtils.generateTypedSignal(size, "mixed");
                         double[] imag = new double[size];
 
                         for (int i = 0; i < 10; i++) {
@@ -229,7 +229,7 @@ class FFTPerformanceBenchmarkTest {
             FFT optimized = factory.createFFT(size);
 
             if (optimized != null && !(optimized instanceof FFTBase)) {
-                double[] real = FFTUtils.generateTestSignal(size, "sine");
+                double[] real = FFTUtils.generateTypedSignal(size, "sine");
                 double[] imag = new double[size];
 
                 FFTResult firstResult = optimized.transform(real, imag, true);
@@ -278,7 +278,7 @@ class FFTPerformanceBenchmarkTest {
      * Compares performance between base and optimized implementations.
      */
     private PerformanceResult comparePerformance(int size, FFT optimized) {
-        double[] real = FFTUtils.generateTestSignal(size, "mixed");
+        double[] real = FFTUtils.generateTypedSignal(size, "mixed");
         double[] imag = new double[size];
 
         // Warmup both, consuming output so the JIT cannot dead-code-eliminate the transform.
@@ -325,7 +325,7 @@ class FFTPerformanceBenchmarkTest {
             String[] signalTypes = { "impulse", "dc", "sine", "cosine", "mixed", "random" };
 
             for (String signalType : signalTypes) {
-                double[] real = FFTUtils.generateTestSignal(size, signalType);
+                double[] real = FFTUtils.generateTypedSignal(size, signalType);
                 double[] imag = new double[size];
 
                 FFTResult baseResult = baseImplementation.transform(real, imag, true);

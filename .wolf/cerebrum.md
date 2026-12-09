@@ -47,3 +47,8 @@
 
 - **Javadoc heading hierarchy (enforced by strict doclint in javadoc:javadoc)**: class/package docs = implicit H1 -> use `<h2>` for sections; method docs = implicit H3 -> use `<h4>`; escape raw `<` in `@param` text as `&lt;` (e.g. ranges "0 <= k < n"). `mvn javadoc:javadoc` (maven-javadoc-plugin 3.12) now passes strict; keep it that way.
 - **ci javadoc.yml runs `mvn javadoc:javadoc`** - it must have been failing/red before this fix (strict doclint errors repo-wide).
+
+- **grep for callers misses Windows-backslash paths via xargs** (paths arrive with backslashes, eaten unquoted): sed file lists directly with forward slashes, or per-file.
+- **discoverImplementations() now returns equal-valued unmodifiable snapshots** - reference identity is NOT a stable contract; DiscoveredImplementation has no equals(), but cached instances are shared so list equals holds.
+- **Spectral confidence semantics (PitchDetectionResult from detectPitchSpectral)**: [0,1) = in-band energy fraction within +-2 bins of peak; YIN confidence = 1 - cmnd/YIN_THRESHOLD (+0.2 bonus). Both amplitude-invariant now.
+- **generateTestSignal(int,String) renamed to generateTypedSignal** - update any new code accordingly.

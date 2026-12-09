@@ -94,7 +94,7 @@ class PerformanceRegressionTest {
         @Test
         @DisplayName("Should keep FFT8 optimized faster than FFTBase (conservative guard)")
         void shouldMaintainFFT8Speedup() {
-            double[] real = FFTUtils.generateTestSignal(8, "random");
+            double[] real = FFTUtils.generateTypedSignal(8, "random");
             double[] imag = new double[8];
             FFTBase base = new FFTBase();
             FFTOptimized8 optimized = new FFTOptimized8();
@@ -121,7 +121,7 @@ class PerformanceRegressionTest {
         void shouldMeetFFT128LatencyBudget() {
             // Size 128 has no optimized implementation; it runs on FFTBase. This is an
             // absolute-latency budget, not a speedup target.
-            double[] signal = FFTUtils.generateTestSignal(128, "random");
+            double[] signal = FFTUtils.generateTypedSignal(128, "random");
 
             warmup(() -> FFTUtils.fft(signal));
 
@@ -134,7 +134,7 @@ class PerformanceRegressionTest {
         @Test
         @DisplayName("Should maintain performance for medium sizes")
         void shouldMaintainMediumSizePerformance() {
-            double[] signal = FFTUtils.generateTestSignal(512, "random");
+            double[] signal = FFTUtils.generateTypedSignal(512, "random");
 
             warmup(() -> FFTUtils.fft(signal));
 
@@ -148,7 +148,7 @@ class PerformanceRegressionTest {
         @Test
         @DisplayName("Should maintain performance for large sizes")
         void shouldMaintainLargeSizePerformance() {
-            double[] signal = FFTUtils.generateTestSignal(4096, "random");
+            double[] signal = FFTUtils.generateTypedSignal(4096, "random");
 
             warmup(() -> FFTUtils.fft(signal));
 
@@ -292,8 +292,8 @@ class PerformanceRegressionTest {
         void shouldShowOptimizedSizeImprovement() {
             // Both 128 and 256 run on FFTBase (no dedicated impl); this checks O(N log N)
             // scaling, not a speedup.
-            double[] signal128 = FFTUtils.generateTestSignal(128, "random");
-            double[] signal256 = FFTUtils.generateTestSignal(256, "random");
+            double[] signal128 = FFTUtils.generateTypedSignal(128, "random");
+            double[] signal256 = FFTUtils.generateTypedSignal(256, "random");
 
             warmup(() -> {
                 FFTUtils.fft(signal128);
@@ -316,7 +316,7 @@ class PerformanceRegressionTest {
             long[] times = new long[sizes.length];
 
             for (int i = 0; i < sizes.length; i++) {
-                double[] signal = FFTUtils.generateTestSignal(sizes[i], "random");
+                double[] signal = FFTUtils.generateTypedSignal(sizes[i], "random");
                 warmup(() -> FFTUtils.fft(signal));
                 times[i] = bestNanosPerOp(BENCHMARK_ITERATIONS, () -> FFTUtils.fft(signal).getRealAt(0));
             }
@@ -353,7 +353,7 @@ class PerformanceRegressionTest {
         @Test
         @DisplayName("Should have efficient result object creation")
         void shouldHaveEfficientResultCreation() {
-            double[] signal = FFTUtils.generateTestSignal(256, "random");
+            double[] signal = FFTUtils.generateTypedSignal(256, "random");
 
             warmup(() -> FFTUtils.fft(signal));
 
@@ -372,7 +372,7 @@ class PerformanceRegressionTest {
         @Test
         @DisplayName("Should maintain high FFT throughput")
         void shouldMaintainHighThroughput() {
-            double[] signal = FFTUtils.generateTestSignal(1024, "random");
+            double[] signal = FFTUtils.generateTypedSignal(1024, "random");
             int operationsPerSecond = 0;
 
             warmup(() -> FFTUtils.fft(signal.clone()));
@@ -421,7 +421,7 @@ class PerformanceRegressionTest {
         @Test
         @DisplayName("Should detect if FFT8 becomes slower")
         void shouldDetectFFT8Regression() {
-            double[] signal = FFTUtils.generateTestSignal(8, "random");
+            double[] signal = FFTUtils.generateTypedSignal(8, "random");
 
             warmup(() -> FFTUtils.fft(signal));
 

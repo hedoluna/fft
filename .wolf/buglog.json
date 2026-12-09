@@ -165,6 +165,38 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-09T11:40:00Z"
+    },
+    {
+      "id": "bug-011",
+      "timestamp": "2026-12-09T12:05:00Z",
+      "error_message": "detectPitchSpectral returned raw peak magnitude as confidence (0..infinity, amplitude- and size-dependent) while detectPitchYin returns [0,1]; hybrid max() and caller thresholds (e.g. 0.3) compared incompatible scales.",
+      "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
+      "root_cause": "Confidence field documented as score but populated with the unnormalized spectral peak magnitude.",
+      "fix": "Confidence = fraction of in-band spectral energy within +-2 bins of the peak (amplitude-invariant, [0,1); noise ~0.02, clean tones >0.5). No test pinned spectral confidence values; accuracy test only prints them.",
+      "tags": [
+        "confidence",
+        "pitch-detection",
+        "normalization"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T12:05:00Z"
+    },
+    {
+      "id": "bug-012",
+      "timestamp": "2026-12-09T12:05:00Z",
+      "error_message": "FFTImplementationDiscovery.discoverImplementations() returned the live internal mutable HashMap; external mutation would corrupt the discovery cache permanently.",
+      "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
+      "root_cause": "DCL-cached map handed out by reference.",
+      "fix": "Return a defensive unmodifiable snapshot (deep-copied lists). Updated 2 tests that pinned reference identity (mutable contract) to value equality + read-only assertions.",
+      "tags": [
+        "api",
+        "immutability",
+        "discovery"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T12:05:00Z"
     }
   ]
 }

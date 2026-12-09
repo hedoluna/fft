@@ -119,7 +119,7 @@ class FactorySwitchingTest {
             int[] testSizes = {64, 128, 256, 512};
 
             for (int size : testSizes) {
-                double[] real = FFTUtils.generateTestSignal(size, "random");
+                double[] real = FFTUtils.generateTypedSignal(size, "random");
                 double[] imag = new double[size];
 
                 FFTResult expected = reference.transform(real.clone(), imag.clone(), true);
@@ -227,7 +227,7 @@ class FactorySwitchingTest {
         @Test
         @DisplayName("Should maintain compatibility with legacy FFTUtils API")
         void shouldMaintainLegacyCompatibility() {
-            double[] signal = FFTUtils.generateTestSignal(256, "random");
+            double[] signal = FFTUtils.generateTypedSignal(256, "random");
 
             // Old API
             FFTResult result1 = FFTUtils.fft(signal.clone());
@@ -248,7 +248,7 @@ class FactorySwitchingTest {
         @Test
         @DisplayName("Should support both forward and inverse transforms")
         void shouldSupportBothTransforms() {
-            double[] signal = FFTUtils.generateTestSignal(128, "random");
+            double[] signal = FFTUtils.generateTypedSignal(128, "random");
 
             // Forward
             FFT fft = factory.createFFT(128);

@@ -5,22 +5,13 @@
 
 ## ./
 
-- `.aider.chat.history.md` — aider chat started at 2025-06-02 16:25:58 (~103177 tok)
-- `.aider.input.history` — 2025-06-02 16:26:13.583755 (~340 tok)
-- `.classpath` (~629 tok)
 - `.editorconfig` — Editor configuration (~250 tok)
-- `.factorypath` (~170 tok)
-- `.fft-analysis-report.md` — FFT Project Code/Doc Coherence Report (~1901 tok)
 - `.gitignore` — Git ignore rules (~299 tok)
-- `.project` (~235 tok)
-- `benchmark_baseline.log` — Declares com (~1270 tok)
 - `CLAUDE.md` — OpenWolf (~7995 tok)
 - `CONTRIBUTING.md` — Contributing to FFT Library (~2287 tok)
 - `DOCUMENTATION_INDEX.md` — FFT Library - Documentation Index (~3672 tok)
 - `LICENSE` — Project license (~330 tok)
-- `main.log` — Declares str (~70671 tok)
 - `pom.xml` — Maven project configuration (~3656 tok)
-- `profiling-output.txt` — Declares com (~3181 tok)
 - `README.md` — Project documentation (~4386 tok)
 - `REFACTORING_SUMMARY.md` — FFT Library Refactoring Summary (~1800 tok)
 - `run_tests.bat` (~1246 tok)

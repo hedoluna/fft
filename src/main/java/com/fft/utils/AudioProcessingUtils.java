@@ -181,22 +181,21 @@ public final class AudioProcessingUtils {
      * Add white Gaussian noise to audio samples.
      * Useful for testing noise robustness.
      *
+     * <p>The noise amplitude is {@code noiseFraction * RMS(samples)}, i.e. a
+     * fraction of the signal's RMS amplitude (not of its energy). The generator
+     * is seeded from the system clock; for reproducible noise use the 3-arg
+     * overload with a fixed {@link java.util.Random}.</p>
+     *
      * @param samples Audio samples to corrupt (modified in-place)
-     * @param noiseFraction Fraction of RMS energy to add as noise (0.0-1.0)
+     * @param noiseFraction Noise amplitude as a fraction of the signal RMS (0.0-1.0)
      */
     public static void addWhiteNoise(double[] samples, double noiseFraction) {
         if (samples == null || noiseFraction <= 0) {
             return;
         }
 
-        double rms = calculateRMS(samples);
-        double noiseAmplitude = rms * noiseFraction;
-
-        java.util.Random random = new java.util.Random(System.nanoTime());
-        for (int i = 0; i < samples.length; i++) {
-            // Add Gaussian noise with specified amplitude
-            samples[i] += noiseAmplitude * random.nextGaussian();
-        }
+        double noiseAmplitude = calculateRMS(samples) * noiseFraction;
+        addWhiteNoise(samples, noiseAmplitude, new java.util.Random(System.nanoTime()));
     }
 
     /**

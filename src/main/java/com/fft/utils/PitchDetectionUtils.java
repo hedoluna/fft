@@ -47,7 +47,8 @@ public class PitchDetectionUtils {
     private static final double YIN_THRESHOLD = AudioAlgorithmConstants.YIN_THRESHOLD;
     private static final double YIN_PROBABILITY_THRESHOLD = AudioAlgorithmConstants.YIN_PROBABILITY_THRESHOLD;
     private static final double MAGNITUDE_THRESHOLD = AudioAlgorithmConstants.NOISE_FLOOR_MAGNITUDE;
-    private static final double VOICING_THRESHOLD = AudioAlgorithmConstants.VOICING_THRESHOLD;
+    /** Bins on each side of the spectral peak counted as tonal energy for confidence. */
+    private static final int PEAK_ENERGY_HALF_WIDTH = 2;
     private static final double MIN_FREQUENCY = AudioAlgorithmConstants.MIN_FREQUENCY;
     private static final double MAX_FREQUENCY = AudioAlgorithmConstants.MAX_FREQUENCY;
 
@@ -160,7 +161,7 @@ public class PitchDetectionUtils {
         }
 
         // Find minimum with adaptive threshold and early stopping
-        int bestTau = findBestTauWithEarlyStopping(cmnd, minPeriod, maxPeriod);
+        int bestTau = findBestTau(cmnd, minPeriod, maxPeriod);
 
         if (bestTau == -1) {
             return new PitchResult(0.0, 0.0, false);
@@ -258,14 +259,13 @@ public class PitchDetectionUtils {
     }
 
     /**
-     * Finds the best tau value with early stopping for better performance.
+     * Finds the tau with the lowest CMND value, accepting it only when it
+     * clears the YIN threshold.
      */
-    private static int findBestTauWithEarlyStopping(double[] cmnd, int minPeriod, int maxPeriod) {
+    private static int findBestTau(double[] cmnd, int minPeriod, int maxPeriod) {
         int bestTau = -1;
         double minCmnd = Double.MAX_VALUE;
-        double adaptiveThreshold = YIN_THRESHOLD;
 
-        // First pass: find absolute minimum
         for (int tau = minPeriod; tau < maxPeriod; tau++) {
             if (cmnd[tau] < minCmnd) {
                 minCmnd = cmnd[tau];
@@ -273,28 +273,7 @@ public class PitchDetectionUtils {
             }
         }
 
-        // If we found a very good candidate, use it
-        if (minCmnd < YIN_PROBABILITY_THRESHOLD) {
-            return bestTau;
-        }
-
-        // Second pass: look for candidates below adaptive threshold
-        minCmnd = Double.MAX_VALUE;
-        bestTau = -1;
-
-        for (int tau = minPeriod; tau < maxPeriod; tau++) {
-            if (cmnd[tau] < adaptiveThreshold && cmnd[tau] < minCmnd) {
-                minCmnd = cmnd[tau];
-                bestTau = tau;
-
-                // Early stopping: if we find a very good candidate, stop searching
-                if (minCmnd < YIN_PROBABILITY_THRESHOLD) {
-                    break;
-                }
-            }
-        }
-
-        return bestTau;
+        return (minCmnd < YIN_THRESHOLD) ? bestTau : -1;
     }
 
     /**
@@ -363,7 +342,22 @@ public class PitchDetectionUtils {
         // Apply harmonic analysis for better accuracy
         frequency = findFundamentalFrequency(magnitudes, frequency, sampleRate, magnitudes.length);
 
-        return new PitchResult(frequency, maxMagnitude, true);
+        // Confidence: fraction of in-band spectral energy within +-2 bins of the
+        // peak, normalized to [0,1). Amplitude-invariant and comparable with the
+        // YIN confidence scale (noise ~0.02, clean tones >0.5); the previous raw
+        // peak magnitude depended on input volume and FFT size.
+        double bandEnergy = 0.0;
+        double peakEnergy = 0.0;
+        for (int i = minBin; i < maxBin; i++) {
+            double power = magnitudes[i] * magnitudes[i];
+            bandEnergy += power;
+            if (Math.abs(i - peakBin) <= PEAK_ENERGY_HALF_WIDTH) {
+                peakEnergy += power;
+            }
+        }
+        double confidence = (bandEnergy > 0.0) ? peakEnergy / bandEnergy : 0.0;
+
+        return new PitchResult(frequency, confidence, true);
     }
 
     /**
@@ -373,13 +367,7 @@ public class PitchDetectionUtils {
      * @return true if the signal appears to be voiced
      */
     public static boolean checkVoicing(double[] audioSamples) {
-        double rms = 0.0;
-        for (double sample : audioSamples) {
-            rms += sample * sample;
-        }
-        rms = Math.sqrt(rms / audioSamples.length);
-
-        return rms > VOICING_THRESHOLD;
+        return AudioProcessingUtils.isVoiced(audioSamples);
     }
 
     /**
@@ -461,7 +449,7 @@ public class PitchDetectionUtils {
      * @return true if one frequency is a subharmonic (1/2, 1/3, 1/4, etc.) of the
      *         other
      */
-    private static boolean isSubharmonic(double f1, double f2) {
+    public static boolean isSubharmonic(double f1, double f2) {
         if (f1 <= 0 || f2 <= 0)
             return false;
 
@@ -482,7 +470,7 @@ public class PitchDetectionUtils {
      * @param tolerance relative tolerance (0.05 = 5%)
      * @return true if frequencies are within tolerance
      */
-    private static boolean resultsAgree(double f1, double f2, double tolerance) {
+    public static boolean resultsAgree(double f1, double f2, double tolerance) {
         if (f1 <= 0 || f2 <= 0)
             return false;
 
@@ -710,7 +698,7 @@ public class PitchDetectionUtils {
 
         // Sort by magnitude and take top peaks
         peaks.sort((p1, p2) -> Double.compare(p2.magnitude, p1.magnitude));
-        return peaks.subList(0, Math.min(maxPeaks, peaks.size()));
+        return new ArrayList<>(peaks.subList(0, Math.min(maxPeaks, peaks.size())));
     }
 
     /**

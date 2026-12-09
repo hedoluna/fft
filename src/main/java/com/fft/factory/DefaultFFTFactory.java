@@ -126,13 +126,9 @@ public class DefaultFFTFactory implements FFTFactory {
     public List<Integer> getSupportedSizes() {
         Set<Integer> sizes = new TreeSet<>(implementations.keySet());
 
-        // Dynamically include power-of-two sizes up to 65536
+        // All power-of-two sizes up to 65536 are supported (FFTBase fallback)
         for (int size = 2; size > 0 && size <= 65536; size *= 2) {
-            if (supportsSize(size)) {
-                sizes.add(size);
-            } else {
-                break;
-            }
+            sizes.add(size);
         }
 
         return new ArrayList<>(sizes);

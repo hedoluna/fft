@@ -253,7 +253,7 @@ class ConcurrencyTest {
         @Test
         @DisplayName("Should produce consistent results under concurrent load")
         void shouldProduceConsistentResults() throws InterruptedException, ExecutionException {
-            double[] signal = FFTUtils.generateTestSignal(512, "random");
+            double[] signal = FFTUtils.generateTypedSignal(512, "random");
             FFTResult expected = FFTUtils.fft(signal);
 
             ExecutorService executor = Executors.newFixedThreadPool(NUM_THREADS);
@@ -288,7 +288,7 @@ class ConcurrencyTest {
         @Test
         @DisplayName("Should maintain immutability under concurrent access")
         void shouldMaintainImmutability() throws InterruptedException {
-            double[] signal = FFTUtils.generateTestSignal(256, "random");
+            double[] signal = FFTUtils.generateTypedSignal(256, "random");
             FFTResult result = FFTUtils.fft(signal);
 
             ExecutorService executor = Executors.newFixedThreadPool(NUM_THREADS);
@@ -321,7 +321,7 @@ class ConcurrencyTest {
         @Test
         @DisplayName("Should not be affected by external modifications")
         void shouldNotBeAffectedByExternalModifications() throws InterruptedException {
-            double[] signal = FFTUtils.generateTestSignal(256, "random");
+            double[] signal = FFTUtils.generateTypedSignal(256, "random");
             FFTResult result = FFTUtils.fft(signal);
             double[] originalReal = result.getRealParts();
 
@@ -460,7 +460,7 @@ class ConcurrencyTest {
             for (int i = 0; i < NUM_THREADS; i++) {
                 final int size = sizes[i % sizes.length];
                 futures.add(executor.submit(() -> {
-                    double[] signal = FFTUtils.generateTestSignal(size, "random");
+                    double[] signal = FFTUtils.generateTypedSignal(size, "random");
                     FFTResult result = FFTUtils.fft(signal);
                     return result.size() == size;
                 }));

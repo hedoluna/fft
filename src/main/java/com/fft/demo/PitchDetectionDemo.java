@@ -6,6 +6,7 @@ import com.fft.utils.AudioConstants;
 import com.fft.utils.AudioAlgorithmConstants;
 import com.fft.utils.FrequencyUtils;
 import com.fft.utils.AudioProcessingUtils;
+import com.fft.utils.PitchDetectionUtils;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -154,15 +155,7 @@ public class PitchDetectionDemo {
      * @return true if one frequency is a subharmonic (1/2, 1/3, 1/4, etc.) of the other
      */
     private boolean isSubharmonic(double f1, double f2) {
-        if (f1 <= 0 || f2 <= 0) return false;
-
-        double ratio = Math.max(f1, f2) / Math.min(f1, f2);
-
-        // Check if ratio is close to 2, 3, 4, 5, 6, etc.
-        double nearestInteger = Math.round(ratio);
-
-        // Allow 10% tolerance for slight detuning
-        return Math.abs(ratio - nearestInteger) < 0.1 && nearestInteger >= 2;
+        return PitchDetectionUtils.isSubharmonic(f1, f2);
     }
 
     /**
@@ -174,12 +167,7 @@ public class PitchDetectionDemo {
      * @return true if frequencies are within tolerance
      */
     private boolean resultsAgree(PitchDetectionResult result1, PitchDetectionResult result2, double tolerance) {
-        if (result1.frequency <= 0 || result2.frequency <= 0) return false;
-
-        double diff = Math.abs(result1.frequency - result2.frequency);
-        double avg = (result1.frequency + result2.frequency) / 2.0;
-
-        return (diff / avg) < tolerance;
+        return PitchDetectionUtils.resultsAgree(result1.frequency, result2.frequency, tolerance);
     }
 
     /**
