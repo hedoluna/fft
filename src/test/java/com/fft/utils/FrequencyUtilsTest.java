@@ -289,6 +289,18 @@ class FrequencyUtilsTest {
                 .isEqualTo(-1);
     }
 
+    @Test
+    @DisplayName("Boundary accidentals should shift octave (Cb5=B4, B#3=C4)")
+    void testBoundaryAccidentalOctaveShift() {
+        assertThat(FrequencyUtils.noteNameToFrequency("Cb5"))
+                .isCloseTo(FrequencyUtils.noteNameToFrequency("B4"), org.assertj.core.data.Offset.offset(0.01));
+        assertThat(FrequencyUtils.noteNameToFrequency("B#3"))
+                .isCloseTo(FrequencyUtils.noteNameToFrequency("C4"), org.assertj.core.data.Offset.offset(0.01));
+        // Interior accidentals stay correct
+        assertThat(FrequencyUtils.noteNameToFrequency("Db5"))
+                .isCloseTo(FrequencyUtils.noteNameToFrequency("C#5"), org.assertj.core.data.Offset.offset(0.01));
+    }
+
     // ========== Note Name to Frequency Tests ==========
 
     @Test

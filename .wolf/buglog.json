@@ -484,6 +484,48 @@
    ],
    "occurrences": 1,
    "last_seen": "2026-12-09"
+  },
+  {
+   "id": "bug-029",
+   "timestamp": "2026-12-09T20:50:00+01:00",
+   "error_message": "Diffuse review (UtilsReview) found: hybrid pitch cache keyed on samples only -> same buffer at 48kHz returned the 44.1kHz cached pitch (wrong-rate results, HIGH); detectPitchYin crashed AIOOBE for sampleRate<2500Hz (maxPeriod=0 -> empty cmnd); detectPitchHybrid NPE on null before validation; detectChord lacked null/rate guards (raw NPE/AIOOBE); 7th-chord patterns unreachable in identifyChord ({0,4,7} subset of {0,4,7,10}, triad checked first -> every major7 mislabeled major); noteNameToFrequency boundary accidentals off by an octave (Cb5->B5 instead of B4, B#3->C3 instead of C4).",
+   "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java, FrequencyUtils.java",
+   "root_cause": "Cache key omitted sampleRate; no maxPeriod>1 guard; validation applied to some entry points but not siblings; subset-matching with shortest-first order; octave not adjusted when accidental wraps C/B boundary.",
+   "fix": "Rate folded into fingerprint; maxPeriod<=1 -> unvoiced; null/short guard in hybrid; guards in detectChord; patterns checked longest-first; octaveShift on boundary accidentals. Tests: 5 new (seventh chord via detectChord, cross-rate cache, guards, low-rate, accidental octaves). Suite 752 green.",
+   "tags": [
+    "cache",
+    "chord-detection",
+    "yin",
+    "octave",
+    "review"
+   ],
+   "related_bugs": [
+    "bug-026",
+    "bug-027"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09"
+  },
+  {
+   "id": "bug-030",
+   "timestamp": "2026-12-09T20:50:00+01:00",
+   "error_message": "Diffuse review (DemoReview/FactoryConfigReview) found: PitchDetectionDemo double-added every pitch into recentPitches (median filter corrupted, Parsons double-weighted); SongRecognitionDemo learning never recorded failures and treated missing data as 0% success (weights converged to feedback pattern, not performance); ChordRecognitionDemo parsed 'Bb' as B major (flat roots stripped) and chordNameToType classified dim/maj7/m7 as minor; FFTImplementationDiscovery loaded classes with defining loader instead of scan loader (silently drops impls in fat-jar/webapp) and filesystem scan missed subpackages while JAR scan included them (dev vs packaged behavior differs); literal %n in report.",
+   "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java, SongRecognitionDemo.java, ChordRecognitionDemo.java, src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
+   "root_cause": "Shared smoothing queue between two consumers; feedback branch never records false; string parsing loses flat accidentals; contains-order wrong; Class.forName uses caller loader; fs scan non-recursive vs jar recursive.",
+   "fix": "Dedicated parsonsPitches queue; feedback records failures for non-contributing algorithms; updateWeights skips zero-data algorithms; flat->sharp enharmonic mapping before parse; specific-before-generic type checks; classLoader threaded through scanPackage->checkClass (Class.forName(cn,true,loader)); recursive subpackage scan; \\n instead of %n. Suite 752 green.",
+   "tags": [
+    "demo",
+    "learning-system",
+    "chords",
+    "discovery",
+    "classloader",
+    "review"
+   ],
+   "related_bugs": [
+    "bug-021"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09"
   }
  ]
 }

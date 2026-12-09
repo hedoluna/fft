@@ -1382,8 +1382,17 @@ public class SongRecognitionDemo {
             learningSystem.recordResult("variation", true);
             learningSystem.recordResult("dtw", true);
         } else if (bestResult.confidence > 0.5) {
+            // Contributing algorithms succeed; the others must be recorded as
+            // failures, otherwise their success rate stays 1.0 forever.
             learningSystem.recordResult("partial", true);
             learningSystem.recordResult("variation", true);
+            learningSystem.recordResult("exact", false);
+            learningSystem.recordResult("dtw", false);
+        } else {
+            learningSystem.recordResult("exact", false);
+            learningSystem.recordResult("partial", false);
+            learningSystem.recordResult("variation", false);
+            learningSystem.recordResult("dtw", false);
         }
     }
 
@@ -1868,8 +1877,14 @@ public class SongRecognitionDemo {
         private void updateWeights() {
             for (String algorithm : ALGORITHMS) {
                 String key = "algorithm_" + algorithm;
+                int total = totalCounts.getOrDefault(key, 0);
+                // No evidence yet: leave the weight alone. Defaulting total to 1
+                // treated missing data as a 0% success rate and decayed the
+                // weight toward the floor without any failure observed.
+                if (total == 0) {
+                    continue;
+                }
                 int successes = successCounts.getOrDefault(key, 0);
-                int total = totalCounts.getOrDefault(key, 1); // Avoid division by zero
                 double successRate = (double) successes / total;
 
                 // Adjust weight based on success rate (reinforcement learning)

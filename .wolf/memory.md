@@ -64,3 +64,4 @@
 | 19:40 | Sweep found+fixed bug-026: NaN->C-1 in frequencyToNoteName, raw NPE in FFTUtils.fft/detectPitchSpectral nulls -> IAE + tests; suite 746 | utils/*, tests, docs | done |
 | 20:05 | Sweep found+fixed bug-027: invalid sampleRate crashed YIN/hybrid (AIOOBE/NegativeArraySize) -> IAE guards in YIN+spectral; test with non-colliding freqs; suite 747 | PitchDetectionUtils, test, docs | done |
 | 20:25 | Sweep found+fixed bug-028: nextPowerOfTwo int overflow >2^30 (returned MIN_VALUE), generateTypedSignal negative size -> IAE guards + assertions; suite 747 | FFTUtils, test | done |
+| 20:50 | Diffuse 4-agent review: core clean; fixed bug-029 (utils: cache-rate, YIN low-rate, chord guards/order, accidental octaves) + bug-030 (demos: double-add queue, learning math, flat chords; discovery: classloader, subpackage scan); suite 752 | utils, demos, factory, tests | done |

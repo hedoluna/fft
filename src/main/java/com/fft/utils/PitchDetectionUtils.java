@@ -147,6 +147,12 @@ public class PitchDetectionUtils {
         int maxPeriod = Math.min((int) (sampleRate / MIN_FREQUENCY),
                 processedSamples.length / 2);
 
+        // Rates below MAX_FREQUENCY (or very short buffers) leave no searchable
+        // period; the difference-function allocation would be empty and crash.
+        if (maxPeriod <= 1) {
+            return new PitchResult(0.0, 0.0, false);
+        }
+
         // Early voicing check - skip expensive computation if not voiced
         if (!checkVoicing(processedSamples)) {
             return new PitchResult(0.0, 0.0, false);
@@ -405,8 +411,14 @@ public class PitchDetectionUtils {
      * @return pitch detection result
      */
     public static PitchResult detectPitchHybrid(double[] audioSamples, double sampleRate) {
-        // Check cache first for performance
-        long fingerprint = calculateFingerprint(audioSamples);
+        // Null/too-short inputs: same contract as detectPitchYin (and it keeps
+        // calculateFingerprint from dereferencing null).
+        if (audioSamples == null || audioSamples.length < (int) (sampleRate / MIN_FREQUENCY) * 2) {
+            return new PitchResult(0.0, 0.0, false);
+        }
+        // Same buffer at a different rate must not return the other rate's pitch,
+        // so the rate is part of the cache key.
+        long fingerprint = calculateFingerprint(audioSamples, sampleRate);
         PitchResult cachedResult = checkCache(fingerprint);
         if (cachedResult != null) {
             return cachedResult;
@@ -576,9 +588,10 @@ public class PitchDetectionUtils {
      * signal length participates in the hash, so distinct signals never share
      * a cache key even when they start identically.
      */
-    private static long calculateFingerprint(double[] samples) {
+    private static long calculateFingerprint(double[] samples, double sampleRate) {
         long hash = 17;
         hash = hash * 31 + samples.length;
+        hash = hash * 31 + Double.hashCode(sampleRate);
 
         // Spread-sampled values, quantized for robustness
         int count = Math.min(CACHE_FINGERPRINT_SIZE, Math.max(1, samples.length));
@@ -663,6 +676,12 @@ public class PitchDetectionUtils {
      * @return chord detection result
      */
     public static ChordResult detectChord(FFTResult spectrum, double sampleRate, int maxFrequencies) {
+        if (spectrum == null) {
+            throw new IllegalArgumentException("Spectrum must not be null");
+        }
+        if (!(sampleRate > 0) || Double.isInfinite(sampleRate)) {
+            throw new IllegalArgumentException("Sample rate must be finite and positive, got: " + sampleRate);
+        }
         double[] magnitudes = spectrum.getMagnitudes();
 
         int minBin = frequencyToBin(MIN_FREQUENCY, sampleRate, magnitudes.length);
@@ -736,8 +755,11 @@ public class PitchDetectionUtils {
         Arrays.sort(midiNotes);
         int root = midiNotes[0] % 12;
 
-        // Check each pattern
-        for (int i = 0; i < CHORD_PATTERNS.size(); i++) {
+        // Check each pattern, longest (most specific) first: {0,4,7} is a
+        // subset of {0,4,7,10}, so testing triads first would make every
+        // major7/minor7 identification unreachable.
+        int[] bySpecificity = {2, 3, 0, 1, 4, 5}; // major7, minor7, major, minor, aug, dim
+        for (int i : bySpecificity) {
             if (matchesChordPattern(midiNotes, root, CHORD_PATTERNS.get(i))) {
                 return new ChordIdentification(ROOT_NAMES[root], CHORD_TYPES[i]);
             }

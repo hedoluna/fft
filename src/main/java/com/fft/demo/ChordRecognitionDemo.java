@@ -426,9 +426,13 @@ public class ChordRecognitionDemo {
      * Converts chord name to frequencies.
      */
     private double[] chordNameToFrequencies(String chordName) {
-        // Parse chord name (simplified)
-        String root = chordName.replaceAll("[^A-G#]", "");
-        String type = chordName.replaceAll("[A-G#]", "").toLowerCase();
+        // Parse chord name (simplified). Flats are mapped to their sharp
+        // enharmonics first: "Bb" stripped to "B" silently produced B major.
+        String normalized = chordName
+                .replace("Bb", "A#").replace("Eb", "D#").replace("Ab", "G#")
+                .replace("Db", "C#").replace("Gb", "F#");
+        String root = normalized.replaceAll("[^A-G#]", "");
+        String type = normalized.replaceAll("[A-G#]", "").toLowerCase();
 
         if (root.isEmpty()) {
             return new double[0]; // Invalid chord name
@@ -457,10 +461,14 @@ public class ChordRecognitionDemo {
      * Converts chord name to type string.
      */
     private String chordNameToType(String chordName) {
-        if (chordName.contains("m")) return "minor";
-        if (chordName.contains("7")) return "major7";
+        // Longest/specific names first: "dim" and "maj7" contain 'm', and
+        // "m7" must not fall through to plain "minor".
         if (chordName.contains("dim")) return "diminished";
         if (chordName.contains("aug")) return "augmented";
+        if (chordName.contains("maj7")) return "major7";
+        if (chordName.contains("m7")) return "minor7";
+        if (chordName.contains("7")) return "major7";
+        if (chordName.contains("m")) return "minor";
         return "major";
     }
 

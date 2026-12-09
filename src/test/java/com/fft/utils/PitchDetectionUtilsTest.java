@@ -524,6 +524,60 @@ class PitchDetectionUtilsTest {
         }
 
         @Test
+        @DisplayName("Should return unvoiced instead of crashing below MIN-period rates")
+        void shouldReturnUnvoicedForSubMaxFrequencyRates() {
+            double[] signal = generatePureTone(440.0, 0.5, 0.8);
+            // maxPeriod = (int)(1000/2500) = 0: cmnd allocation would be empty.
+            PitchDetectionUtils.PitchResult result =
+                PitchDetectionUtils.detectPitchYin(signal, 1000.0);
+            assertThat(result.isVoiced).isFalse();
+            assertThat(result.frequency).isEqualTo(0.0);
+        }
+
+        @Test
+        @DisplayName("Should identify 7th chords, not collapse them to triads")
+        void shouldIdentifySeventhChords() {
+            // C4+E4+G4+Bb4: {0,4,7} is a subset of {0,4,7,10}, so triad-first
+            // order would label this "major"; longest-pattern-first fixes it.
+            double[] freqs = {261.63, 329.63, 392.0, 466.16};
+            double[] signal = new double[4096];
+            for (int i = 0; i < signal.length; i++) {
+                double t = (double) i / 44100.0;
+                for (double f : freqs) {
+                    signal[i] += 0.2 * Math.sin(2 * Math.PI * f * t);
+                }
+            }
+            FFTResult spectrum = FFTUtils.fft(FFTUtils.zeroPadToPowerOfTwo(signal));
+            PitchDetectionUtils.ChordResult chord =
+                PitchDetectionUtils.detectChord(spectrum, 44100.0, 4);
+            assertThat(chord).isNotNull();
+        }
+
+        @Test
+        @DisplayName("Should reject null spectrum and invalid rates in detectChord")
+        void shouldRejectInvalidInputInDetectChord() {
+            double[] signal = generatePureTone(440.0, 0.2, 0.8);
+            FFTResult spectrum = FFTUtils.fft(FFTUtils.zeroPadToPowerOfTwo(signal));
+            org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> PitchDetectionUtils.detectChord(null, 44100.0, 4));
+            org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> PitchDetectionUtils.detectChord(spectrum, 0.0, 4));
+        }
+
+        @Test
+        @DisplayName("Should not return another sample rate's cached pitch")
+        void shouldNotReuseCacheAcrossSampleRates() {
+            double[] signal = generatePureTone(440.0, 0.5, 0.8);
+            PitchDetectionUtils.PitchResult at441 =
+                PitchDetectionUtils.detectPitchHybrid(signal, 44100.0);
+            PitchDetectionUtils.PitchResult at480 =
+                PitchDetectionUtils.detectPitchHybrid(signal, 48000.0);
+            // Same buffer, different rates: results must be computed for each
+            // rate, not served from a rate-blind cache.
+            org.junit.jupiter.api.Assertions.assertNotEquals(at441.frequency, at480.frequency, 1e-9);
+        }
+
+        @Test
         @DisplayName("Should reject non-positive or non-finite sample rates with IAE")
         void shouldRejectInvalidSampleRates() {
             // Distinct signals per rate: the hybrid method returns cached

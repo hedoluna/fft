@@ -79,6 +79,9 @@ public class PitchDetectionDemo {
     
     private final AtomicBoolean running = new AtomicBoolean(false);
     private final Queue<Double> recentPitches = new ArrayDeque<>();
+    // Dedicated smoothing window for Parsons direction detection: sharing
+    // recentPitches double-added every sample and corrupted the median filter.
+    private final Queue<Double> parsonsPitches = new ArrayDeque<>();
     private final List<PitchChange> parsonsSequence = new ArrayList<>();
     private final Queue<Boolean> voicingHistory = new ArrayDeque<>();
     private double lastStablePitch = 0.0;
@@ -596,14 +599,15 @@ public class PitchDetectionDemo {
     private void updateParsonsSequence(PitchDetectionResult result) {
         if (result.frequency <= 0) return;
         
-        // Add to recent pitches for smoothing
-        recentPitches.offer(result.frequency);
-        if (recentPitches.size() > SMOOTHING_WINDOW) {
-            recentPitches.poll();
+        // Add to the dedicated Parsons queue (NOT recentPitches: the median
+        // filter above owns that queue).
+        parsonsPitches.offer(result.frequency);
+        if (parsonsPitches.size() > SMOOTHING_WINDOW) {
+            parsonsPitches.poll();
         }
         
         // Calculate smoothed pitch
-        double smoothedPitch = recentPitches.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
+        double smoothedPitch = parsonsPitches.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
         
         // Determine pitch change for Parsons code
         if (lastStablePitch > 0) {

@@ -204,19 +204,25 @@ public final class FrequencyUtils {
                 return -1; // Invalid note
             }
 
-            // Handle accidental
+            // Handle accidental; when the wrap crosses the C/B boundary the
+            // written octave shifts too (Cb5 = B4, B#3 = C4).
+            int octaveShift = 0;
             if (accidental == '#') {
-                // Sharp: move up one semitone
+                if (noteIndex == AudioConstants.SEMITONES_PER_OCTAVE - 1) {
+                    octaveShift = 1; // B# wraps to C of the next octave
+                }
                 noteIndex = (noteIndex + 1) % AudioConstants.SEMITONES_PER_OCTAVE;
             } else if (accidental == 'B') {
-                // Flat: move down one semitone
+                if (noteIndex == 0) {
+                    octaveShift = -1; // Cb wraps to B of the previous octave
+                }
                 noteIndex = (noteIndex - 1 + AudioConstants.SEMITONES_PER_OCTAVE) % AudioConstants.SEMITONES_PER_OCTAVE;
             }
 
             // Convert to MIDI note number
             // MIDI octaves: Middle C (C4) = note 60, which is octave 4, semitone 0
             // Formula: MIDI = (octave + 1) * 12 + noteIndex
-            int midiNote = (octave + 1) * AudioConstants.SEMITONES_PER_OCTAVE + noteIndex;
+            int midiNote = (octave + 1 + octaveShift) * AudioConstants.SEMITONES_PER_OCTAVE + noteIndex;
 
             return midiNoteToFrequency(midiNote);
         } catch (NumberFormatException | IndexOutOfBoundsException e) {

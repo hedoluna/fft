@@ -195,10 +195,10 @@ public class FFTImplementationDiscovery {
                 URL resource = resources.nextElement();
                 if (resource.getProtocol().equals("file")) {
                     // Handle file system resources
-                    scanFileSystemPackage(resource, packageName, implementations);
+                    scanFileSystemPackage(resource, packageName, implementations, classLoader);
                 } else if (resource.getProtocol().equals("jar")) {
                     // Handle JAR resources
-                    scanJarPackage(resource, packageName, implementations);
+                    scanJarPackage(resource, packageName, implementations, classLoader);
                 }
             }
         } catch (IOException e) {
@@ -210,17 +210,22 @@ public class FFTImplementationDiscovery {
      * Scans a package in the file system.
      */
     private static void scanFileSystemPackage(URL resource, String packageName,
-            Map<Integer, List<DiscoveredImplementation>> implementations) {
+            Map<Integer, List<DiscoveredImplementation>> implementations, ClassLoader classLoader) {
         try {
             java.io.File directory = new java.io.File(resource.toURI());
             if (directory.exists() && directory.isDirectory()) {
                 java.io.File[] files = directory.listFiles();
                 if (files != null) {
                     for (java.io.File file : files) {
-                        if (file.getName().endsWith(".class")) {
+                        if (file.isFile() && file.getName().endsWith(".class")) {
                             String className = packageName + "." +
                                     file.getName().substring(0, file.getName().length() - 6);
-                            checkClass(className, implementations);
+                            checkClass(className, implementations, classLoader);
+                        } else if (file.isDirectory()) {
+                            // Recurse into subpackages: the JAR scan already
+                            // matches at any depth, so both paths must agree.
+                            scanFileSystemPackage(file.toURI().toURL(),
+                                    packageName + "." + file.getName(), implementations, classLoader);
                         }
                     }
                 }
@@ -234,7 +239,7 @@ public class FFTImplementationDiscovery {
      * Scans a package in a JAR file.
      */
     private static void scanJarPackage(URL resource, String packageName,
-            Map<Integer, List<DiscoveredImplementation>> implementations) {
+            Map<Integer, List<DiscoveredImplementation>> implementations, ClassLoader classLoader) {
         try {
             JarURLConnection connection = (JarURLConnection) resource.openConnection();
             connection.setUseCaches(false);
@@ -248,7 +253,7 @@ public class FFTImplementationDiscovery {
                         String className = name
                                 .substring(0, name.length() - ".class".length())
                                 .replace('/', '.');
-                        checkClass(className, implementations);
+                        checkClass(className, implementations, classLoader);
                     }
                 }
             }
@@ -261,9 +266,12 @@ public class FFTImplementationDiscovery {
      * Checks if a class is an annotated FFT implementation.
      */
     private static void checkClass(String className,
-            Map<Integer, List<DiscoveredImplementation>> implementations) {
+            Map<Integer, List<DiscoveredImplementation>> implementations, ClassLoader classLoader) {
         try {
-            Class<?> clazz = Class.forName(className);
+            // Load with the same loader that produced the resource: the defining
+            // loader of this class can differ (webapps, fat-jar launchers) and
+            // would silently drop every discovered implementation.
+            Class<?> clazz = Class.forName(className, true, classLoader);
 
             if (FFT.class.isAssignableFrom(clazz) && clazz.isAnnotationPresent(FFTImplementation.class)) {
                 @SuppressWarnings("unchecked")
@@ -352,7 +360,7 @@ public class FFTImplementationDiscovery {
         report.append("===================================\n");
 
         if (discovered.isEmpty()) {
-            report.append("No implementations discovered.%n");
+            report.append("No implementations discovered.\n");
         } else {
             for (Map.Entry<Integer, List<DiscoveredImplementation>> entry : discovered.entrySet()) {
                 int size = entry.getKey();
