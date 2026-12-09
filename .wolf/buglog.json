@@ -425,6 +425,26 @@
    "related_bugs": [],
    "occurrences": 1,
    "last_seen": "2026-12-09"
+  },
+  {
+   "id": "bug-026",
+   "timestamp": "2026-12-09T19:40:00+01:00",
+   "error_message": "Edge-input garbage: FrequencyUtils.frequencyToNoteName(Double.NaN) returned 'C-1' (NaN slips past <=0 guard, (int)NaN==0); FFTUtils.fft(null,...) and PitchDetectionUtils.detectPitchSpectral(null,...) leaked raw NPE instead of documented IAE.",
+   "file": "src/main/java/com/fft/utils/FrequencyUtils.java, FFTUtils.java, PitchDetectionUtils.java",
+   "root_cause": "Guard written as frequency<=0 misses NaN (all NaN comparisons false); FFTUtils entry points dereferenced arrays before null check; NullArgumentValidationTest covered FFT impls but not FFTUtils/pitch entry points.",
+   "fix": "!(frequency>0) guard; explicit null->IAE in FFTUtils.fft overloads and detectPitchSpectral; tests: NaN assertions in FrequencyUtilsTest, 2 new tests in NullArgumentValidationTest. Suite 746 green.",
+   "tags": [
+    "nan",
+    "null-validation",
+    "edge-cases",
+    "frequencyutils"
+   ],
+   "related_bugs": [
+    "bug-022",
+    "bug-024"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09"
   }
  ]
 }

@@ -281,6 +281,12 @@ class FrequencyUtilsTest {
     void testInvalidFrequencyToNoteName() {
         assertThat(FrequencyUtils.frequencyToNoteName(-1.0))
                 .isEqualTo("UNKNOWN");
+        // NaN comparisons are all false, so a <= 0 guard alone lets NaN slip
+        // through to (int) NaN == 0, i.e. a bogus "C-1".
+        assertThat(FrequencyUtils.frequencyToNoteName(Double.NaN))
+                .isEqualTo("UNKNOWN");
+        assertThat(FrequencyUtils.frequencyToMidiNote(Double.NaN))
+                .isEqualTo(-1);
     }
 
     // ========== Note Name to Frequency Tests ==========

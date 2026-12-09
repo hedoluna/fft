@@ -101,8 +101,8 @@ public final class FrequencyUtils {
      * @return MIDI note number (0-127, clamped to piano range 21-108)
      */
     public static int frequencyToMidiNote(double frequency) {
-        if (frequency <= 0) {
-            return -1; // Invalid frequency
+        if (!(frequency > 0)) {
+            return -1; // Invalid frequency (also catches NaN, for which <= 0 is false)
         }
 
         double semitonesFromA4 = 12.0 * Math.log(frequency / AudioConstants.A4_FREQUENCY) / Math.log(2);

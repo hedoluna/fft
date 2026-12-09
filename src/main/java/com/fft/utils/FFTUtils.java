@@ -82,6 +82,9 @@ public class FFTUtils {
      * @throws IllegalArgumentException if arrays have different lengths or invalid size
      */
     public static FFTResult fft(double[] inputReal, double[] inputImag, boolean forward) {
+        if (inputReal == null || inputImag == null) {
+            throw new IllegalArgumentException("Input arrays must not be null");
+        }
         if (inputReal.length != inputImag.length) {
             throw new IllegalArgumentException("Real and imaginary arrays must have same length");
         }
@@ -103,6 +106,9 @@ public class FFTUtils {
      * @throws IllegalArgumentException if array size is not a power of 2
      */
     public static FFTResult fft(double[] inputReal, boolean forward) {
+        if (inputReal == null) {
+            throw new IllegalArgumentException("Input array must not be null");
+        }
         if (!isPowerOfTwo(inputReal.length)) {
             throw new IllegalArgumentException("Array length must be a power of 2");
         }

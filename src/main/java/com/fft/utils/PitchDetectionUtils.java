@@ -320,6 +320,9 @@ public class PitchDetectionUtils {
      * @return pitch detection result
      */
     public static PitchResult detectPitchSpectral(FFTResult spectrum, double sampleRate) {
+        if (spectrum == null) {
+            throw new IllegalArgumentException("Spectrum must not be null");
+        }
         double[] magnitudes = spectrum.getMagnitudes();
 
         int minBin = frequencyToBin(MIN_FREQUENCY, sampleRate, magnitudes.length);
