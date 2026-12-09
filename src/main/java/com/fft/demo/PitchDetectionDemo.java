@@ -300,11 +300,7 @@ public class PitchDetectionDemo {
      */
     @Deprecated
     private void applyHammingWindow(double[] samples) {
-        int n = samples.length;
-        for (int i = 0; i < n; i++) {
-            double window = 0.54 - 0.46 * Math.cos(2.0 * Math.PI * i / (n - 1));
-            samples[i] *= window;
-        }
+        AudioProcessingUtils.applyHammingWindow(samples);
     }
     
     /**

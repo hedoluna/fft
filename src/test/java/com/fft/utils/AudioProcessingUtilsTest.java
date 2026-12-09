@@ -40,6 +40,22 @@ class AudioProcessingUtilsTest {
     }
 
     @Test
+    @DisplayName("Hamming window should leave a single-sample array unchanged")
+    void testHammingWindowSingleSample() {
+        double[] samples = {0.75};
+        AudioProcessingUtils.applyHammingWindow(samples);
+        assertThat(samples[0]).isEqualTo(0.75); // no NaN from /(n-1) with n == 1
+    }
+
+    @Test
+    @DisplayName("Hann window should leave a single-sample array unchanged")
+    void testHannWindowSingleSample() {
+        double[] samples = {-0.5};
+        AudioProcessingUtils.applyHannWindow(samples);
+        assertThat(samples[0]).isEqualTo(-0.5);
+    }
+
+    @Test
     @DisplayName("Hamming window should handle empty array gracefully")
     void testHammingWindowEmptyArray() {
         double[] samples = new double[0];

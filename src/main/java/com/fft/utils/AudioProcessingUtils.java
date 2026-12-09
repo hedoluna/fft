@@ -31,8 +31,8 @@ public final class AudioProcessingUtils {
      * @param samples Audio samples to window (modified in-place)
      */
     public static void applyHammingWindow(double[] samples) {
-        if (samples == null || samples.length == 0) {
-            return;
+        if (samples == null || samples.length < 2) {
+            return; // n==1 would divide by (n-1)==0 and produce NaN
         }
 
         int n = samples.length;
@@ -58,8 +58,8 @@ public final class AudioProcessingUtils {
      * @param samples Audio samples to window (modified in-place)
      */
     public static void applyHannWindow(double[] samples) {
-        if (samples == null || samples.length == 0) {
-            return;
+        if (samples == null || samples.length < 2) {
+            return; // n==1 would divide by (n-1)==0 and produce NaN
         }
 
         int n = samples.length;

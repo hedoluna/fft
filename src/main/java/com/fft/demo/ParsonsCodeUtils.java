@@ -130,6 +130,9 @@ public class ParsonsCodeUtils {
      * @return similarity score between 0.0 (no similarity) and 1.0 (identical)
      */
     public static double calculateSimilarity(String code1, String code2) {
+        if (code1 == null || code2 == null) {
+            throw new IllegalArgumentException("Parsons codes cannot be null");
+        }
         if (code1.equals(code2)) {
             return 1.0;
         }
@@ -208,6 +211,9 @@ public class ParsonsCodeUtils {
      * @return simplified Parsons code
      */
     public static String simplifyParsonsCode(String code) {
+        if (code == null) {
+            throw new IllegalArgumentException("Parsons code cannot be null");
+        }
         if (code.length() <= 1) {
             return code;
         }
@@ -236,6 +242,9 @@ public class ParsonsCodeUtils {
      * @return subsequence of the Parsons code
      */
     public static String extractSubsequence(String code, int start, int length) {
+        if (code == null) {
+            throw new IllegalArgumentException("Parsons code cannot be null");
+        }
         if (start < 0 || start >= code.length() || length <= 0) {
             return "";
         }
@@ -244,13 +253,7 @@ public class ParsonsCodeUtils {
         String subsequence = code.substring(start, end);
         
         // Ensure subsequence starts with '*' if it doesn't already
-        if (!subsequence.startsWith("*") && start == 0) {
-            return subsequence;
-        } else if (!subsequence.startsWith("*")) {
-            return "*" + subsequence;
-        }
-        
-        return subsequence;
+        return subsequence.startsWith("*") ? subsequence : "*" + subsequence;
     }
     
     /**
@@ -338,6 +341,9 @@ public class ParsonsCodeUtils {
      *     into {@code s2}
      */
     public static int calculateEditDistance(String s1, String s2) {
+        if (s1 == null || s2 == null) {
+            throw new IllegalArgumentException("Strings cannot be null");
+        }
         int[][] dp = new int[s1.length() + 1][s2.length() + 1];
         
         for (int i = 0; i <= s1.length(); i++) {

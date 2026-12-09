@@ -355,6 +355,25 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-09T16:20:00Z"
+    },
+    {
+      "id": "bug-022",
+      "timestamp": "2026-12-09T16:50:00Z",
+      "error_message": "AudioProcessingUtils.applyHammingWindow/applyHannWindow with a single-sample array divide by (n-1)==0 producing NaN (2*pi*0/0), poisoning the sample to NaN. PitchDetectionDemo's private Hamming copy had the same flaw plus NPE on null. ParsonsCodeUtils.calculateSimilarity/simplifyParsonsCode/calculateEditDistance/extractSubsequence threw raw NPE on null, and extractSubsequence(start=0) returned subsequences without the leading '*'.",
+      "file": "src/main/java/com/fft/utils/AudioProcessingUtils.java",
+      "root_cause": "Window guards only excluded null/empty, not n==1; demo wrapper duplicated the formula instead of delegating; ParsonsCodeUtils lacked the null guards that analyzeParsonsCode already had.",
+      "fix": "Windows: guard samples.length < 2 returns unchanged. Demo applyHammingWindow delegates to AudioProcessingUtils. ParsonsCodeUtils: IAE on null in the four methods; extractSubsequence always prepends '*' when missing. Added single-sample Hamming/Hann tests (+2 -> 669 total; docs counts updated). Verified: mvn clean compile test BUILD SUCCESS, 669 run, 0 failures, 1 skipped.",
+      "tags": [
+        "windows",
+        "nan",
+        "null-handling",
+        "parsons"
+      ],
+      "related_bugs": [
+        "bug-017"
+      ],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T16:50:00Z"
     }
   ]
 }

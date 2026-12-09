@@ -51,3 +51,5 @@
 | 15:50 | mvn verify gate fixed: plugin-level JaCoCo excludes demos, branch floor 0.85->0.80 (measured 82.4%), flaky cache test rewritten best-of-20; verify BUILD SUCCESS 667+8 | pom.xml, PitchDetectionUtilsTest, CLAUDE.md, README.md | green | ~2k |
 | 16:05 | Commit 1b84deb pushed (bug-019/020 verify gate + null-arg tests, 7 files) - 1931a1d..1b84deb; tree clean | - | pushed | ~1k |
 | 16:20 | Bug-021: PitchDetectionDemo private spectral/YIN copies diverged from utils (no sieve, truncated CMND) -> delegate to PitchDetectionUtils; Parsons 50Hz abs -> 1% rel; docs 662->667; suite green 667 | PitchDetectionDemo.java, CLAUDE.md, README.md | fixed, uncommitted | ~2k |
+| 16:35 | Commit 5926e04 pushed (bug-021 demo delegation + Parsons threshold + docs counts, 5 files) - 1b84deb..5926e04; tree clean | - | pushed | ~1k |
+| 16:50 | Bug-022: Hamming/Hann n=1 -> NaN (/(n-1)); guards <2 + demo wrapper delegates; ParsonsCodeUtils null IAE + extractSubsequence '*' fix; +2 tests (669) | AudioProcessingUtils, PitchDetectionDemo, ParsonsCodeUtils | fixed, uncommitted | ~2k |
