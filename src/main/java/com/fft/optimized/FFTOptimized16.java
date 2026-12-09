@@ -52,20 +52,35 @@ public class FFTOptimized16 implements FFT {
         ThreadLocal.withInitial(() -> new double[HALF_SIZE * 2]);
 
     @Override
-    public FFTResult transform(double[] real, double[] imaginary, boolean forward) {
+public FFTResult transform(double[] real, double[] imaginary, boolean forward) {
         if (real == null || imaginary == null) {
             throw new IllegalArgumentException("Real and imaginary arrays cannot be null");
         }
         if (real.length != SIZE || imaginary.length != SIZE) {
             throw new IllegalArgumentException("Arrays must be of length " + SIZE);
         }
+        double[] result = new double[SIZE * 2];
+        transformToInterleaved(real, imaginary, 0, 1, forward, result);
+        return FFTResult.fromTrustedArray(result);
+    }
 
+    /**
+     * Computes the 16-point transform of strided input, writing interleaved
+     * results contiguously into {@code result} (length {@code SIZE * 2}).
+     * Package-private for composition by larger sizes (32/64/128...).
+     */
+    static void transformToInterleaved(
+            double[] real,
+            double[] imaginary,
+            int offset,
+            int stride,
+            boolean forward,
+            double[] result) {
         double[] even = EVEN_BUFFER.get();
         double[] odd = ODD_BUFFER.get();
-        double[] result = new double[SIZE * 2];
 
-        FFTOptimized8.transformToInterleaved(real, imaginary, 0, 2, forward, even);
-        FFTOptimized8.transformToInterleaved(real, imaginary, 1, 2, forward, odd);
+        FFTOptimized8.transformToInterleaved(real, imaginary, offset, stride * 2, forward, even);
+        FFTOptimized8.transformToInterleaved(real, imaginary, offset + stride, stride * 2, forward, odd);
 
         double sign = forward ? -1.0 : 1.0;
 
@@ -84,8 +99,6 @@ public class FFTOptimized16 implements FFT {
             result[lowerIndex] = (evenReal - tReal) * COMBINE_SCALE;
             result[lowerIndex + 1] = (evenImag - tImag) * COMBINE_SCALE;
         }
-
-        return FFTResult.fromTrustedArray(result);
     }
 
     @Override

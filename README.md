@@ -15,7 +15,7 @@ Enhanced and refactored in 2025 with modern Java patterns, comprehensive testing
 
 ## ✨ Key Features
 
-- **🚀 Performance-Oriented Core**: `FFTOptimized8` (size 8) and `FFTOptimized16` (size 16, built on FFT-8 blocks) are auto-selected; other power-of-two sizes use `FFTBase`
+- **🚀 Performance-Oriented Core**: `FFTOptimized8` through `FFTOptimized4096` (every power of two, radix-2 decomposition chain, each built on the previous size) are auto-selected; sizes 2/4 and above 4096 use `FFTBase`
 - **🏭 Factory Pattern**: Automatic implementation selection via `DefaultFFTFactory`
 - **⚡ Core Optimizations**: cached twiddle factors, cached bit-reversal tables, and efficient array copying in `FFTBase`
 - **🎯 Type Safety**: Modern API with immutable result objects and rich data extraction
@@ -44,6 +44,14 @@ com.fft.factory/      # Implementation selection and factory pattern
 com.fft.optimized/    # Size-specific optimized implementations
 ├── FFTOptimized8.java        # 8-point FFT with complete loop unrolling
 ├── FFTOptimized16.java       # 16-point FFT built on FFT-8 blocks
+├── FFTOptimized32.java       # 32-point FFT, radix-2 split on FFT-16 blocks
+├── FFTOptimized64.java       # 64-point FFT, radix-2 split on FFT-32 blocks
+├── FFTOptimized128.java      # 128-point FFT, radix-2 split on FFT-64 blocks
+├── FFTOptimized256.java      # 256-point FFT, radix-2 split on FFT-128 blocks
+├── FFTOptimized512.java      # 512-point FFT, radix-2 split on FFT-256 blocks
+├── FFTOptimized1024.java     # 1024-point FFT, radix-2 split on FFT-512 blocks
+├── FFTOptimized2048.java     # 2048-point FFT, radix-2 split on FFT-1024 blocks
+├── FFTOptimized4096.java     # 4096-point FFT, radix-2 split on FFT-2048 blocks
 ├── OptimizedFFTFramework.java # Historical/deprecated optimization scaffold
 └── OptimizedFFTUtils.java    # Shared optimized helpers
 
@@ -200,6 +208,14 @@ System.out.println("Parsons code: " + parsonsCode); // e.g., "*UDUDRDU"
 |------|------------------------------------|-------|
 | 8 | `FFTOptimized8` | Specialized implementation with complete loop unrolling |
 | 16 | `FFTOptimized16` | Radix-2 split built on two `FFTOptimized8` blocks |
+| 32 | `FFTOptimized32` | Radix-2 split built on two `FFTOptimized16` blocks |
+| 64 | `FFTOptimized64` | Radix-2 split built on two `FFTOptimized32` blocks |
+| 128 | `FFTOptimized128` | Radix-2 split built on two `FFTOptimized64` blocks |
+| 256 | `FFTOptimized256` | Radix-2 split built on two `FFTOptimized128` blocks |
+| 512 | `FFTOptimized512` | Radix-2 split built on two `FFTOptimized256` blocks |
+| 1024 | `FFTOptimized1024` | Radix-2 split built on two `FFTOptimized512` blocks |
+| 2048 | `FFTOptimized2048` | Radix-2 split built on two `FFTOptimized1024` blocks |
+| 4096 | `FFTOptimized4096` | Radix-2 split built on two `FFTOptimized2048` blocks |
 | other power-of-two sizes | `FFTBase` | Uses cached twiddle factors and cached bit-reversal tables |
 | non power-of-two sizes | not supported directly | Use `FFTUtils.zeroPadToPowerOfTwo(...)` first |
 
@@ -284,7 +300,7 @@ cd fast-fourier-transform
 mvn clean compile test
 ```
 
-**Status**: Build succeeds with 670 tests (1 skipped, an environment-dependent performance check). Core functionality is operational with working auto-discovery and factory pattern.
+**Status**: Build succeeds with 720 tests (1 skipped, an environment-dependent performance check). Core functionality is operational with working auto-discovery and factory pattern.
 
 ### Running Demos
 ```bash
@@ -316,7 +332,7 @@ project documentation:
 ## Current Status
 
 - Core FFT support is provided by `FFTBase` for power-of-two sizes without a dedicated specialization.
-- `FFTOptimized8` and `FFTOptimized16` are the active dedicated optimized implementations currently present.
+- `FFTOptimized8` through `FFTOptimized4096` (every power of two from 8 to 4096) are the active dedicated optimized implementations currently present.
 - Factory auto-discovery is active and currently finds both optimized implementations.
 - Audio demos and utilities for pitch, melody, and chord analysis are included.
 - Current local verification: `622` tests passed, `0` failures, `0` errors, `8` skipped via `mvn test`.

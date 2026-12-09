@@ -290,18 +290,22 @@ class PerformanceRegressionTest {
         @Test
         @DisplayName("Should scale sub-linearly from 128 to 256 (O(N log N))")
         void shouldShowOptimizedSizeImprovement() {
-            // Both 128 and 256 run on FFTBase (no dedicated impl); this checks O(N log N)
-            // scaling, not a speedup.
+            // Measures pure O(N log N) algorithmic scaling on FFTBase directly.
+            // (FFTUtils.fft(128) now auto-selects FFTOptimized128, which would
+            // make a 128->256 ratio measure the impl boundary, not scaling.)
             double[] signal128 = FFTUtils.generateTypedSignal(128, "random");
             double[] signal256 = FFTUtils.generateTypedSignal(256, "random");
 
+            FFTBase base = new FFTBase();
+            double[] imag128 = new double[128];
+            double[] imag256 = new double[256];
             warmup(() -> {
-                FFTUtils.fft(signal128);
-                FFTUtils.fft(signal256);
+                base.transform(signal128, imag128, true);
+                base.transform(signal256, imag256, true);
             });
 
-            long time128 = bestNanosPerOp(BENCHMARK_ITERATIONS, () -> FFTUtils.fft(signal128).getRealAt(0));
-            long time256 = bestNanosPerOp(BENCHMARK_ITERATIONS, () -> FFTUtils.fft(signal256).getRealAt(0));
+            long time128 = bestNanosPerOp(BENCHMARK_ITERATIONS, () -> base.transform(signal128, imag128, true).getRealAt(0));
+            long time256 = bestNanosPerOp(BENCHMARK_ITERATIONS, () -> base.transform(signal256, imag256, true).getRealAt(0));
 
             // 256-point should take less than 4x the time of 128-point
             // (O(N log N) complexity, so 2x size should be ~2.15x time)
@@ -315,10 +319,12 @@ class PerformanceRegressionTest {
             int[] sizes = {64, 128, 256, 512, 1024};
             long[] times = new long[sizes.length];
 
+            FFTBase base = new FFTBase();
             for (int i = 0; i < sizes.length; i++) {
                 double[] signal = FFTUtils.generateTypedSignal(sizes[i], "random");
-                warmup(() -> FFTUtils.fft(signal));
-                times[i] = bestNanosPerOp(BENCHMARK_ITERATIONS, () -> FFTUtils.fft(signal).getRealAt(0));
+                double[] imag = new double[sizes[i]];
+                warmup(() -> base.transform(signal, imag, true));
+                times[i] = bestNanosPerOp(BENCHMARK_ITERATIONS, () -> base.transform(signal, imag, true).getRealAt(0));
             }
 
             // Verify rough O(N log N) scaling

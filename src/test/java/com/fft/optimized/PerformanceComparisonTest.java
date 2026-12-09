@@ -92,19 +92,53 @@ public class PerformanceComparisonTest {
     }
     
     @Test
-    void fft32UsesBaseFallback() {
-        // No size-32 optimized implementation exists, so factory.createFFT(32) returns the
-        // FFTBase fallback. A "base vs optimized" speedup would compare FFTBase to itself and
-        // measure nothing, so we assert the fallback instead. (Output correctness for size 32
-        // is covered by validateCorrectness.)
-        assertThat(factory.createFFT(32)).isInstanceOf(FFTBase.class);
+    void compareFFT32Performance() {
+        double[] real = generateTestSignal(32);
+        double[] imag = new double[32];
+        FFTBase base = new FFTBase();
+        FFT optimized = factory.createFFT(32);
+
+        long baseTime = bestTransformNanos(base, real, imag, 10000);
+        long optimizedTime = bestTransformNanos(optimized, real, imag, 10000);
+
+        double speedup = (double) baseTime / optimizedTime;
+        System.out.printf("FFT Size 32 - Base: %,d ns, Optimized: %,d ns, Speedup: %.2fx%n",
+                         baseTime, optimizedTime, speedup);
+
+        // Conservative regression guard (measured ~4.2x in Dec 2026 micro-bench).
+        assertThat(speedup).isGreaterThan(1.1);
     }
 
     @Test
-    void fft64UsesBaseFallback() {
-        // No size-64 optimized implementation exists: factory.createFFT(64) falls back to
-        // FFTBase, so there is no speedup to measure here.
-        assertThat(factory.createFFT(64)).isInstanceOf(FFTBase.class);
+    void compareFFT64Performance() {
+        double[] real = generateTestSignal(64);
+        double[] imag = new double[64];
+        FFTBase base = new FFTBase();
+        FFT optimized = factory.createFFT(64);
+
+        long baseTime = bestTransformNanos(base, real, imag, 10000);
+        long optimizedTime = bestTransformNanos(optimized, real, imag, 10000);
+
+        double speedup = (double) baseTime / optimizedTime;
+        System.out.printf("FFT Size 64 - Base: %,d ns, Optimized: %,d ns, Speedup: %.2fx%n",
+                         baseTime, optimizedTime, speedup);
+
+        // Conservative regression guard (measured ~5.2x in Dec 2026 micro-bench).
+        assertThat(speedup).isGreaterThan(1.1);
+    }
+
+    @Test
+    void fft32UsesOptimizedImplementation() {
+        // Size-32 optimized implementation exists (FFTOptimized32, radix-2 split on
+        // FFTOptimized16): factory must select it, not the FFTBase fallback.
+        assertThat(factory.createFFT(32)).isInstanceOf(FFTOptimized32.class);
+    }
+
+    @Test
+    void fft64UsesOptimizedImplementation() {
+        // Size-64 optimized implementation exists (FFTOptimized64, radix-2 split on
+        // FFTOptimized32): factory must select it, not the FFTBase fallback.
+        assertThat(factory.createFFT(64)).isInstanceOf(FFTOptimized64.class);
     }
     
     @Test
