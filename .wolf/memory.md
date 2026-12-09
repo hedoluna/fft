@@ -57,3 +57,5 @@
 | 17:20 | Bug-023/024: run-jmh .sh CRLF broken in Git Bash -> .gitattributes + LF renormalize (bash -n OK); TwiddleFactorCache n<=0/non-pow2 -> IAE + test (670) | run-jmh-benchmarks.sh, .gitattributes, TwiddleFactorCache | fixed, uncommitted | ~2k |
 | 17:35 | Commit af8ba4b pushed (bug-023 .gitattributes + bug-024 twiddle validation, 7 files) - b5ff101..af8ba4b; tree clean | - | pushed | ~1k |
 | 17:50 | Generalized radix-2 decomposition: FFTOptimized16 exposes transformToInterleaved; new FFTOptimized32/64/128 (priorities 40/35/30); 18 tests + 2 perf guards; scaling tests anchored to FFTBase; measured 4.2x/5.2x/4.9x; verify BUILD SUCCESS 690 | optimized/*, PerformanceRegressionTest, docs | done, uncommitted | ~3k |
+| 18:20 | Extended radix-2 chain to 4096 (256..4096, ~2.9-3.4x measured); mvn verify BUILD SUCCESS 720 tests; committed 19b6792 and pushed | optimized/*, docs, .wolf | done | ~1k |
+| 18:45 | JMH FFTOptimizedSizesBenchmark: 3.0-4.2x on 32..4096 (2048 outlier re-measured 3.22x); GitHub workflows found disabled_manually (bug-025), CI never runs | FFTOptimizedSizesBenchmark (new), .wolf/buglog.json | benchmark committed next |

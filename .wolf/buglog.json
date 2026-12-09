@@ -1,413 +1,430 @@
 {
-  "version": 1,
-  "bugs": [
-    {
-      "id": "bug-001",
-      "timestamp": "2026-12-09T11:50:00Z",
-      "error_message": "FFTBase Javadoc says forward = sum(x * e^(-2*pi*i*j*k/n)), but forward=true actually computes e^(+2*pi*i*j*k/n) (textbook inverse). Verified by numeric port (numpy reference) on n=4 and n=8.",
-      "file": "src/main/java/com/fft/core/FFTBase.java",
-      "root_cause": "Selenu-derived DIF butterfly multiplies bottom branch by conj(c+is) with c=cos(-theta), s=sin(-theta), yielding e^(+i*theta) for the forward flag; flag semantics swapped relative to documented math convention. Self-consistent across FFTBase/FFT8/FFT16, so round-trip and magnitude tests all pass.",
-      "fix": "PARTIALLY FIXED (2026-12-09): Javadoc corrected to document the actual e^(+2pi*i*j*k/n) forward kernel - authoritative note in FFT interface + corrected formulas in FFTBase.fft + @param DIRECT + FFTOptimized8 twiddle comment. Kernel behavior intentionally left unchanged (magnitudes/round-trips correct; flipping it would conjugate every raw phase consumer). Verified: mvn compile javadoc:javadoc -Ddoclint=none BUILD SUCCESS, no new warnings; doclint-strict failure is pre-existing repo-wide (h3-after-H1 style in all classes).",
-      "tags": [
-        "fft",
-        "sign-convention",
-        "docs-mismatch",
-        "phase",
-        "docs-fixed"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:45:00Z"
-    },
-    {
-      "id": "bug-002",
-      "timestamp": "2026-12-09T11:30:00Z",
-      "error_message": "Harmonic bins bounded by magnitudes.length instead of magnitudes.length/2 (Nyquist): mirror-image bins above Nyquist counted as real harmonics.",
-      "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java; src/main/java/com/fft/demo/SongRecognitionDemo.java",
-      "root_cause": "FFTResult.getMagnitudes() returns full size n; bins n/2+1..n-1 are conjugate mirrors of the lower half. harmonicBin checks used the array length, so aliased magnitudes inflated harmonic strength.",
-      "fix": "Bound harmonic bin checks to magnitudes.length/2 (PitchDetectionUtils.findFundamentalFrequency, SongRecognitionDemo.checkHarmonicConsistency).",
-      "tags": [
-        "pitch-detection",
-        "nyquist",
-        "bounds"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:30:00Z"
-    },
-    {
-      "id": "bug-003",
-      "timestamp": "2026-12-09T11:30:00Z",
-      "error_message": "FrequencyUtils.frequencyToBin/binToFrequency hardcoded AudioConstants.SAMPLE_RATE (44.1 kHz); any capture rate != 44.1 kHz produced wrong bins silently.",
-      "file": "src/main/java/com/fft/utils/FrequencyUtils.java",
-      "root_cause": "No sampleRate-parameterized overload in FrequencyUtils (only PitchDetectionUtils had one); default-rate variants did not document the 44.1 kHz assumption.",
-      "fix": "Added frequencyToBin(f, sampleRate, fftSize) and binToFrequency(bin, sampleRate, fftSize) overloads; 2-arg variants now delegate with the documented default. No caller migration needed: PitchDetectionDemo hardcodes 44.1 kHz in its AudioFormat, so existing calls are consistent.",
-      "tags": [
-        "api",
-        "sample-rate",
-        "bin-conversion"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:30:00Z"
-    },
-    {
-      "id": "bug-004",
-      "timestamp": "2026-12-09T11:30:00Z",
-      "error_message": "Stale accuracy claims in code docs: '44x better/more accurate than YIN' and 'YIN's 40.6%' contradict the May 2026 harmonic-sieve fix (YIN ~0.83% on clean tones).",
-      "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java; src/main/java/com/fft/utils/PitchDetectionUtils.java",
-      "root_cause": "Docs updated in PITCH_DETECTION_ANALYSIS.md and CLAUDE.md but code Javadocs/comments were left with pre-fix figures.",
-      "fix": "Updated 3 spots to canonical figures: spectral primary 0.92%, YIN ~0.83% clean tones / degrades under noise, kept as validation pass.",
-      "tags": [
-        "docs",
-        "stale-claims",
-        "yin"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:30:00Z"
-    },
-    {
-      "id": "bug-005",
-      "timestamp": "2026-12-09T11:30:00Z",
-      "error_message": "scanJarPackage was a stub ('JAR scanning not fully implemented'): packaged-jar deployments discovered 0 implementations via package scan.",
-      "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
-      "root_cause": "Unimplemented branch for jar: protocol resources in scanPackage; only ServiceLoader path worked, and resources contain no META-INF/services entries.",
-      "fix": "Implemented scanJarPackage: JarURLConnection (useCaches=false), try-with-resources JarFile, enumerate entries under <package>/ ending .class, delegate to existing checkClass. Verified end-to-end: packaged the project jar, ran a launcher against it - discovery reports FFTOptimized8 (size 8, prio 50) and FFTOptimized16 (size 16, prio 45), getImplementationCount(8)=2 (one optimized + FFTBase fallback), class-based dedup correctly skipped the duplicate safety-net registration.",
-      "tags": [
-        "auto-discovery",
-        "jar",
-        "factory"
-      ],
-      "related_bugs": [
-        "bug-007"
-      ],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:30:00Z"
-    },
-    {
-      "id": "bug-006",
-      "timestamp": "2026-12-09T11:30:00Z",
-      "error_message": "createSupplier multi-catch missed InaccessibleObjectException/SecurityException from Constructor.setAccessible(true): under JPMS discovery fails with unhandled throw instead of warn path.",
-      "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
-      "root_cause": "setAccessible can throw java.lang.reflect.InaccessibleObjectException (a RuntimeException) when the package is not open; it was not in the caught set.",
-      "fix": "Added InaccessibleObjectException and SecurityException to the multi-catch; failures now follow the same warn+wrap path as the other reflection failures.",
-      "tags": [
-        "reflection",
-        "jpms",
-        "error-handling"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:30:00Z"
-    },
-    {
-      "id": "bug-007",
-      "timestamp": "2026-12-09T11:30:00Z",
-      "error_message": "DefaultFFTFactory.registerImplementation instantiated a full FFT (supplier.get()) on every registration just to read its class for dedup - 18+ allocations per factory construction.",
-      "file": "src/main/java/com/fft/factory/DefaultFFTFactory.java",
-      "root_cause": "Dedup key needs the implementation class, but a bare Supplier carries no type info, so the code instantiated to getClass().",
-      "fix": "Added registerImplementation(int, Class<? extends FFT>, Supplier, int) which dedupes/annotation-checks without instantiating; migrated safety-net and discovery registrations to it. Supplier-only overload keeps old behavior for API compat (one lazy instantiation at registration).",
-      "tags": [
-        "factory",
-        "performance",
-        "allocation"
-      ],
-      "related_bugs": [
-        "bug-005"
-      ],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:30:00Z"
-    },
-    {
-      "id": "bug-008",
-      "timestamp": "2026-12-09T11:40:00Z",
-      "error_message": "5 dead constants in AudioAlgorithmConstants (YIN_MIN_PERIOD, YIN_MAX_PERIOD, MAGNITUDE_FILTER_SIZE, FFT_CACHE_SIZE, PITCH_CACHE_SIZE) referenced only by their own test class; YIN_MIN_PERIOD=100 (441 Hz ceiling) contradicted MIN_FREQUENCY=75 used by actual YIN code.",
-      "file": "src/main/java/com/fft/utils/AudioAlgorithmConstants.java; src/test/java/com/fft/utils/AudioAlgorithmConstantsTest.java",
-      "root_cause": "Constants written for features that were later implemented with computed values (e.g. PitchDetectionDemo derives yin min/max periods from MIN/MAX_FREQUENCY at runtime) but never removed.",
-      "fix": "Deleted the 5 constants and their 13 pinning tests (+ trimmed the YIN-period block of testConsistencyWithAudioConstants). Test count 675 -> 662, exactly the 13 removed.",
-      "tags": [
-        "dead-code",
-        "constants"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:40:00Z"
-    },
-    {
-      "id": "bug-009",
-      "timestamp": "2026-12-09T11:40:00Z",
-      "error_message": "PitchDetectionUtils.calculateFingerprint returned 0 for signals <32 samples (all collide) and hashed only the first 32 samples + RMS: different tones with identical onsets collided within the 100 ms TTL, so checkCache could return the WRONG pitch.",
-      "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
-      "root_cause": "Fingerprint keyed on onset-only samples without length; short signals short-circuited to a shared constant key.",
-      "fix": "Fingerprint now includes samples.length and spreads 32 hash samples across the whole window (stride sampling); empty array safe (no division by zero). Port-verified: identical-onset/different-tone and distinct short signals no longer collide; identical signal still hashes equal (cache hits preserved).",
-      "tags": [
-        "cache",
-        "fingerprint",
-        "collision"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:40:00Z"
-    },
-    {
-      "id": "bug-010",
-      "timestamp": "2026-12-09T11:40:00Z",
-      "error_message": "PitchDetectionDemo capture loop analyzed partially-filled frames (single microphone.read can return fewer bytes than requested) and slept 100 ms per frame, overflowing the TargetDataLine buffer and dropping audio.",
-      "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java",
-      "root_cause": "Loop trusted read() to fill the whole 8192-byte frame in one call; display pacing sleep ran inside the capture loop while the line kept producing ~8820 bytes per 100 ms.",
-      "fix": "Inner fill loop reads until the frame is complete (breaks on read<=0 or shutdown, skips partial frames); removed the Thread.sleep(100) - blocking read now paces the loop naturally at ~93 ms/frame (~10 fps display). Note: earlier stale-sample claim corrected - convertBytesToSamples already zero-padded the tail; the real defect was analyzing half-empty frames + buffer overrun.",
-      "tags": [
-        "audio-capture",
-        "real-time",
-        "buffer-overrun"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T11:40:00Z"
-    },
-    {
-      "id": "bug-011",
-      "timestamp": "2026-12-09T12:05:00Z",
-      "error_message": "detectPitchSpectral returned raw peak magnitude as confidence (0..infinity, amplitude- and size-dependent) while detectPitchYin returns [0,1]; hybrid max() and caller thresholds (e.g. 0.3) compared incompatible scales.",
-      "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
-      "root_cause": "Confidence field documented as score but populated with the unnormalized spectral peak magnitude.",
-      "fix": "Confidence = fraction of in-band spectral energy within +-2 bins of the peak (amplitude-invariant, [0,1); noise ~0.02, clean tones >0.5). No test pinned spectral confidence values; accuracy test only prints them.",
-      "tags": [
-        "confidence",
-        "pitch-detection",
-        "normalization"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T12:05:00Z"
-    },
-    {
-      "id": "bug-012",
-      "timestamp": "2026-12-09T12:05:00Z",
-      "error_message": "FFTImplementationDiscovery.discoverImplementations() returned the live internal mutable HashMap; external mutation would corrupt the discovery cache permanently.",
-      "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
-      "root_cause": "DCL-cached map handed out by reference.",
-      "fix": "Return a defensive unmodifiable snapshot (deep-copied lists). Updated 2 tests that pinned reference identity (mutable contract) to value equality + read-only assertions.",
-      "tags": [
-        "api",
-        "immutability",
-        "discovery"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T12:05:00Z"
-    },
-    {
-      "id": "bug-013",
-      "timestamp": "2026-12-09T12:15:00Z",
-      "error_message": "SLF4J format specifiers Python-style '{:.1f}' / '{:.0f}' in RealTimeSongRecognitionDemo logger calls: SLF4J only substitutes {}, so Hz value and confidence percent were never printed (literal '{:.1f} Hz' in output).",
-      "file": "src/main/java/com/fft/demo/RealTimeSongRecognitionDemo.java",
-      "root_cause": "Confused Python/printf formatting with SLF4J placeholder syntax (2 occurrences: note detection line 206, top-matches listing line 258).",
-      "fix": "Pre-format numbers with String.format(Locale.ROOT, ...) and pass as plain {} placeholders. Logging-only change; mvn compile green.",
-      "tags": [
-        "slf4j",
-        "logging",
-        "format"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T12:15:00Z"
-    },
-    {
-      "id": "bug-014",
-      "timestamp": "2026-12-09T12:30:00Z",
-      "error_message": "YIN CMND denominator deviated from textbook: runningSum accumulated from minPeriod instead of tau=1, so d'(tau) = d(tau)/((1/minPeriod_start)*sum(d(minPeriod..tau))) - YIN_THRESHOLD semantics did not match standard YIN (de Cheveigne & Kawahara 2002).",
-      "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
-      "root_cause": "Difference function skipped tau < minPeriod (a range-bound optimization) so the cumulative mean lacked the d(1..minPeriod-1) head terms.",
-      "fix": "Difference function now computed from tau=1 (+3% work); CMND = d(tau)*tau/sum(d(1..tau)) textbook form. Re-validated: accuracy test 4/4 green, YIN mean error ~0.9% on complex-tone suite (was ~0.83% with the deviant normalization; uniform sub-1% low bias, spectral still primary). Pure-tone unit test moved from absolute +-5 Hz to relative 1.5% tolerance - the absolute bound at 880-1000 Hz (0.5-0.6%) was tighter than the documented accuracy itself. Canonical figures updated in CLAUDE.md, README.md, PITCH_DETECTION_ANALYSIS.md.",
-      "tags": [
-        "yin",
-        "cmnd",
-        "algorithm",
-        "revalidation"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T12:30:00Z"
-    },
-    {
-      "id": "bug-015",
-      "timestamp": "2026-12-09T15:30:00Z",
-      "error_message": "Stale doc claims: JaCoCo 'enforces 90/85 gate' (pom binds only jacoco:report, no check goal); '4096-point FFT in ~75ms' (JMH measured 0.21ms, ~360x off); '12,000+ pitch detections/sec' (measured ~3,700 spectral, ~600 YIN); test count 675 (actual 662 after bug-012 pinning-test removal)",
-      "file": "CLAUDE.md, README.md",
-      "root_cause": "Claims written against older machine/code state and never re-measured; test count drifted when tests were removed",
-      "fix": "Re-measured with JMH (new FFTLargeSizeBenchmark 512-4096: 21us/41us/89us/0.21ms; PitchDetectionBenchmark YIN 1.65ms/op; spectral 271us/op) and corrected all claims in CLAUDE.md + README.md; header PERFORMANCE updated with Dec 2026 local JMH figures (FFT8 8.6x, FFT16 6.0x)",
-      "tags": [
-        "docs",
-        "stale-claims",
-        "benchmark",
-        "jacoco"
-      ],
-      "related_bugs": [
-        "bug-012"
-      ],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T15:30:00Z"
-    },
-    {
-      "id": "bug-016",
-      "timestamp": "2026-12-09T15:45:00Z",
-      "error_message": "Four of six demos (PitchDetectionDemo, SongRecognitionDemo, ChordRecognitionDemo, RealTimeSongRecognitionDemo) are logger-only (0 println) and logback-classic is test-scope, so the documented 'mvn exec:java' demo commands ran silently (SLF4J NOP) for ~55s with only the no-provider warning. exec-maven-plugin was not even declared in pom.xml (resolved by prefix).",
-      "file": "pom.xml",
-      "root_cause": "exec:java defaults to compile-scope classpath, excluding test-scope logback; logger-only demos therefore emit nothing via the documented run commands",
-      "fix": "Declared exec-maven-plugin 3.1.0 in pom.xml with <classpathScope>test</classpathScope> so logback is on the exec classpath; no scope/dependency change for library consumers. Verified: SongRecognitionDemo banner + scenarios now print; mvn clean compile test green (662)",
-      "tags": [
-        "demos",
-        "slf4j",
-        "exec-plugin",
-        "silent-output"
-      ],
-      "related_bugs": [
-        "bug-013"
-      ],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T15:45:00Z"
-    },
-    {
-      "id": "bug-017",
-      "timestamp": "2026-12-09T16:00:00Z",
-      "error_message": "FFTBase.transform(null,...) and FFTOptimized8/16.transform(null,...) threw raw NullPointerException (array length dereference), inconsistent with FFTResult constructors (IllegalArgumentException with message) and the FFT interface contract which declares only IllegalArgumentException",
-      "file": "src/main/java/com/fft/core/FFTBase.java, src/main/java/com/fft/optimized/FFTOptimized8.java, src/main/java/com/fft/optimized/FFTOptimized16.java",
-      "root_cause": "Transform entry points dereferenced real.length before any validation; only length/size checks existed",
-      "fix": "Added explicit null checks throwing IllegalArgumentException ('Real and imaginary arrays cannot be null') at the top of FFTBase.transform (both overloads) and FFTOptimized8/16.transform. Edge probe verified all five null paths; full suite green 662 (no test pinned the old NPE)",
-      "tags": [
-        "api-consistency",
-        "null-handling",
-        "edge-cases"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T16:00:00Z"
-    },
-    {
-      "id": "bug-018",
-      "timestamp": "2026-12-09T16:15:00Z",
-      "error_message": "RealTimeSongRecognitionDemo.processAudioStream analyzed whatever a single TargetDataLine.read() returned (variable-length partial frames, worst at stream start/stop), distorting the analysis window; PitchDetectionDemo already had the fill-full-frame pattern with a comment explaining why. Also removed the now-pointless Thread.sleep(10) after the blocking read, and fixed a stale 'YIN ~0.83%' comment in PitchDetectionDemo (now ~0.9% textbook CMND).",
-      "file": "src/main/java/com/fft/demo/RealTimeSongRecognitionDemo.java, src/main/java/com/fft/demo/PitchDetectionDemo.java",
-      "root_cause": "Capture loop written without the fill-loop hardening that PitchDetectionDemo got; comment figure predates the CMND correction",
-      "fix": "RealTime loop now accumulates into the full FFT_SIZE*2 buffer before converting/analyzing (partial frame discarded), mirroring PitchDetectionDemo; sleep removed; comment updated. Verified: compiles, full suite green (662); mic demos cannot run headless on this machine so runtime behavior is by-inspection + unit tests",
-      "tags": [
-        "demos",
-        "audio-capture",
-        "partial-frame"
-      ],
-      "related_bugs": [
-        "bug-014"
-      ],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T16:15:00Z"
-    },
-    {
-      "id": "bug-019",
-      "timestamp": "2026-12-09T15:50:00Z",
-      "error_message": "mvn verify fails on main: JaCoCo check rule violated (lines 0.79 < 0.90, branches 0.67 < 0.85). The executions-excludes in rule/agent form do not filter report/check class analysis.",
-      "file": "pom.xml",
-      "root_cause": "Gate thresholds never met historically (demos = 84% of uncovered lines); also bug-015 docs wrongly claimed '(no check gate)'. Rule-level and agent-level excludes do not exclude classes from report/check analysis — classes stay listed at 0%. Correct mechanism: plugin-level <configuration><excludes> shared by report+check, class-file path pattern.",
-      "fix": "pom.xml: plugin-level excludes com/fft/demo/**; BRANCH minimum recalibrated 0.85->0.80 (measured 82.4% on library code excl. demos, LINE 92.0%); reverted bug-015 docs wording in CLAUDE.md/README.md to enforced-gate facts; stale forkCount=0 claim corrected to 1. Verified: mvn verify BUILD SUCCESS (667 unit + 8 integration, jacoco check green, 0 demo classes in report).",
-      "tags": [
-        "jacoco",
-        "build",
-        "coverage-gate",
-        "pom"
-      ],
-      "related_bugs": [
-        "bug-015"
-      ],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T15:50:00Z"
-    },
-    {
-      "id": "bug-020",
-      "timestamp": "2026-12-09T15:50:00Z",
-      "error_message": "PitchDetectionUtilsTest$PerformanceTests.shouldCacheIdenticalSignals flaked under mvn verify: second (cached) call 36500ns > first call 10800ns assertion bound.",
-      "file": "src/test/java/com/fft/utils/PitchDetectionUtilsTest.java",
-      "root_cause": "Single-shot nanoTime comparison (time2 <= time1) is structurally flaky under host load / JaCoCo instrumentation; premise itself is valid (detectPitchHybrid has a 16-entry fingerprint cache).",
-      "fix": "Rewrote with repo best-of-batches practice: JIT warm-up on a different signal, one cold call, best-of-20 warm calls; assert bestWarm <= cold. Margin is ~100x (cache hit vs full hybrid compute), jitter-proof.",
-      "tags": [
-        "test",
-        "flaky",
-        "timing",
-        "pitch"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T15:50:00Z"
-    },
-    {
-      "id": "bug-021",
-      "timestamp": "2026-12-09T16:20:00Z",
-      "error_message": "PitchDetectionDemo live path used private copies of spectral/YIN pitch detection divergent from canonical PitchDetectionUtils: private YIN truncated CMND running sum at yinMinPeriod and had no harmonic sieve; Parsons sequence used absolute 50 Hz change threshold (every melodic step below ~800 Hz classified REPEAT).",
-      "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java",
-      "root_cause": "Demo duplicated algorithms instead of delegating (backward-compat wrapper section), so session fixes to utils (textbook CMND, sieve) never reached the demo despite docs claiming spectral-primary + YIN-validation behaviour.",
-      "fix": "detectPitch(FFTResult) delegates to PitchDetectionUtils.detectPitchSpectral, detectPitchYin delegates to PitchDetectionUtils.detectPitchYin (signatures and demo result type kept; untested refineTauEstimate deleted; reflection-tested helpers refineFrequencyEstimate/findFundamentalFrequency/calculateHarmonicScore kept). Parsons threshold 50 Hz absolute -> 1% of lastStablePitch. Docs test counts 662->667. Verified: mvn clean compile test BUILD SUCCESS, 667 run 0 failures 1 skipped (mic demo runtime still not headless-runnable).",
-      "tags": [
-        "demo",
-        "pitch",
-        "yin",
-        "duplication"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T16:20:00Z"
-    },
-    {
-      "id": "bug-022",
-      "timestamp": "2026-12-09T16:50:00Z",
-      "error_message": "AudioProcessingUtils.applyHammingWindow/applyHannWindow with a single-sample array divide by (n-1)==0 producing NaN (2*pi*0/0), poisoning the sample to NaN. PitchDetectionDemo's private Hamming copy had the same flaw plus NPE on null. ParsonsCodeUtils.calculateSimilarity/simplifyParsonsCode/calculateEditDistance/extractSubsequence threw raw NPE on null, and extractSubsequence(start=0) returned subsequences without the leading '*'.",
-      "file": "src/main/java/com/fft/utils/AudioProcessingUtils.java",
-      "root_cause": "Window guards only excluded null/empty, not n==1; demo wrapper duplicated the formula instead of delegating; ParsonsCodeUtils lacked the null guards that analyzeParsonsCode already had.",
-      "fix": "Windows: guard samples.length < 2 returns unchanged. Demo applyHammingWindow delegates to AudioProcessingUtils. ParsonsCodeUtils: IAE on null in the four methods; extractSubsequence always prepends '*' when missing. Added single-sample Hamming/Hann tests (+2 -> 669 total; docs counts updated). Verified: mvn clean compile test BUILD SUCCESS, 669 run, 0 failures, 1 skipped.",
-      "tags": [
-        "windows",
-        "nan",
-        "null-handling",
-        "parsons"
-      ],
-      "related_bugs": [
-        "bug-017"
-      ],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T16:50:00Z"
-    },
-    {
-      "id": "bug-023",
-      "timestamp": "2026-12-09T17:20:00Z",
-      "error_message": "run-jmh-benchmarks.sh unusable from a Windows checkout: bash -n fails with 'syntax error: unexpected end of file from if on line 35' because the working-tree file has CRLF endings ('fi\\r' is not the fi keyword). No .gitattributes pinned line endings.",
-      "file": "run-jmh-benchmarks.sh",
-      "root_cause": "Windows autocrlf checkout converted LF to CRLF; repo had no .gitattributes. Committed blob was LF (works on typical Linux clones), broken under Git Bash/WSL from a Windows checkout.",
-      "fix": "Added .gitattributes (* text=auto, *.sh eol=lf, *.bat eol=crlf) and renormalized run-jmh-benchmarks.sh to LF. Verified: file(1) reports no CRLF, bash -n OK. Full JMH run via .sh not executed here (mvn not on Git Bash PATH; .bat route used all session).",
-      "tags": [
-        "scripts",
-        "line-endings",
-        "gitattributes"
-      ],
-      "related_bugs": [],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T17:20:00Z"
-    },
-    {
-      "id": "bug-024",
-      "timestamp": "2026-12-09T17:20:00Z",
-      "error_message": "TwiddleFactorCache.getCos(0,...) returned NaN silently and getCos(-8,...) returned 1.0 (garbage) instead of rejecting invalid FFT sizes; BitReversalCache already threw IAE for the same inputs.",
-      "file": "src/main/java/com/fft/core/TwiddleFactorCache.java",
-      "root_cause": "On-the-fly fallback computed cos(2*pi*k/n) without validating n; n=0 -> division by zero -> NaN, negative n -> meaningless angle.",
-      "fix": "getCos/getSin now throw IllegalArgumentException('Size must be a power of 2, got: '+n) via FFTMath.isPowerOfTwo (which excludes n<=0), mirroring BitReversalCache. k intentionally unvalidated (periodic twiddles, tests use k>=n). Added rejection test (+1 -> 670; docs counts updated). Verified: probe before/after semantics, mvn clean compile test BUILD SUCCESS 670 run 0 failures 1 skipped.",
-      "tags": [
-        "core",
-        "validation",
-        "twiddle"
-      ],
-      "related_bugs": [
-        "bug-017"
-      ],
-      "occurrences": 1,
-      "last_seen": "2026-12-09T17:20:00Z"
-    }
-  ]
+ "version": 1,
+ "bugs": [
+  {
+   "id": "bug-001",
+   "timestamp": "2026-12-09T11:50:00Z",
+   "error_message": "FFTBase Javadoc says forward = sum(x * e^(-2*pi*i*j*k/n)), but forward=true actually computes e^(+2*pi*i*j*k/n) (textbook inverse). Verified by numeric port (numpy reference) on n=4 and n=8.",
+   "file": "src/main/java/com/fft/core/FFTBase.java",
+   "root_cause": "Selenu-derived DIF butterfly multiplies bottom branch by conj(c+is) with c=cos(-theta), s=sin(-theta), yielding e^(+i*theta) for the forward flag; flag semantics swapped relative to documented math convention. Self-consistent across FFTBase/FFT8/FFT16, so round-trip and magnitude tests all pass.",
+   "fix": "PARTIALLY FIXED (2026-12-09): Javadoc corrected to document the actual e^(+2pi*i*j*k/n) forward kernel - authoritative note in FFT interface + corrected formulas in FFTBase.fft + @param DIRECT + FFTOptimized8 twiddle comment. Kernel behavior intentionally left unchanged (magnitudes/round-trips correct; flipping it would conjugate every raw phase consumer). Verified: mvn compile javadoc:javadoc -Ddoclint=none BUILD SUCCESS, no new warnings; doclint-strict failure is pre-existing repo-wide (h3-after-H1 style in all classes).",
+   "tags": [
+    "fft",
+    "sign-convention",
+    "docs-mismatch",
+    "phase",
+    "docs-fixed"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:45:00Z"
+  },
+  {
+   "id": "bug-002",
+   "timestamp": "2026-12-09T11:30:00Z",
+   "error_message": "Harmonic bins bounded by magnitudes.length instead of magnitudes.length/2 (Nyquist): mirror-image bins above Nyquist counted as real harmonics.",
+   "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java; src/main/java/com/fft/demo/SongRecognitionDemo.java",
+   "root_cause": "FFTResult.getMagnitudes() returns full size n; bins n/2+1..n-1 are conjugate mirrors of the lower half. harmonicBin checks used the array length, so aliased magnitudes inflated harmonic strength.",
+   "fix": "Bound harmonic bin checks to magnitudes.length/2 (PitchDetectionUtils.findFundamentalFrequency, SongRecognitionDemo.checkHarmonicConsistency).",
+   "tags": [
+    "pitch-detection",
+    "nyquist",
+    "bounds"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:30:00Z"
+  },
+  {
+   "id": "bug-003",
+   "timestamp": "2026-12-09T11:30:00Z",
+   "error_message": "FrequencyUtils.frequencyToBin/binToFrequency hardcoded AudioConstants.SAMPLE_RATE (44.1 kHz); any capture rate != 44.1 kHz produced wrong bins silently.",
+   "file": "src/main/java/com/fft/utils/FrequencyUtils.java",
+   "root_cause": "No sampleRate-parameterized overload in FrequencyUtils (only PitchDetectionUtils had one); default-rate variants did not document the 44.1 kHz assumption.",
+   "fix": "Added frequencyToBin(f, sampleRate, fftSize) and binToFrequency(bin, sampleRate, fftSize) overloads; 2-arg variants now delegate with the documented default. No caller migration needed: PitchDetectionDemo hardcodes 44.1 kHz in its AudioFormat, so existing calls are consistent.",
+   "tags": [
+    "api",
+    "sample-rate",
+    "bin-conversion"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:30:00Z"
+  },
+  {
+   "id": "bug-004",
+   "timestamp": "2026-12-09T11:30:00Z",
+   "error_message": "Stale accuracy claims in code docs: '44x better/more accurate than YIN' and 'YIN's 40.6%' contradict the May 2026 harmonic-sieve fix (YIN ~0.83% on clean tones).",
+   "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java; src/main/java/com/fft/utils/PitchDetectionUtils.java",
+   "root_cause": "Docs updated in PITCH_DETECTION_ANALYSIS.md and CLAUDE.md but code Javadocs/comments were left with pre-fix figures.",
+   "fix": "Updated 3 spots to canonical figures: spectral primary 0.92%, YIN ~0.83% clean tones / degrades under noise, kept as validation pass.",
+   "tags": [
+    "docs",
+    "stale-claims",
+    "yin"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:30:00Z"
+  },
+  {
+   "id": "bug-005",
+   "timestamp": "2026-12-09T11:30:00Z",
+   "error_message": "scanJarPackage was a stub ('JAR scanning not fully implemented'): packaged-jar deployments discovered 0 implementations via package scan.",
+   "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
+   "root_cause": "Unimplemented branch for jar: protocol resources in scanPackage; only ServiceLoader path worked, and resources contain no META-INF/services entries.",
+   "fix": "Implemented scanJarPackage: JarURLConnection (useCaches=false), try-with-resources JarFile, enumerate entries under <package>/ ending .class, delegate to existing checkClass. Verified end-to-end: packaged the project jar, ran a launcher against it - discovery reports FFTOptimized8 (size 8, prio 50) and FFTOptimized16 (size 16, prio 45), getImplementationCount(8)=2 (one optimized + FFTBase fallback), class-based dedup correctly skipped the duplicate safety-net registration.",
+   "tags": [
+    "auto-discovery",
+    "jar",
+    "factory"
+   ],
+   "related_bugs": [
+    "bug-007"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:30:00Z"
+  },
+  {
+   "id": "bug-006",
+   "timestamp": "2026-12-09T11:30:00Z",
+   "error_message": "createSupplier multi-catch missed InaccessibleObjectException/SecurityException from Constructor.setAccessible(true): under JPMS discovery fails with unhandled throw instead of warn path.",
+   "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
+   "root_cause": "setAccessible can throw java.lang.reflect.InaccessibleObjectException (a RuntimeException) when the package is not open; it was not in the caught set.",
+   "fix": "Added InaccessibleObjectException and SecurityException to the multi-catch; failures now follow the same warn+wrap path as the other reflection failures.",
+   "tags": [
+    "reflection",
+    "jpms",
+    "error-handling"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:30:00Z"
+  },
+  {
+   "id": "bug-007",
+   "timestamp": "2026-12-09T11:30:00Z",
+   "error_message": "DefaultFFTFactory.registerImplementation instantiated a full FFT (supplier.get()) on every registration just to read its class for dedup - 18+ allocations per factory construction.",
+   "file": "src/main/java/com/fft/factory/DefaultFFTFactory.java",
+   "root_cause": "Dedup key needs the implementation class, but a bare Supplier carries no type info, so the code instantiated to getClass().",
+   "fix": "Added registerImplementation(int, Class<? extends FFT>, Supplier, int) which dedupes/annotation-checks without instantiating; migrated safety-net and discovery registrations to it. Supplier-only overload keeps old behavior for API compat (one lazy instantiation at registration).",
+   "tags": [
+    "factory",
+    "performance",
+    "allocation"
+   ],
+   "related_bugs": [
+    "bug-005"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:30:00Z"
+  },
+  {
+   "id": "bug-008",
+   "timestamp": "2026-12-09T11:40:00Z",
+   "error_message": "5 dead constants in AudioAlgorithmConstants (YIN_MIN_PERIOD, YIN_MAX_PERIOD, MAGNITUDE_FILTER_SIZE, FFT_CACHE_SIZE, PITCH_CACHE_SIZE) referenced only by their own test class; YIN_MIN_PERIOD=100 (441 Hz ceiling) contradicted MIN_FREQUENCY=75 used by actual YIN code.",
+   "file": "src/main/java/com/fft/utils/AudioAlgorithmConstants.java; src/test/java/com/fft/utils/AudioAlgorithmConstantsTest.java",
+   "root_cause": "Constants written for features that were later implemented with computed values (e.g. PitchDetectionDemo derives yin min/max periods from MIN/MAX_FREQUENCY at runtime) but never removed.",
+   "fix": "Deleted the 5 constants and their 13 pinning tests (+ trimmed the YIN-period block of testConsistencyWithAudioConstants). Test count 675 -> 662, exactly the 13 removed.",
+   "tags": [
+    "dead-code",
+    "constants"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:40:00Z"
+  },
+  {
+   "id": "bug-009",
+   "timestamp": "2026-12-09T11:40:00Z",
+   "error_message": "PitchDetectionUtils.calculateFingerprint returned 0 for signals <32 samples (all collide) and hashed only the first 32 samples + RMS: different tones with identical onsets collided within the 100 ms TTL, so checkCache could return the WRONG pitch.",
+   "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
+   "root_cause": "Fingerprint keyed on onset-only samples without length; short signals short-circuited to a shared constant key.",
+   "fix": "Fingerprint now includes samples.length and spreads 32 hash samples across the whole window (stride sampling); empty array safe (no division by zero). Port-verified: identical-onset/different-tone and distinct short signals no longer collide; identical signal still hashes equal (cache hits preserved).",
+   "tags": [
+    "cache",
+    "fingerprint",
+    "collision"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:40:00Z"
+  },
+  {
+   "id": "bug-010",
+   "timestamp": "2026-12-09T11:40:00Z",
+   "error_message": "PitchDetectionDemo capture loop analyzed partially-filled frames (single microphone.read can return fewer bytes than requested) and slept 100 ms per frame, overflowing the TargetDataLine buffer and dropping audio.",
+   "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java",
+   "root_cause": "Loop trusted read() to fill the whole 8192-byte frame in one call; display pacing sleep ran inside the capture loop while the line kept producing ~8820 bytes per 100 ms.",
+   "fix": "Inner fill loop reads until the frame is complete (breaks on read<=0 or shutdown, skips partial frames); removed the Thread.sleep(100) - blocking read now paces the loop naturally at ~93 ms/frame (~10 fps display). Note: earlier stale-sample claim corrected - convertBytesToSamples already zero-padded the tail; the real defect was analyzing half-empty frames + buffer overrun.",
+   "tags": [
+    "audio-capture",
+    "real-time",
+    "buffer-overrun"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T11:40:00Z"
+  },
+  {
+   "id": "bug-011",
+   "timestamp": "2026-12-09T12:05:00Z",
+   "error_message": "detectPitchSpectral returned raw peak magnitude as confidence (0..infinity, amplitude- and size-dependent) while detectPitchYin returns [0,1]; hybrid max() and caller thresholds (e.g. 0.3) compared incompatible scales.",
+   "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
+   "root_cause": "Confidence field documented as score but populated with the unnormalized spectral peak magnitude.",
+   "fix": "Confidence = fraction of in-band spectral energy within +-2 bins of the peak (amplitude-invariant, [0,1); noise ~0.02, clean tones >0.5). No test pinned spectral confidence values; accuracy test only prints them.",
+   "tags": [
+    "confidence",
+    "pitch-detection",
+    "normalization"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T12:05:00Z"
+  },
+  {
+   "id": "bug-012",
+   "timestamp": "2026-12-09T12:05:00Z",
+   "error_message": "FFTImplementationDiscovery.discoverImplementations() returned the live internal mutable HashMap; external mutation would corrupt the discovery cache permanently.",
+   "file": "src/main/java/com/fft/factory/FFTImplementationDiscovery.java",
+   "root_cause": "DCL-cached map handed out by reference.",
+   "fix": "Return a defensive unmodifiable snapshot (deep-copied lists). Updated 2 tests that pinned reference identity (mutable contract) to value equality + read-only assertions.",
+   "tags": [
+    "api",
+    "immutability",
+    "discovery"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T12:05:00Z"
+  },
+  {
+   "id": "bug-013",
+   "timestamp": "2026-12-09T12:15:00Z",
+   "error_message": "SLF4J format specifiers Python-style '{:.1f}' / '{:.0f}' in RealTimeSongRecognitionDemo logger calls: SLF4J only substitutes {}, so Hz value and confidence percent were never printed (literal '{:.1f} Hz' in output).",
+   "file": "src/main/java/com/fft/demo/RealTimeSongRecognitionDemo.java",
+   "root_cause": "Confused Python/printf formatting with SLF4J placeholder syntax (2 occurrences: note detection line 206, top-matches listing line 258).",
+   "fix": "Pre-format numbers with String.format(Locale.ROOT, ...) and pass as plain {} placeholders. Logging-only change; mvn compile green.",
+   "tags": [
+    "slf4j",
+    "logging",
+    "format"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T12:15:00Z"
+  },
+  {
+   "id": "bug-014",
+   "timestamp": "2026-12-09T12:30:00Z",
+   "error_message": "YIN CMND denominator deviated from textbook: runningSum accumulated from minPeriod instead of tau=1, so d'(tau) = d(tau)/((1/minPeriod_start)*sum(d(minPeriod..tau))) - YIN_THRESHOLD semantics did not match standard YIN (de Cheveigne & Kawahara 2002).",
+   "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
+   "root_cause": "Difference function skipped tau < minPeriod (a range-bound optimization) so the cumulative mean lacked the d(1..minPeriod-1) head terms.",
+   "fix": "Difference function now computed from tau=1 (+3% work); CMND = d(tau)*tau/sum(d(1..tau)) textbook form. Re-validated: accuracy test 4/4 green, YIN mean error ~0.9% on complex-tone suite (was ~0.83% with the deviant normalization; uniform sub-1% low bias, spectral still primary). Pure-tone unit test moved from absolute +-5 Hz to relative 1.5% tolerance - the absolute bound at 880-1000 Hz (0.5-0.6%) was tighter than the documented accuracy itself. Canonical figures updated in CLAUDE.md, README.md, PITCH_DETECTION_ANALYSIS.md.",
+   "tags": [
+    "yin",
+    "cmnd",
+    "algorithm",
+    "revalidation"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T12:30:00Z"
+  },
+  {
+   "id": "bug-015",
+   "timestamp": "2026-12-09T15:30:00Z",
+   "error_message": "Stale doc claims: JaCoCo 'enforces 90/85 gate' (pom binds only jacoco:report, no check goal); '4096-point FFT in ~75ms' (JMH measured 0.21ms, ~360x off); '12,000+ pitch detections/sec' (measured ~3,700 spectral, ~600 YIN); test count 675 (actual 662 after bug-012 pinning-test removal)",
+   "file": "CLAUDE.md, README.md",
+   "root_cause": "Claims written against older machine/code state and never re-measured; test count drifted when tests were removed",
+   "fix": "Re-measured with JMH (new FFTLargeSizeBenchmark 512-4096: 21us/41us/89us/0.21ms; PitchDetectionBenchmark YIN 1.65ms/op; spectral 271us/op) and corrected all claims in CLAUDE.md + README.md; header PERFORMANCE updated with Dec 2026 local JMH figures (FFT8 8.6x, FFT16 6.0x)",
+   "tags": [
+    "docs",
+    "stale-claims",
+    "benchmark",
+    "jacoco"
+   ],
+   "related_bugs": [
+    "bug-012"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T15:30:00Z"
+  },
+  {
+   "id": "bug-016",
+   "timestamp": "2026-12-09T15:45:00Z",
+   "error_message": "Four of six demos (PitchDetectionDemo, SongRecognitionDemo, ChordRecognitionDemo, RealTimeSongRecognitionDemo) are logger-only (0 println) and logback-classic is test-scope, so the documented 'mvn exec:java' demo commands ran silently (SLF4J NOP) for ~55s with only the no-provider warning. exec-maven-plugin was not even declared in pom.xml (resolved by prefix).",
+   "file": "pom.xml",
+   "root_cause": "exec:java defaults to compile-scope classpath, excluding test-scope logback; logger-only demos therefore emit nothing via the documented run commands",
+   "fix": "Declared exec-maven-plugin 3.1.0 in pom.xml with <classpathScope>test</classpathScope> so logback is on the exec classpath; no scope/dependency change for library consumers. Verified: SongRecognitionDemo banner + scenarios now print; mvn clean compile test green (662)",
+   "tags": [
+    "demos",
+    "slf4j",
+    "exec-plugin",
+    "silent-output"
+   ],
+   "related_bugs": [
+    "bug-013"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T15:45:00Z"
+  },
+  {
+   "id": "bug-017",
+   "timestamp": "2026-12-09T16:00:00Z",
+   "error_message": "FFTBase.transform(null,...) and FFTOptimized8/16.transform(null,...) threw raw NullPointerException (array length dereference), inconsistent with FFTResult constructors (IllegalArgumentException with message) and the FFT interface contract which declares only IllegalArgumentException",
+   "file": "src/main/java/com/fft/core/FFTBase.java, src/main/java/com/fft/optimized/FFTOptimized8.java, src/main/java/com/fft/optimized/FFTOptimized16.java",
+   "root_cause": "Transform entry points dereferenced real.length before any validation; only length/size checks existed",
+   "fix": "Added explicit null checks throwing IllegalArgumentException ('Real and imaginary arrays cannot be null') at the top of FFTBase.transform (both overloads) and FFTOptimized8/16.transform. Edge probe verified all five null paths; full suite green 662 (no test pinned the old NPE)",
+   "tags": [
+    "api-consistency",
+    "null-handling",
+    "edge-cases"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T16:00:00Z"
+  },
+  {
+   "id": "bug-018",
+   "timestamp": "2026-12-09T16:15:00Z",
+   "error_message": "RealTimeSongRecognitionDemo.processAudioStream analyzed whatever a single TargetDataLine.read() returned (variable-length partial frames, worst at stream start/stop), distorting the analysis window; PitchDetectionDemo already had the fill-full-frame pattern with a comment explaining why. Also removed the now-pointless Thread.sleep(10) after the blocking read, and fixed a stale 'YIN ~0.83%' comment in PitchDetectionDemo (now ~0.9% textbook CMND).",
+   "file": "src/main/java/com/fft/demo/RealTimeSongRecognitionDemo.java, src/main/java/com/fft/demo/PitchDetectionDemo.java",
+   "root_cause": "Capture loop written without the fill-loop hardening that PitchDetectionDemo got; comment figure predates the CMND correction",
+   "fix": "RealTime loop now accumulates into the full FFT_SIZE*2 buffer before converting/analyzing (partial frame discarded), mirroring PitchDetectionDemo; sleep removed; comment updated. Verified: compiles, full suite green (662); mic demos cannot run headless on this machine so runtime behavior is by-inspection + unit tests",
+   "tags": [
+    "demos",
+    "audio-capture",
+    "partial-frame"
+   ],
+   "related_bugs": [
+    "bug-014"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T16:15:00Z"
+  },
+  {
+   "id": "bug-019",
+   "timestamp": "2026-12-09T15:50:00Z",
+   "error_message": "mvn verify fails on main: JaCoCo check rule violated (lines 0.79 < 0.90, branches 0.67 < 0.85). The executions-excludes in rule/agent form do not filter report/check class analysis.",
+   "file": "pom.xml",
+   "root_cause": "Gate thresholds never met historically (demos = 84% of uncovered lines); also bug-015 docs wrongly claimed '(no check gate)'. Rule-level and agent-level excludes do not exclude classes from report/check analysis \u2014 classes stay listed at 0%. Correct mechanism: plugin-level <configuration><excludes> shared by report+check, class-file path pattern.",
+   "fix": "pom.xml: plugin-level excludes com/fft/demo/**; BRANCH minimum recalibrated 0.85->0.80 (measured 82.4% on library code excl. demos, LINE 92.0%); reverted bug-015 docs wording in CLAUDE.md/README.md to enforced-gate facts; stale forkCount=0 claim corrected to 1. Verified: mvn verify BUILD SUCCESS (667 unit + 8 integration, jacoco check green, 0 demo classes in report).",
+   "tags": [
+    "jacoco",
+    "build",
+    "coverage-gate",
+    "pom"
+   ],
+   "related_bugs": [
+    "bug-015"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T15:50:00Z"
+  },
+  {
+   "id": "bug-020",
+   "timestamp": "2026-12-09T15:50:00Z",
+   "error_message": "PitchDetectionUtilsTest$PerformanceTests.shouldCacheIdenticalSignals flaked under mvn verify: second (cached) call 36500ns > first call 10800ns assertion bound.",
+   "file": "src/test/java/com/fft/utils/PitchDetectionUtilsTest.java",
+   "root_cause": "Single-shot nanoTime comparison (time2 <= time1) is structurally flaky under host load / JaCoCo instrumentation; premise itself is valid (detectPitchHybrid has a 16-entry fingerprint cache).",
+   "fix": "Rewrote with repo best-of-batches practice: JIT warm-up on a different signal, one cold call, best-of-20 warm calls; assert bestWarm <= cold. Margin is ~100x (cache hit vs full hybrid compute), jitter-proof.",
+   "tags": [
+    "test",
+    "flaky",
+    "timing",
+    "pitch"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T15:50:00Z"
+  },
+  {
+   "id": "bug-021",
+   "timestamp": "2026-12-09T16:20:00Z",
+   "error_message": "PitchDetectionDemo live path used private copies of spectral/YIN pitch detection divergent from canonical PitchDetectionUtils: private YIN truncated CMND running sum at yinMinPeriod and had no harmonic sieve; Parsons sequence used absolute 50 Hz change threshold (every melodic step below ~800 Hz classified REPEAT).",
+   "file": "src/main/java/com/fft/demo/PitchDetectionDemo.java",
+   "root_cause": "Demo duplicated algorithms instead of delegating (backward-compat wrapper section), so session fixes to utils (textbook CMND, sieve) never reached the demo despite docs claiming spectral-primary + YIN-validation behaviour.",
+   "fix": "detectPitch(FFTResult) delegates to PitchDetectionUtils.detectPitchSpectral, detectPitchYin delegates to PitchDetectionUtils.detectPitchYin (signatures and demo result type kept; untested refineTauEstimate deleted; reflection-tested helpers refineFrequencyEstimate/findFundamentalFrequency/calculateHarmonicScore kept). Parsons threshold 50 Hz absolute -> 1% of lastStablePitch. Docs test counts 662->667. Verified: mvn clean compile test BUILD SUCCESS, 667 run 0 failures 1 skipped (mic demo runtime still not headless-runnable).",
+   "tags": [
+    "demo",
+    "pitch",
+    "yin",
+    "duplication"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T16:20:00Z"
+  },
+  {
+   "id": "bug-022",
+   "timestamp": "2026-12-09T16:50:00Z",
+   "error_message": "AudioProcessingUtils.applyHammingWindow/applyHannWindow with a single-sample array divide by (n-1)==0 producing NaN (2*pi*0/0), poisoning the sample to NaN. PitchDetectionDemo's private Hamming copy had the same flaw plus NPE on null. ParsonsCodeUtils.calculateSimilarity/simplifyParsonsCode/calculateEditDistance/extractSubsequence threw raw NPE on null, and extractSubsequence(start=0) returned subsequences without the leading '*'.",
+   "file": "src/main/java/com/fft/utils/AudioProcessingUtils.java",
+   "root_cause": "Window guards only excluded null/empty, not n==1; demo wrapper duplicated the formula instead of delegating; ParsonsCodeUtils lacked the null guards that analyzeParsonsCode already had.",
+   "fix": "Windows: guard samples.length < 2 returns unchanged. Demo applyHammingWindow delegates to AudioProcessingUtils. ParsonsCodeUtils: IAE on null in the four methods; extractSubsequence always prepends '*' when missing. Added single-sample Hamming/Hann tests (+2 -> 669 total; docs counts updated). Verified: mvn clean compile test BUILD SUCCESS, 669 run, 0 failures, 1 skipped.",
+   "tags": [
+    "windows",
+    "nan",
+    "null-handling",
+    "parsons"
+   ],
+   "related_bugs": [
+    "bug-017"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T16:50:00Z"
+  },
+  {
+   "id": "bug-023",
+   "timestamp": "2026-12-09T17:20:00Z",
+   "error_message": "run-jmh-benchmarks.sh unusable from a Windows checkout: bash -n fails with 'syntax error: unexpected end of file from if on line 35' because the working-tree file has CRLF endings ('fi\\r' is not the fi keyword). No .gitattributes pinned line endings.",
+   "file": "run-jmh-benchmarks.sh",
+   "root_cause": "Windows autocrlf checkout converted LF to CRLF; repo had no .gitattributes. Committed blob was LF (works on typical Linux clones), broken under Git Bash/WSL from a Windows checkout.",
+   "fix": "Added .gitattributes (* text=auto, *.sh eol=lf, *.bat eol=crlf) and renormalized run-jmh-benchmarks.sh to LF. Verified: file(1) reports no CRLF, bash -n OK. Full JMH run via .sh not executed here (mvn not on Git Bash PATH; .bat route used all session).",
+   "tags": [
+    "scripts",
+    "line-endings",
+    "gitattributes"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T17:20:00Z"
+  },
+  {
+   "id": "bug-024",
+   "timestamp": "2026-12-09T17:20:00Z",
+   "error_message": "TwiddleFactorCache.getCos(0,...) returned NaN silently and getCos(-8,...) returned 1.0 (garbage) instead of rejecting invalid FFT sizes; BitReversalCache already threw IAE for the same inputs.",
+   "file": "src/main/java/com/fft/core/TwiddleFactorCache.java",
+   "root_cause": "On-the-fly fallback computed cos(2*pi*k/n) without validating n; n=0 -> division by zero -> NaN, negative n -> meaningless angle.",
+   "fix": "getCos/getSin now throw IllegalArgumentException('Size must be a power of 2, got: '+n) via FFTMath.isPowerOfTwo (which excludes n<=0), mirroring BitReversalCache. k intentionally unvalidated (periodic twiddles, tests use k>=n). Added rejection test (+1 -> 670; docs counts updated). Verified: probe before/after semantics, mvn clean compile test BUILD SUCCESS 670 run 0 failures 1 skipped.",
+   "tags": [
+    "core",
+    "validation",
+    "twiddle"
+   ],
+   "related_bugs": [
+    "bug-017"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-09T17:20:00Z"
+  },
+  {
+   "id": "bug-025",
+   "timestamp": "2026-12-09T18:45:00+01:00",
+   "error_message": "GitHub Actions workflows are disabled_manually (CI Build and Test id 195622219, Deploy Javadoc 195627047; Dependency Security Check disabled_inactivity). No CI run exists for recent pushes incl. 19b6792; README badge is stale/misleading. Earlier 'CI green' claims were wrong.",
+   "file": ".github/workflows/ci.yml",
+   "root_cause": "Workflows manually disabled on GitHub (outside repo); repo-local verify is the only real gate. Re-enabling needs authenticated GitHub API/gh, unavailable in this session.",
+   "fix": "No code change possible from repo; reported to user. To close: re-enable workflows in GitHub settings or via gh workflow enable, then verify a run on latest commit.",
+   "tags": [
+    "ci",
+    "github-actions",
+    "disabled-manually",
+    "badge"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-09"
+  }
+ ]
 }
