@@ -162,78 +162,81 @@ public class RealTimeSongRecognitionDemo {
         String lastParsonsCode = "";
 
         while (running.get()) {
-            int bytesRead = microphone.read(buffer, 0, buffer.length);
-
-            if (bytesRead > 0) {
-                // Convert bytes to doubles
-                double[] samples = new double[bytesRead / 2];
-                for (int i = 0; i < samples.length; i++) {
-                    int sample = ((buffer[i * 2 + 1] << 8) | (buffer[i * 2] & 0xFF));
-                    samples[i] = sample / 32768.0; // Normalize to [-1, 1]
+            // Fill the entire frame before analyzing (as in PitchDetectionDemo):
+            // TargetDataLine.read may return fewer bytes than requested, and a
+            // partially-filled frame would distort the analysis window.
+            int bytesRead = 0;
+            while (bytesRead < buffer.length && running.get()) {
+                int read = microphone.read(buffer, bytesRead, buffer.length - bytesRead);
+                if (read <= 0) {
+                    break;
                 }
+                bytesRead += read;
+            }
+            if (bytesRead < buffer.length) {
+                continue;
+            }
 
-                // Apply Hamming window
-                AudioProcessingUtils.applyHammingWindow(samples);
+            // Convert bytes to doubles (full frame)
+            double[] samples = new double[AudioConstants.FFT_SIZE];
+            for (int i = 0; i < samples.length; i++) {
+                int sample = ((buffer[i * 2 + 1] << 8) | (buffer[i * 2] & 0xFF));
+                samples[i] = sample / 32768.0; // Normalize to [-1, 1]
+            }
 
-                // Check voicing (is there sound?)
-                boolean isVoiced = PitchDetectionUtils.checkVoicing(samples);
+            // Apply Hamming window
+            AudioProcessingUtils.applyHammingWindow(samples);
 
-                if (isVoiced) {
-                    // Detect pitch using hybrid method (spectral + YIN validation)
-                    PitchDetectionUtils.PitchResult result =
-                        PitchDetectionUtils.detectPitchHybrid(samples, AudioConstants.SAMPLE_RATE);
+            // Check voicing (is there sound?)
+            boolean isVoiced = PitchDetectionUtils.checkVoicing(samples);
 
-                    if (result.isVoiced && result.frequency >= AudioAlgorithmConstants.MIN_FREQUENCY &&
-                        result.frequency <= AudioAlgorithmConstants.MAX_FREQUENCY) {
+            if (isVoiced) {
+                // Detect pitch using hybrid method (spectral + YIN validation)
+                PitchDetectionUtils.PitchResult result =
+                    PitchDetectionUtils.detectPitchHybrid(samples, AudioConstants.SAMPLE_RATE);
 
-                        // Add to smoothing queue
-                        recentPitches.add(result.frequency);
-                        if (recentPitches.size() > SMOOTHING_WINDOW) {
-                            recentPitches.poll();
-                        }
+                if (result.isVoiced && result.frequency >= AudioAlgorithmConstants.MIN_FREQUENCY &&
+                    result.frequency <= AudioAlgorithmConstants.MAX_FREQUENCY) {
 
-                        // Calculate median pitch for stability
-                        double medianPitch = calculateMedian(new ArrayList<>(recentPitches));
+                    // Add to smoothing queue
+                    recentPitches.add(result.frequency);
+                    if (recentPitches.size() > SMOOTHING_WINDOW) {
+                        recentPitches.poll();
+                    }
 
-                        // Detect note change
-                        if (isSignificantPitchChange(medianPitch, lastStablePitch)) {
-                            String noteName = FrequencyUtils.frequencyToNoteName(medianPitch);
-                            detectedNotes.add(new DetectedNote(medianPitch, noteName,
-                                System.currentTimeMillis()));
-                            lastStablePitch = medianPitch;
-                            noteCount++;
+                    // Calculate median pitch for stability
+                    double medianPitch = calculateMedian(new ArrayList<>(recentPitches));
 
-                            logger.info("Note detected: {} ({} Hz)", noteName,
-                                String.format(java.util.Locale.ROOT, "%.1f", medianPitch));
+                    // Detect note change
+                    if (isSignificantPitchChange(medianPitch, lastStablePitch)) {
+                        String noteName = FrequencyUtils.frequencyToNoteName(medianPitch);
+                        detectedNotes.add(new DetectedNote(medianPitch, noteName,
+                            System.currentTimeMillis()));
+                        lastStablePitch = medianPitch;
+                        noteCount++;
 
-                            // Try recognition every N notes
-                            if (noteCount >= MIN_NOTES_FOR_RECOGNITION &&
-                                noteCount % UPDATE_EVERY_N_NOTES == 0) {
+                        logger.info("Note detected: {} ({} Hz)", noteName,
+                            String.format(java.util.Locale.ROOT, "%.1f", medianPitch));
 
-                                String parsonsCode = generateParsonsCode(detectedNotes);
+                        // Try recognition every N notes
+                        if (noteCount >= MIN_NOTES_FOR_RECOGNITION &&
+                            noteCount % UPDATE_EVERY_N_NOTES == 0) {
 
-                                if (!parsonsCode.equals(lastParsonsCode)) {
-                                    lastParsonsCode = parsonsCode;
-                                    recognizeAndDisplay(parsonsCode, noteCount);
-                                }
+                            String parsonsCode = generateParsonsCode(detectedNotes);
+
+                            if (!parsonsCode.equals(lastParsonsCode)) {
+                                lastParsonsCode = parsonsCode;
+                                recognizeAndDisplay(parsonsCode, noteCount);
                             }
                         }
                     }
-                } else {
-                    // Silence detected - reset pitch tracking
-                    if (!recentPitches.isEmpty()) {
-                        recentPitches.clear();
-                        lastStablePitch = 0.0;
-                    }
                 }
-            }
-
-            // Small sleep to prevent CPU overload
-            try {
-                Thread.sleep(10);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                break;
+            } else {
+                // Silence detected - reset pitch tracking
+                if (!recentPitches.isEmpty()) {
+                    recentPitches.clear();
+                    lastStablePitch = 0.0;
+                }
             }
         }
     }

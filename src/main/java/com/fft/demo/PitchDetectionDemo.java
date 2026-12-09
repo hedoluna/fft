@@ -223,7 +223,7 @@ public class PitchDetectionDemo {
             PitchDetectionResult pitchResult;
 
             if (isVoiced) {
-                // Detect pitch using spectral method (primary: 0.92% error; YIN ~0.83% kept as validation pass)
+                // Detect pitch using spectral method (primary: 0.92% error; YIN ~0.9% with textbook CMND + harmonic sieve, kept as validation pass)
                 pitchResult = detectPitch(spectrum);
 
                 // Validate with YIN to detect potential issues

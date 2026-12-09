@@ -284,6 +284,24 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-09T16:00:00Z"
+    },
+    {
+      "id": "bug-018",
+      "timestamp": "2026-12-09T16:15:00Z",
+      "error_message": "RealTimeSongRecognitionDemo.processAudioStream analyzed whatever a single TargetDataLine.read() returned (variable-length partial frames, worst at stream start/stop), distorting the analysis window; PitchDetectionDemo already had the fill-full-frame pattern with a comment explaining why. Also removed the now-pointless Thread.sleep(10) after the blocking read, and fixed a stale 'YIN ~0.83%' comment in PitchDetectionDemo (now ~0.9% textbook CMND).",
+      "file": "src/main/java/com/fft/demo/RealTimeSongRecognitionDemo.java, src/main/java/com/fft/demo/PitchDetectionDemo.java",
+      "root_cause": "Capture loop written without the fill-loop hardening that PitchDetectionDemo got; comment figure predates the CMND correction",
+      "fix": "RealTime loop now accumulates into the full FFT_SIZE*2 buffer before converting/analyzing (partial frame discarded), mirroring PitchDetectionDemo; sleep removed; comment updated. Verified: compiles, full suite green (662); mic demos cannot run headless on this machine so runtime behavior is by-inspection + unit tests",
+      "tags": [
+        "demos",
+        "audio-capture",
+        "partial-frame"
+      ],
+      "related_bugs": [
+        "bug-014"
+      ],
+      "occurrences": 1,
+      "last_seen": "2026-12-09T16:15:00Z"
     }
   ]
 }
