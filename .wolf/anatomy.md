@@ -117,6 +117,7 @@
 ## docs/quality/
 
 - `QUALITY_IMPROVEMENTS_JAN2026.md` — Quality Improvement Summary (~1904 tok)
+- `REVIEW_2026-12-10.md` — Reproductions, fixes, and verification for the FFT cache and Windows runner (~480 tok)
 
 ## docs/testing/
 

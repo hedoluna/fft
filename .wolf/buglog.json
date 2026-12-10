@@ -546,6 +546,39 @@
    ],
    "occurrences": 1,
    "last_seen": "2026-12-09"
+  },
+  {
+   "id": "bug-032",
+   "timestamp": "2026-12-10T14:44:41+01:00",
+   "error_message": "Public bit-reversal array mutation changed subsequent FFT output.",
+   "file": "src/main/java/com/fft/core/BitReversalCache.java, src/main/java/com/fft/core/FFTBase.java",
+   "root_cause": "The public accessor exposed the shared array.",
+   "fix": "Return copies publicly, preserve package-private read-only access for FFTBase, and verify isolation with a regression test.",
+   "tags": [
+    "cache",
+    "fft"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-10"
+  },
+  {
+   "id": "bug-033",
+   "timestamp": "2026-12-10T14:44:41+01:00",
+   "error_message": "Windows runner returned success before running tests.",
+   "file": "run_tests.bat",
+   "root_cause": "Invoking mvn.cmd without call transferred control away from the runner. Block expansion and unescaped redirection also affected the benchmark and summary paths.",
+   "fix": "Use call, runtime errorlevel checks, an early classpath assignment, and escape the literal greater-than sign. Verify compilation failure and JMH fallback with CMD probes.",
+   "tags": [
+    "windows",
+    "maven",
+    "jmh"
+   ],
+   "related_bugs": [
+    "bug-031"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-10"
   }
  ]
 }

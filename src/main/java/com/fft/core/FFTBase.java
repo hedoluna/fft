@@ -168,7 +168,7 @@ public class FFTBase implements FFT {
         // Use cached bit-reversal lookup table for O(n) complexity instead of O(n log n)
         // Profiling showed bit-reversal accounts for 8.2% of FFT time (221ns for size 32)
         // Expected improvement: 50-70% faster on bit-reversal operation, 4-6% overall FFT speedup
-        int[] bitReversal = BitReversalCache.getTable(n);
+        int[] bitReversal = BitReversalCache.getCachedTable(n);
 
         // First phase - calculation
         int k = 0;

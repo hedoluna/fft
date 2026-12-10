@@ -64,3 +64,9 @@
 - [2026-12] Optimized FFT chain 8..65536: each size = 2×previous + twiddle combine via transformToInterleaved; coped pattern/template files FFTOptimized4096(+Test); grep output for leftover literals (fftoptimized64 characteristic bug).
 - [2026-12] JMH headline: 3-4x up to 32768, 1.57x at 65536 (cache/strided ceiling — do not extend beyond 65536 without measuring).
 - [2026-12] Demos must delegate to PitchDetectionUtils (bug-021 divergence); degenerate inputs (n=1 windows, nulls) are the recurring bug class (bug-022/024).
+
+## Key Learnings (session 2026-12-10)
+
+- Public bit-reversal lookups return independent copies. Keep the package-private cached array read-only in the FFT path to preserve transform correctness and avoid per-transform allocations.
+- Use call when invoking mvn.cmd from a Windows batch file. Check if errorlevel 1 at runtime inside parenthesized blocks, assign classpath variables before percent expansion of those blocks, and escape literal CMD redirection characters in messages.
+- This Windows session ran Maven directly from C:/dev/tools/apache-maven-3.9.16/bin/mvn.cmd in PowerShell. Offline clean verification on Java 17 passed, including JaCoCo.

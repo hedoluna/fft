@@ -68,6 +68,7 @@ This index organizes all documentation in the FFT library for easy navigation. D
 | [JMH_BENCHMARKING_GUIDE.md](docs/testing/JMH_BENCHMARKING_GUIDE.md) | Performance benchmarking guide (consolidated) | Performance engineers |
 | [VALIDATION_FRAMEWORK.md](docs/testing/VALIDATION_FRAMEWORK.md) | FFT correctness validation system | QA engineers |
 | [PITCH_DETECTION_ANALYSIS.md](docs/testing/PITCH_DETECTION_ANALYSIS.md) | Pitch detection accuracy analysis | Audio engineers |
+| [REVIEW_2026-12-10.md](docs/quality/REVIEW_2026-12-10.md) | FFT cache and Windows runner fixes with verification results | Maintainers |
 
 ---
 
@@ -167,7 +168,7 @@ See [docs/archive/README.md](docs/archive/README.md) for complete archive index.
 - **docs/implementation/**: 3 files
 - **docs/testing/**: 3 files
 - **docs/demos/**: 6 files
-- **docs/quality/**: 1 file
+- **docs/quality/**: 2 files
 - **docs/archive/**: 25 files (4 completed + 15 historical + 6 fase2)
 
 **Breakdown by Location**:

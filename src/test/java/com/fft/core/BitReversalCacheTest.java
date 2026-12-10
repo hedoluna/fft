@@ -59,12 +59,17 @@ class BitReversalCacheTest {
         }
 
         @Test
-        @DisplayName("should return same instance for same size (caching)")
-        void shouldReturnSameInstanceForSameSize() {
-            int[] table1 = BitReversalCache.getTable(64);
-            int[] table2 = BitReversalCache.getTable(64);
+        @DisplayName("should isolate caller mutations from the cached table and FFT results")
+        void shouldIsolateCallerMutations() {
+            double[] signal = {0, 1, 0, 0};
+            double[] imaginary = new double[signal.length];
+            double[] expected = FFTBase.fft(signal, imaginary, true);
 
-            assertThat(table1).isSameAs(table2);
+            int[] table = BitReversalCache.getTable(signal.length);
+            table[1] = 1;
+
+            assertThat(BitReversalCache.getTable(signal.length)).containsExactly(0, 2, 1, 3);
+            assertThat(FFTBase.fft(signal, imaginary, true)).containsExactly(expected);
         }
 
         @Test

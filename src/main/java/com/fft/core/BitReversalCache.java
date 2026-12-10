@@ -69,14 +69,19 @@ public final class BitReversalCache {
     /**
      * Retrieves the bit-reversal lookup table for the specified FFT size.
      *
-     * <p>If the table is already cached, returns it immediately (O(1)).
-     * Otherwise, computes and caches the table for future use.</p>
+     * <p>Computes and caches the table on first access, then returns a copy
+     * that the caller can modify independently.</p>
      *
      * @param size the FFT size (must be a power of 2)
      * @return bit-reversal lookup table where table[i] = bit-reverse(i)
      * @throws IllegalArgumentException if size is not a power of 2
      */
     public static int[] getTable(int size) {
+        return getCachedTable(size).clone();
+    }
+
+    // Internal FFT callers must treat the shared table as read-only.
+    static int[] getCachedTable(int size) {
         if (!isPowerOfTwo(size)) {
             throw new IllegalArgumentException("Size must be a power of 2, got: " + size);
         }

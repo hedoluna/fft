@@ -66,3 +66,7 @@
 | 20:25 | Sweep found+fixed bug-028: nextPowerOfTwo int overflow >2^30 (returned MIN_VALUE), generateTypedSignal negative size -> IAE guards + assertions; suite 747 | FFTUtils, test | done |
 | 20:50 | Diffuse 4-agent review: core clean; fixed bug-029 (utils: cache-rate, YIN low-rate, chord guards/order, accidental octaves) + bug-030 (demos: double-add queue, learning math, flat chords; discovery: classloader, subpackage scan); suite 752 | utils, demos, factory, tests | done |
 | 21:10 | Fixed remaining review findings (bug-031): run_tests.bat JMH direct java -cp, CI verify-before-upload + step label, supplier dedupe without instantiation, realtime demo REPEAT-note emission after stable hold, dead weightedRatio removed; suite 752 | scripts, workflows, factory, demos | done |
+
+## 2026-12-10
+
+| 14:44 | Reviewed bd78836 and fixed shared FFT cache mutation and premature Windows runner exit. Clean verify passed with 751 unit tests passed, one skipped, eight integration tests passed, and coverage thresholds met. CMD probes exercised compilation failure and JMH fallback. | docs/quality/REVIEW_2026-12-10.md | Saved locally as bug-032 and bug-033 |
