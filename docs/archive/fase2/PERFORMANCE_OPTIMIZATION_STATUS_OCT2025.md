@@ -1,5 +1,7 @@
 # Performance Optimization Status
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Ultimo Aggiornamento**: 5 Ottobre 2025
 
 ## 📊 Stato Attuale

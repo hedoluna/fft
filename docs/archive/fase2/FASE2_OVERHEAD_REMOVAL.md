@@ -1,5 +1,7 @@
 # FASE 2 - Delegation Overhead Removal
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Date**: October 6, 2025
 **Status**: Successfully Completed
 

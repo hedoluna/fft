@@ -1,0 +1,2 @@
+# Keep the bytes used by SHA256SUMS on every checkout.
+* -text

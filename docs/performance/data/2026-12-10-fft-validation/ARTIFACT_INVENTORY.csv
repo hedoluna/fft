@@ -1,0 +1,21 @@
+archive_file,source,bytes,sha256
+.gitattributes,Archive checkout configuration,63,0a327c9927036dc4da72e7e7d82448ffac5d80ae21535ea044d1e8d1e32b040a
+FFTAudit.java,target/FFTAudit.java,4954,5b3846d806ea80d6e8edfd4f2476b28f501ac164d663007eaae03439b14df9ed
+README.md,Archive navigation and verification instructions,4128,34a35296371792f851a216563ddde2a516a8dc9ef41d26d8c757dfc10a95f05e
+check-documentation-links.py,target/check-all-fft-doc-links.py,1120,8bd20cb5ec130a0fa90e0e47b444e65e20208385ef54a960851c473e16491ea8
+documentation-source-urls.tsv,Repository documents reviewed and Git origin,925,92333922e7e21195221ca6ca8cf6c16133f3df14dff27e98df7fb788aa29e87a
+fft-numerical-audit-by-size.csv,target/fft-audit.csv (CSV rows after the advertised-size preamble),1574,053b49e2b27d4bfa36215c37ce6520aedd7d84360d950ee996f41bbf81bdaea6
+jacoco-library-coverage.xml,target/site/jacoco/jacoco.xml,193274,7ff62c6a9a3c076ea945bac5af297184f121930742246444a6c647ffdea55524
+jmh-fftbase-fallback-console.txt.gz,target/fft-jmh-fallback.log (gzip),1591,1297c1474d2c2809d38a5245885be49629c4d0c55e8eb5220de073fc5c69f94d
+jmh-fftbase-fallback-with-input-clones.json,target/fft-jmh-fallback.json,7108,5eeb0b4048cb2fbd06b07e0c3aa9da13685c2ae2efc0d769907c4c62a51c6df5
+jmh-repeat-dedicated-8-16-console.txt.gz,target/fft-jmh-small-repeat.log (gzip),1857,05016a880379426ed944dc542af106c97549391f46b48d7cca46f7a09bbce044
+jmh-repeat-dedicated-8-16.json,target/fft-jmh-small-repeat.json,8134,7b0a1cb1c4cc58a6dd5564107996c4fea163b9fbafb686e8c1fece9514cdb744
+jmh-repeat-dedicated-8192-32768-65536-console.txt.gz,target/fft-jmh-large-repeat.log (gzip),2592,24d1a066b9e6815a6abb34b8718b396ab59aed01e8c68d47771923f14cee22fb
+jmh-repeat-dedicated-8192-32768-65536.json,target/fft-jmh-large-repeat.json,12458,348974a2e19590e0ecf50292c292d17977396e6ac0deb346f9413435b614153a
+jmh-suite-all-methods-console.txt.gz,target/fft-jmh.log (gzip),15488,138342424e8827f4983ba6a46f5d77ddd504bd20a88cd9b4eecc3ccf265409ec
+jmh-suite-all-methods.json,target/fft-jmh.json,231186,5c78db006e071a39aace94fa8e83dc04c16b9b28142c83c987bb65a2da5cd902
+maven-failsafe-integration-summary.xml,target/failsafe-reports/failsafe-summary.xml,469,4fb2f50f883667bb5ac0a71a14347982535fba2c17f9e54d4318cb1c78e27b1e
+maven-javadoc-documentation-session-console.txt.gz,"target/fft-javadoc.log (gzip, local path lines omitted)",1095,2c2fd666626bf639cd2ff8c7496fdb5a5c777a380c9658a218c61b6d22fd3df3
+maven-verification-test-suites.csv,target/surefire-reports and target/failsafe-reports (TEST-*.xml suite attributes),11282,114797f55d535e2483636cbba7b07113b77203bab06730d0934aa56132b84434
+maven-verify-benchmark-session-console.txt.gz,"target/fft-verify.log (gzip, local path lines omitted)",54300,fd3caa3b3214c370e5bf209de7c5a66b6b6ff78f629c2abfe968c917a66f7e29
+maven-verify-documentation-session-console.txt.gz,"target/fft-docs-verify.log (gzip, local path lines omitted)",56907,7ae981ddac9391ef0a18cc34b60651ac374fd0338cf2eeb34f5c3a2fcf541daf

@@ -1,5 +1,7 @@
 # Baseline Performance Measurement - January 7, 2026
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Branch**: `performance-polish`
 **Build Status**: ✅ 410/410 tests passing
 **Date**: January 7, 2026

@@ -50,7 +50,7 @@ mvn clean compile test
 mvn test -Dtest=FFTBaseTest
 
 # Generate coverage report
-mvn clean test jacoco:report
+mvn clean test
 # Open target/site/jacoco/index.html
 ```
 
@@ -82,12 +82,13 @@ mvn clean test jacoco:report
 
 **Quality Gates:**
 - **Line Coverage**: Minimum 90%
-- **Branch Coverage**: Minimum 85%
-- **All tests must pass**: No exceptions
+- **Branch Coverage**: Minimum 80%
+
+JaCoCo enforces these limits during `verify` on library code. The demo package is excluded from Maven's JaCoCo report and quality gate. CI runs both Surefire and Failsafe.
 
 ```bash
 # Run tests with coverage
-mvn clean test jacoco:report
+mvn clean test
 
 # View coverage report
 # target/site/jacoco/index.html
@@ -99,7 +100,7 @@ If you're contributing a performance optimization:
 
 1. **Profile First**
    - Use JMH benchmarks to identify bottlenecks
-   - See `JMH_BENCHMARKING_GUIDE.md` for methodology
+   - See the [JMH guide](docs/testing/JMH_BENCHMARKING_GUIDE.md) for methodology
 
 2. **Verify Correctness**
    - Always verify against `FFTBase` reference implementation
@@ -154,33 +155,14 @@ To add a new size-specific optimized implementation:
 
 4. **Verify Auto-Discovery**
    ```bash
-   mvn test -Dtest=FFTFactoryTest
+   mvn test -Dtest=DefaultFFTFactoryTest,FFTImplementationDiscoveryTest
    ```
 
 ## Pull Request Process
 
-### Before Submitting
+### Before submitting
 
-1. **Build and Test**
-   ```bash
-   mvn clean compile test
-   ```
-
-2. **Check Coverage**
-   ```bash
-   mvn clean test jacoco:report
-   # Ensure 90%/85% line/branch coverage
-   ```
-
-3. **Run Integration Tests**
-   ```bash
-   mvn verify
-   ```
-
-4. **Update Documentation**
-   - Update relevant markdown files
-   - Add/update JavaDoc
-   - Update CLAUDE.md if architecture changes
+Run `mvn clean verify` for the unit tests, integration tests and coverage gate. The coverage report is written to `target/site/jacoco/index.html`. If you change public API documentation, regenerate it with `mvn javadoc:javadoc`. Update the related guides and record benchmark settings when submitting performance changes.
 
 ### Submitting Pull Request
 
@@ -232,13 +214,13 @@ The project uses **GitHub Actions** for automated quality checks. All pull reque
 
 2. **Code Coverage**
    - Minimum 90% line coverage required
-   - Minimum 85% branch coverage required
+   - Minimum 80% branch coverage required
    - Coverage badge updated automatically on README.md
    - View detailed reports on Codecov
 
 3. **Dependency Security** (dependency-check.yml)
    - Weekly automated scans for outdated dependencies
-   - Checks for known vulnerabilities
+   - Reports unused and undeclared dependencies
    - Runs on schedule (Mondays at 00:00 UTC)
 
 4. **API Documentation** (javadoc.yml)
@@ -246,79 +228,27 @@ The project uses **GitHub Actions** for automated quality checks. All pull reque
    - Runs on push to main branch
    - Public documentation available at project's GitHub Pages URL
 
-### Local Pre-Commit Checks
+### Local pre-commit checks
 
-Before pushing, run these commands locally:
+Use the [build and test commands above](#before-submitting). For a performance change, follow the [JMH guide](docs/testing/JMH_BENCHMARKING_GUIDE.md) and retain your baseline and comparison results outside `target`.
 
-```bash
-# Verify build and tests
-mvn clean compile test
+## Architecture overview
 
-# Check code coverage meets requirements
-mvn clean test jacoco:report
-# Open target/site/jacoco/index.html and verify 90%/85%
+See the [FFT interface](src/main/java/com/fft/core/FFT.java), [factory contract](src/main/java/com/fft/factory/FFTFactory.java) and [optimized package documentation](src/main/java/com/fft/optimized/package-info.java) before modifying transform or selection behavior.
 
-# Run integration tests
-mvn verify
+## Performance measurement
 
-# (Optional) Run JMH benchmarks if performance-related changes
-./run-jmh-benchmarks.bat        # Windows
-./run-jmh-benchmarks.sh         # Linux/Mac
-```
-
-## Architecture Overview
-
-For detailed architecture information, see:
-- `CLAUDE.md` - Development guide
-- `DOCUMENTATION_INDEX.md` - Master documentation index
-- `REFACTORING_SUMMARY.md` - Architecture overview
-
-**Key Architectural Principles:**
-
-1. **Factory Pattern**: Auto-discovery of implementations
-2. **Immutable Results**: Thread-safe `FFTResult` objects
-3. **Correctness First**: Never sacrifice correctness for performance
-4. **Backward Compatibility**: Maintain legacy API where possible
-
-## Performance Optimization Status
-
-**Current Status (October 2025):**
-- FASE 1: ✅ Framework overhead eliminated (3.1x speedup)
-- FASE 2: ✅ Twiddle cache + FFT8 optimization complete
-- FFT8: 2.27x verified speedup
-- Twiddle Cache: 30-50% universal speedup
-
-**See PERFORMANCE_OPTIMIZATION_STATUS.md for details**
+Use the [JMH guide](docs/testing/JMH_BENCHMARKING_GUIDE.md) to measure changes under comparable conditions. The [December 2026 results](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md) give the benchmark coverage and environment.
 
 ## Common Tasks
 
-### Running Demos
+### Running demos
 
-```bash
-# Pitch detection demo
-mvn exec:java -Dexec.mainClass="com.fft.demo.PitchDetectionDemo"
+Follow the [demo guide](docs/demos/DEMO_DOCUMENTATION.md) for entry points and requirements.
 
-# Song recognition demo
-mvn exec:java -Dexec.mainClass="com.fft.demo.SongRecognitionDemo"
+### Debugging factory selection
 
-# Chord recognition demo
-mvn exec:java -Dexec.mainClass="com.fft.demo.ChordRecognitionDemo"
-```
-
-### Debugging Tips
-
-```bash
-# Verify factory registration
-mvn test -Dtest=FFTBaseTest
-# Look for "Discovered FFT implementation" messages
-
-# Enable verbose logging
-mvn test -Djava.util.logging.config.file=logging.properties
-
-# Check implementation selection
-# Add to test code:
-System.out.println(FFTUtils.getImplementationInfo(1024));
-```
+Run `mvn test -Dtest=DefaultFFTFactoryTest` to exercise registration. Use `FFTUtils.getImplementationInfo(1024)` to check the selected implementation for a given size. To change the test logging configuration, supply a Logback XML file via `-Dlogback.configurationFile=<path>`.
 
 ## Getting Help
 

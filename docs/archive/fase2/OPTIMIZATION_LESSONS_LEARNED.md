@@ -1,5 +1,7 @@
 # FFT Optimization - What Worked and What Didn't
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Date**: October 6, 2025
 **Context**: FASE 2 FFT optimization learnings
 

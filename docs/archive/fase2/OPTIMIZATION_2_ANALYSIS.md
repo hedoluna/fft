@@ -1,5 +1,7 @@
 # Optimization #2 Analysis: Butterfly Operations + Bit-Reversal
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Date**: 2025-12-27
 **Target**: Achieve 1.1-1.3x overall speedup (currently at ~1.02-1.03x with System.arraycopy)
 **Approach**: Conservative refinement with TDD + SOLID

@@ -1,5 +1,7 @@
 # FFT Library Refactoring Roadmap
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 ## Executive Summary
 
 This document outlines a comprehensive, multi-phase refactoring plan for the FFT library to improve maintainability, extensibility, and code organization while preserving the exceptional performance characteristics. The refactoring is designed to be implemented incrementally with minimal disruption to existing functionality.

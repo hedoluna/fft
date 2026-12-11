@@ -70,3 +70,9 @@
 ## 2026-12-10
 
 | 14:44 | Reviewed bd78836 and fixed shared FFT cache mutation and premature Windows runner exit. Clean verify passed with 751 unit tests passed, one skipped, eight integration tests passed, and coverage thresholds met. CMD probes exercised compilation failure and JMH fallback. | docs/quality/REVIEW_2026-12-10.md | Saved locally as bug-032 and bug-033 |
+| 15:02 | Consolidated FFT benchmarks, validation, sizing and historical references. Maven verify passed. | README, documentation index, docs, API Javadoc | Link targets checked |
+| 15:35 | Reviewed guides, archived references and Javadoc. Corrected FFT examples, validation scope, pitch measurements and JaCoCo archive label. | Documentation and API comments | Local links and archived checksums verified |
+| 15:41 | Second documentation pass clarified FFT bins, padding, overlap, note conversion and JMH command behavior. | User guide, benchmark guides and Javadoc | Examples, links and archive hashes verified |
+| 15:52 | Verified documentation contracts for non-finite samples, result ownership, PCM audio and contributor commands. | User guide, contributor guide, demos and Javadoc | Targeted tests, examples, links and archive hashes verified |
+| 17:00 | Removed approximate hybrid pitch caching and made FFT validation fail on missing output, non-finite error and invalid tolerance. | PitchDetectionUtils, FFTValidationFramework, regression tests and validation docs | Four regressions reproduced before fixes. Full verify and Javadoc passed. |
+| 17:08 | Made Windows and Unix JMH runners forward arguments and preserve exit codes. Added a Windows/Ubuntu CI smoke matrix and JSON artifacts. | JMH runners, CI and benchmark guide | Real Windows workflow step and Ubuntu shell status probes passed locally |

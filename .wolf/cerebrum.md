@@ -22,7 +22,9 @@
 
 <!-- Significant technical decisions with rationale. Why X was chosen over Y. -->
 
-## Key Learnings (session 2026-12-09)
+## Key Learnings (session 2026-12-09, historical)
+
+For the current FFT size and sign conventions, see [FFT.java](../src/main/java/com/fft/core/FFT.java) and the [user guide](../USER_GUIDE.md#optimal-sizes-for-this-library).
 
 - **`tk` wrapper does not exist** despite RTK instructions saying "prefix with tk". The installed binary is `rtk` (winget). Use `rtk <cmd>` or plain commands.
 - **Toolchain (this machine, C:\dev):** JDK 17 = Temurin 17.0.21 at `C:\Program Files\Eclipse Adoptium\jdk-17.0.21.102-hotspot`; Maven 3.9.16 at `C:\dev\tools\apache-maven-3.9.16` (zip install; winget id `Apache.Maven` does not exist). Neither is on PATH and JAVA_HOME is unset: export both per shell before mvn. Run Maven via `cmd /c "C:\dev\tools\mvn.bat <goals>"` (wrapper sets JAVA_HOME+PATH; direct `sh bin/mvn` and bash->cmd inline quoting both fail).

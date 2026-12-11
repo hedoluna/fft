@@ -1,5 +1,7 @@
 # P0 Critical Recommendations - Implementation Summary
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Date**: October 6, 2025
 **Context**: Implementing P0 critical priorities from CONSENSUS_ANALYSIS.md
 **Status**: ✅ COMPLETED

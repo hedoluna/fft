@@ -1,7 +1,7 @@
 # FFT Library User Guide
 
 **Version**: 2.1.0-SNAPSHOT
-**Last Updated**: May 27, 2026
+**Last Updated**: December 10, 2026
 **Audience**: Developers using the FFT library in their applications
 
 ---
@@ -21,6 +21,7 @@
 11. [Complete Examples](#complete-examples)
 12. [Best Practices](#best-practices)
 13. [FAQ](#faq)
+14. [Migrating from the interleaved API](#migrating-from-the-interleaved-api)
 
 ---
 
@@ -49,30 +50,7 @@ Use this library when you need to:
 
 ## Installation & Setup
 
-### Option 1: Maven Dependency (Recommended)
-
-Add this to your `pom.xml`:
-
-```xml
-<dependency>
-    <groupId>com.fft</groupId>
-    <artifactId>fast-fourier-transform</artifactId>
-    <version>2.1.0-SNAPSHOT</version>
-</dependency>
-```
-
-### Option 2: Build from Source
-
-```bash
-# Clone the repository
-git clone https://github.com/hedoluna/fft.git
-cd fast-fourier-transform
-
-# Build and install to local Maven repository
-mvn clean install
-
-# Now use it in your project (add dependency as shown above)
-```
+Install the local Maven snapshot using the [README quick start](README.md).
 
 ### Verify Installation
 
@@ -141,9 +119,9 @@ Frequency bin 3: magnitude = 8.00
 
 #### Signal Requirements
 
-1. **Length must be a power of 2**: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, or 65536
-2. **Values should be normalized**: Typically between -1.0 and 1.0 for audio signals
-3. **No NaN or Infinity values**: The library will throw an exception
+1. Use a positive power-of-two length. [Size selection](#optimal-sizes-for-this-library)
+2. Audio samples commonly use the range −1 to 1. The FFT also accepts values outside that range.
+3. Use finite samples if you need finite FFT results. The transform validates array shape and may propagate NaN or infinity. Check finiteness before transforming when your input can contain missing or invalid values.
 
 #### Example: Creating a Signal
 
@@ -162,7 +140,7 @@ for (int i = 0; i < size; i++) {
 
 #### What If My Signal Isn't a Power of 2?
 
-Use zero-padding:
+Pad a nonempty signal with zeros to the next power of two. This changes the bin spacing but adds no observed samples. The helper allocates a new array even if the input length is already a power of two.
 
 ```java
 import com.fft.utils.FFTUtils;
@@ -186,13 +164,10 @@ import com.fft.core.FFTResult;
 // Simplest way (real signal, imaginary part is zero)
 FFTResult result = FFTUtils.fft(signal);
 
-// With explicit imaginary part (usually zeros for real signals)
+// Forward transform with explicit imaginary input
 double[] real = signal;
 double[] imag = new double[signal.length]; // All zeros
-FFTResult result2 = FFTUtils.fft(real, imag);
-
-// With forward/inverse flag (true = forward, false = inverse)
-FFTResult result3 = FFTUtils.fft(real, imag, true);
+FFTResult result2 = FFTUtils.fft(real, imag, true);
 ```
 
 ### Step 3: Extract Results
@@ -212,8 +187,8 @@ double phase0 = result.getPhaseAt(0);
 double[] power = result.getPowerSpectrum();
 
 // Get raw complex numbers
-double[] realPart = result.getReal();
-double[] imagPart = result.getImaginary();
+double[] realPart = result.getRealParts();
+double[] imagPart = result.getImaginaryParts();
 ```
 
 ### Step 4: Interpret Results
@@ -272,15 +247,13 @@ After computing an FFT, you get:
 
 1. **Magnitudes**: How strong each frequency component is
    - Higher magnitude = that frequency is more present in the signal
-   - Units: amplitude (same as input signal units)
+   - The transform is unitary. A bin magnitude depends on the transform length and any window applied, so a magnitude is not directly a sample amplitude.
 
 2. **Phases**: The timing/offset of each frequency component
    - Range: -π to π radians (-180° to 180°)
    - Important for reconstructing the original signal
 
-3. **Power Spectrum**: Energy at each frequency
-   - Magnitude squared
-   - Useful for comparing relative strengths
+3. **Power spectrum**: The squared magnitude of each complex bin. With this unitary transform, the sum over all bins equals the input's sum of squared magnitudes, up to rounding. These values have no per-hertz scaling.
 
 ### Understanding Frequency Bins
 
@@ -289,13 +262,13 @@ After computing an FFT, you get:
 int fftSize = 1024;
 int sampleRate = 44100; // Hz
 
-// Number of useful bins (Nyquist limit)
-int usefulBins = fftSize / 2;
+// One-sided bin count for real input, including DC and Nyquist
+int oneSidedBins = fftSize / 2 + 1;
 
-// Frequency resolution (spacing between bins)
+// Frequency spacing between bins
 double freqResolution = sampleRate / (double) fftSize;
-System.out.printf("Each bin represents %.2f Hz\n", freqResolution);
-// Output: Each bin represents 43.07 Hz
+System.out.printf("Bin spacing: %.2f Hz\n", freqResolution);
+// Output: Bin spacing: 43.07 Hz
 
 // Maximum frequency (Nyquist frequency)
 double maxFreq = sampleRate / 2.0;
@@ -305,15 +278,15 @@ System.out.printf("Maximum detectable frequency: %.0f Hz\n", maxFreq);
 
 ### Why Only Use Half the Results?
 
-The FFT of a real signal produces **symmetric results**. The second half is a mirror of the first half, so you only need bins `0` to `fftSize/2`.
+For real input, bins `k` and `N-k` are complex conjugates. A one-sided magnitude display uses bins 0 through `floor(N/2)`, inclusive. DC is at 0 and, for even N, Nyquist is at `N/2`. Keep both halves for general complex input.
 
 ```java
 FFTResult result = FFTUtils.fft(signal);
 double[] magnitudes = result.getMagnitudes();
 
-// Only process first half
-int nyquistBin = magnitudes.length / 2;
-for (int i = 0; i < nyquistBin; i++) {
+// Include the final bin of the one-sided display.
+int lastBin = result.size() / 2;
+for (int i = 0; i <= lastBin; i++) {
     double frequency = (i * sampleRate) / (double) fftSize;
     System.out.printf("%.2f Hz: magnitude = %.4f\n",
         frequency, magnitudes[i]);
@@ -323,14 +296,14 @@ for (int i = 0; i < nyquistBin; i++) {
 ### DC Component (Bin 0)
 
 - **Bin 0** represents the DC component (0 Hz)
-- This is the average value of your signal
+- For real input, its real part equals the signal mean multiplied by √N because the transform is unitary.
 - Often not interesting for audio analysis
 
 ### Special Considerations
 
 ```java
-// Bin 0: DC component (average/offset)
-double dc = result.getMagnitudeAt(0);
+// Recover the signed mean of the real input from the DC bin.
+double dc = result.getRealAt(0) / Math.sqrt(fftSize);
 
 // For audio, usually focus on bins 1 to Nyquist
 int minBin = 1;
@@ -415,101 +388,82 @@ double[] imag = {0.5, 1.0, 1.5, 2.0};
 FFTResult forward = FFTUtils.fft(real, imag, true);
 
 // Get results
-double[] freqReal = forward.getReal();
-double[] freqImag = forward.getImaginary();
+double[] freqReal = forward.getRealParts();
+double[] freqImag = forward.getImaginaryParts();
 
 // Inverse FFT to get back original signal
 FFTResult inverse = FFTUtils.fft(freqReal, freqImag, false);
 
 // Verify (should match original within numerical precision)
-double[] recoveredReal = inverse.getReal();
-double[] recoveredImag = inverse.getImaginary();
+double[] recoveredReal = inverse.getRealParts();
+double[] recoveredImag = inverse.getImaginaryParts();
 ```
 
 ### Inverse FFT
 
+Both directions scale by `1 / sqrt(N)`. The forward transform uses a positive exponent and the inverse uses a negative exponent. To filter real input and reconstruct a real signal, apply the same gain to each conjugate pair. The example uses the smaller of the two mirrored bin indices to find the absolute frequency.
+
 ```java
-// 1. Compute forward FFT
-double[] signal = generateSignal();
 FFTResult forward = FFTUtils.fft(signal);
+double[] real = forward.getRealParts();
+double[] imaginary = forward.getImaginaryParts();
+int n = forward.size();
 
-// 2. Get frequency domain representation
-double[] freqReal = forward.getReal();
-double[] freqImag = forward.getImaginary();
-
-// 3. Modify in frequency domain (e.g., filtering)
-for (int i = 0; i < freqReal.length / 2; i++) {
-    double freq = (i * sampleRate) / (double) freqReal.length;
-    if (freq < 100 || freq > 1000) {
-        // Zero out frequencies outside 100-1000 Hz
-        freqReal[i] = 0;
-        freqImag[i] = 0;
+for (int k = 0; k < n; k++) {
+    double frequencyHz = Math.min(k, n - k) * sampleRate / (double) n;
+    if (frequencyHz < 100.0 || frequencyHz > 1000.0) {
+        real[k] = 0.0;
+        imaginary[k] = 0.0;
     }
 }
 
-// 4. Inverse FFT to get filtered signal
-FFTResult inverse = FFTUtils.fft(freqReal, freqImag, false);
-double[] filteredSignal = inverse.getReal();
+FFTResult inverse = FFTUtils.fft(real, imaginary, false);
+double[] filteredSignal = inverse.getRealParts();
 ```
 
 ### Windowing Functions
 
-Apply windowing to reduce spectral leakage:
+A Hamming window reduces leakage for many spectrum analyses at the cost of a wider main lobe. The helper modifies its input, so copy the samples if another calculation needs the unwindowed values.
 
 ```java
-public static double[] applyHammingWindow(double[] signal) {
-    int n = signal.length;
-    double[] windowed = new double[n];
-
-    for (int i = 0; i < n; i++) {
-        double window = 0.54 - 0.46 * Math.cos(2 * Math.PI * i / (n - 1));
-        windowed[i] = signal[i] * window;
-    }
-
-    return windowed;
-}
-
-// Usage
-double[] signal = captureAudio();
-double[] windowed = applyHammingWindow(signal);
+double[] windowed = signal.clone();
+com.fft.utils.AudioProcessingUtils.applyHammingWindow(windowed);
 FFTResult result = FFTUtils.fft(windowed);
 ```
 
 ### Overlapping Windows for Continuous Analysis
 
+For a 1024-sample transform with 50% overlap, consume 512 new samples per update. The first call supplies the complete window. Each subsequent call keeps the newest half of the previous window and replaces the other half. Window a copy to preserve the original samples for the next update.
+
 ```java
+import com.fft.core.FFT;
+import com.fft.core.FFTResult;
+import com.fft.factory.DefaultFFTFactory;
+import com.fft.utils.AudioProcessingUtils;
+
 public class ContinuousFFTAnalyzer {
-    private final int fftSize;
-    private final int hopSize; // Overlap amount
-    private final double[] buffer;
-    private int bufferPos = 0;
+    private static final int SIZE = 1024;
+    private static final int HOP = SIZE / 2;
 
-    public ContinuousFFTAnalyzer(int fftSize, double overlapPercent) {
-        this.fftSize = fftSize;
-        this.hopSize = (int) (fftSize * (1.0 - overlapPercent));
-        this.buffer = new double[fftSize];
+    private final FFT fft = new DefaultFFTFactory().createFFT(SIZE);
+    private final double[] buffer = new double[SIZE];
+    private boolean initialized;
+
+    public FFTResult process(double[] samples) {
+        int expectedCount = initialized ? HOP : SIZE;
+        if (samples.length != expectedCount) {
+            throw new IllegalArgumentException("Expected " + expectedCount + " samples");
+        }
+        if (initialized) {
+            System.arraycopy(buffer, HOP, buffer, 0, HOP);
+        }
+        System.arraycopy(samples, 0, buffer, SIZE - expectedCount, expectedCount);
+        initialized = true;
+
+        double[] windowed = buffer.clone();
+        AudioProcessingUtils.applyHammingWindow(windowed);
+        return fft.transform(windowed);
     }
-
-    public FFTResult processChunk(double[] newSamples) {
-        // Shift buffer
-        System.arraycopy(buffer, hopSize, buffer, 0, fftSize - hopSize);
-
-        // Add new samples
-        System.arraycopy(newSamples, 0, buffer, fftSize - hopSize, hopSize);
-
-        // Apply window and compute FFT
-        double[] windowed = applyHammingWindow(buffer);
-        return FFTUtils.fft(windowed);
-    }
-}
-
-// Usage
-ContinuousFFTAnalyzer analyzer = new ContinuousFFTAnalyzer(1024, 0.5); // 50% overlap
-
-while (audioIsPlaying) {
-    double[] chunk = captureAudioChunk(512); // Half of FFT size
-    FFTResult result = analyzer.processChunk(chunk);
-    analyzeResult(result);
 }
 ```
 
@@ -519,50 +473,44 @@ while (audioIsPlaying) {
 
 ### Capturing Audio from Microphone
 
+This example requests signed 16-bit, little-endian mono PCM and reads a complete block before decoding it. Pass a positive power-of-two sample count when the result goes straight into an FFT. The audio device must support the requested format.
+
 ```java
-import javax.sound.sampled.*;
+import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.TargetDataLine;
 
 public class AudioCapture {
     public static double[] captureAudio(int sampleRate, int samples)
             throws LineUnavailableException {
-
-        // Setup audio format
-        AudioFormat format = new AudioFormat(
-            sampleRate,     // Sample rate (Hz)
-            16,             // Bits per sample
-            1,              // Channels (mono)
-            true,           // Signed
-            false           // Little-endian
-        );
-
-        // Open microphone line
-        DataLine.Info info = new DataLine.Info(TargetDataLine.class, format);
-        TargetDataLine microphone = (TargetDataLine) AudioSystem.getLine(info);
-        microphone.open(format);
-        microphone.start();
-
-        // Capture audio
-        int bytesPerSample = format.getSampleSizeInBits() / 8;
-        byte[] buffer = new byte[samples * bytesPerSample];
-        microphone.read(buffer, 0, buffer.length);
-
-        // Convert bytes to doubles
-        double[] audio = new double[samples];
-        for (int i = 0; i < samples; i++) {
-            // 16-bit signed little-endian
-            int sample = (buffer[2*i + 1] << 8) | (buffer[2*i] & 0xFF);
-            audio[i] = sample / 32768.0; // Normalize to [-1, 1]
+        if (sampleRate <= 0 || samples <= 0) {
+            throw new IllegalArgumentException("Expected a positive sample rate and sample count");
         }
 
-        microphone.close();
+        AudioFormat format = new AudioFormat(sampleRate, 16, 1, true, false);
+        byte[] buffer = new byte[Math.multiplyExact(samples, format.getFrameSize())];
+
+        try (TargetDataLine microphone = AudioSystem.getTargetDataLine(format)) {
+            microphone.open(format);
+            microphone.start();
+            int bytesRead = microphone.read(buffer, 0, buffer.length);
+            if (bytesRead != buffer.length) {
+                throw new IllegalStateException("Audio capture ended before the buffer was full");
+            }
+        }
+
+        double[] audio = new double[samples];
+        for (int i = 0; i < samples; i++) {
+            int sample = (buffer[2 * i + 1] << 8) | (buffer[2 * i] & 0xFF);
+            audio[i] = sample / 32768.0;
+        }
         return audio;
     }
 }
-
-// Usage
-double[] audio = AudioCapture.captureAudio(44100, 1024);
-FFTResult result = FFTUtils.fft(audio);
 ```
+
+From code that handles `LineUnavailableException`, call `FFTUtils.fft(AudioCapture.captureAudio(44100, 1024))` to analyze one block.
 
 ### Pitch Detection (Simple Method)
 
@@ -570,7 +518,8 @@ FFTResult result = FFTUtils.fft(audio);
 public class SimplePitchDetector {
     public static double detectPitch(double[] audio, int sampleRate) {
         // Apply window
-        double[] windowed = applyHammingWindow(audio);
+        double[] windowed = audio.clone();
+        com.fft.utils.AudioProcessingUtils.applyHammingWindow(windowed);
 
         // Compute FFT
         FFTResult result = FFTUtils.fft(windowed);
@@ -616,6 +565,7 @@ public class SimplePitchDetector {
 ```java
 import com.fft.utils.PitchDetectionUtils;
 import com.fft.utils.PitchDetectionUtils.PitchResult;
+import com.fft.utils.FrequencyUtils;
 
 // Recommended: Hybrid method (spectral + YIN validation)
 double[] audio = captureAudio();
@@ -629,7 +579,7 @@ if (result.isVoiced) {
         result.frequency, result.confidence);
 
     // Convert to musical note
-    String note = frequencyToNote(result.frequency);
+    String note = FrequencyUtils.frequencyToNoteName(result.frequency);
     System.out.println("Musical note: " + note);
 } else {
     System.out.println("No pitch detected (silence or noise)");
@@ -638,39 +588,17 @@ if (result.isVoiced) {
 
 ### Converting Frequency to Musical Note
 
+`FrequencyUtils` uses equal temperament with A4 at 440 Hz. A positive cents offset is sharp relative to the chosen note.
+
 ```java
-public class NoteConverter {
-    private static final String[] NOTE_NAMES = {
-        "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"
-    };
+import com.fft.utils.FrequencyUtils;
 
-    public static String frequencyToNote(double frequency) {
-        // A4 = 440 Hz is the reference
-        double a4 = 440.0;
-        double halfStepsFromA4 = 12 * Math.log(frequency / a4) / Math.log(2);
-        int halfSteps = (int) Math.round(halfStepsFromA4);
-
-        // Calculate note and octave
-        int noteIndex = (halfSteps + 9) % 12; // +9 because A is 9th note
-        if (noteIndex < 0) noteIndex += 12;
-
-        int octave = 4 + (halfSteps + 9) / 12;
-
-        return NOTE_NAMES[noteIndex] + octave;
-    }
-
-    public static double centsOff(double frequency) {
-        double a4 = 440.0;
-        double halfStepsFromA4 = 12 * Math.log(frequency / a4) / Math.log(2);
-        double cents = (halfStepsFromA4 - Math.round(halfStepsFromA4)) * 100;
-        return cents;
-    }
-}
-
-// Usage
-double freq = 442.0; // Slightly sharp A
-System.out.println("Note: " + NoteConverter.frequencyToNote(freq)); // "A4"
-System.out.printf("Cents: %.1f\n", NoteConverter.centsOff(freq));    // "7.9"
+double frequency = 442.0;
+int nearestNote = FrequencyUtils.frequencyToMidiNote(frequency);
+double reference = FrequencyUtils.midiNoteToFrequency(nearestNote);
+String noteName = FrequencyUtils.midiNoteToNoteName(nearestNote);
+double cents = FrequencyUtils.frequencyDifferenceInCents(reference, frequency);
+System.out.printf("%s (%+.1f cents)%n", noteName, cents);
 ```
 
 ---
@@ -681,8 +609,8 @@ System.out.printf("Cents: %.1f\n", NoteConverter.centsOff(freq));    // "7.9"
 
 ```java
 // Trade-offs:
-// - Larger FFT = Better frequency resolution, slower processing
-// - Smaller FFT = Worse frequency resolution, faster processing
+// - A longer observed window separates closer tones and adds latency
+// - A shorter window can update faster, with wider bins
 
 // For pitch detection: 2048 or 4096 is typical
 int pitchFFT = 2048;
@@ -693,27 +621,23 @@ int spectrumFFT = 4096;
 // For real-time audio: 512 to 2048
 int realtimeFFT = 1024;
 
-// Frequency resolution formula:
+// Bin spacing:
 double resolution = sampleRate / (double) fftSize;
-System.out.printf("At FFT size %d: %.2f Hz resolution\n",
+System.out.printf("At FFT size %d: %.2f Hz bin spacing\n",
     fftSize, resolution);
 ```
 
 ### Optimal Sizes for This Library
 
-The library has dedicated optimized implementations for specific sizes:
+| Input length | Default implementation |
+|---|---|
+| 8 through 65536, powers of two | `FFTOptimizedN` for that size |
+| 1, 2, 4 and powers of two above 65536 | `FFTBase`, subject to available memory |
+| Other lengths | Pad with `FFTUtils.zeroPadToPowerOfTwo(...)` before transforming |
 
-- **FFT8**: 1.83-1.91x faster (complete loop unrolling with hardcoded twiddles)
-- **FFT16**: dedicated `FFTOptimized16` (radix-2 split built on FFT-8 blocks)
-- **All other sizes**: `FFTBase` with shared twiddle-factor and bit-reversal caches (30-50% faster on twiddle operations)
+`DefaultFFTFactory.getSupportedSizes()` enumerates powers of two from 2 through 65536 plus registered sizes. To check a specific length, use `supportsSize(n)`. Inspect the selected implementation with `FFTUtils.getImplementationInfo(n)`. The dedicated implementations use an unrolled FFT at N=8 and a radix-2 decomposition at larger sizes.
 
-```java
-// Query which implementation will be used
-String info = FFTUtils.getImplementationInfo(1024);
-System.out.println(info);
-// Output: Generic FFT implementation (Cooley-Tukey algorithm) (priority: 0)
-// (size 1024 has no dedicated implementation, so FFTBase with caches is used)
-```
+See the per-size results for measured speed and numerical error. [FFT validation and benchmarks](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md)
 
 ### Reuse Objects
 
@@ -785,12 +709,12 @@ double[] padded = FFTUtils.zeroPadToPowerOfTwo(wrongSize);
 FFTResult result = FFTUtils.fft(padded);
 ```
 
-#### 2. NullPointerException
+#### 2. IllegalArgumentException: Null input
 
 ```java
 // WRONG
 double[] signal = null;
-FFTResult result = FFTUtils.fft(signal); // NPE!
+FFTResult result = FFTUtils.fft(signal); // Throws IllegalArgumentException
 
 // RIGHT
 if (signal != null && signal.length > 0) {
@@ -800,7 +724,7 @@ if (signal != null && signal.length > 0) {
 }
 ```
 
-#### 3. ArrayIndexOutOfBoundsException
+#### 3. IndexOutOfBoundsException
 
 ```java
 // WRONG
@@ -884,7 +808,8 @@ if (allSame) {
 
 2. **Apply windowing**:
 ```java
-double[] windowed = applyHammingWindow(signal);
+double[] windowed = signal.clone();
+com.fft.utils.AudioProcessingUtils.applyHammingWindow(windowed);
 FFTResult result = FFTUtils.fft(windowed);
 ```
 
@@ -936,37 +861,13 @@ int maxBin = (int) Math.floor(maxFreq * fftSize / (double) sampleRate);
 
 3. **Increase FFT size**:
 ```java
-// Larger FFT = better frequency resolution
+// Collect more samples to distinguish nearby tones
 int fftSize = 4096; // Instead of 1024
 ```
 
 ### Problem: Performance is Slow
 
-**Solutions**:
-
-1. **Use optimal FFT sizes**:
-```java
-// Prefer these sizes (best optimized):
-int[] optimalSizes = {8, 128, 256, 512, 1024, 2048, 4096};
-```
-
-2. **Reuse implementations**:
-```java
-// Cache the FFT implementation
-private static final Map<Integer, FFT> cache = new HashMap<>();
-
-public static FFT getCachedFFT(int size) {
-    return cache.computeIfAbsent(size, s -> {
-        DefaultFFTFactory factory = new DefaultFFTFactory();
-        return factory.createFFT(s);
-    });
-}
-```
-
-3. **Reduce FFT size if possible**:
-```java
-// Do you really need 8192? Try 2048 or 4096
-```
+Check the [selected implementation](#optimal-sizes-for-this-library) and [reuse it](#reusing-implementations-for-performance) when processing consecutive windows of the same size. Prefer per-bin getters when you need only a few values. Choose the shortest observation window that meets your analysis needs, then measure the complete processing path with your input and update rate. For FFT-only measurements, see the [JMH guide](docs/testing/JMH_BENCHMARKING_GUIDE.md).
 
 ---
 
@@ -1079,6 +980,8 @@ public class SpectrumAnalyzer {
 
 ### Example 3: Audio File Analysis
 
+This example accepts 16-bit signed, little-endian mono PCM files and analyzes complete 4096-sample windows.
+
 ```java
 import com.fft.utils.FFTUtils;
 import com.fft.core.FFTResult;
@@ -1087,44 +990,41 @@ import java.io.File;
 
 public class AudioFileAnalyzer {
     public static void analyzeAudioFile(String filename) throws Exception {
-        // Open audio file
-        File file = new File(filename);
-        AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-        AudioFormat format = audioStream.getFormat();
-
-        int sampleRate = (int) format.getSampleRate();
         int fftSize = 4096;
-
-        System.out.printf("Analyzing: %s\n", filename);
-        System.out.printf("Sample rate: %d Hz\n", sampleRate);
-
-        // Read audio data
         byte[] buffer = new byte[fftSize * 2];
         double[] signal = new double[fftSize];
-
-        int framesAnalyzed = 0;
         double[] avgSpectrum = new double[fftSize / 2];
+        int framesAnalyzed = 0;
+        float sampleRate;
 
-        while (audioStream.read(buffer) > 0) {
-            // Convert to doubles
-            for (int i = 0; i < fftSize; i++) {
-                int sample = (buffer[2*i + 1] << 8) | (buffer[2*i] & 0xFF);
-                signal[i] = sample / 32768.0;
+        try (AudioInputStream audioStream = AudioSystem.getAudioInputStream(new File(filename))) {
+            AudioFormat format = audioStream.getFormat();
+            if (!AudioFormat.Encoding.PCM_SIGNED.equals(format.getEncoding())
+                    || format.getSampleSizeInBits() != 16
+                    || format.getChannels() != 1
+                    || format.getFrameSize() != 2
+                    || format.isBigEndian()) {
+                throw new IllegalArgumentException("Expected 16-bit signed, little-endian mono PCM");
             }
+            sampleRate = format.getSampleRate();
 
-            // Apply window
-            signal = applyHammingWindow(signal);
-
-            // Compute FFT
-            FFTResult result = FFTUtils.fft(signal);
-            double[] magnitudes = result.getMagnitudes();
-
-            // Accumulate average spectrum
-            for (int i = 0; i < fftSize / 2; i++) {
-                avgSpectrum[i] += magnitudes[i];
+            while (audioStream.readNBytes(buffer, 0, buffer.length) == buffer.length) {
+                for (int i = 0; i < fftSize; i++) {
+                    int sample = (buffer[2*i + 1] << 8) | (buffer[2*i] & 0xFF);
+                    signal[i] = sample / 32768.0;
+                }
+                com.fft.utils.AudioProcessingUtils.applyHammingWindow(signal);
+                FFTResult result = FFTUtils.fft(signal);
+                for (int i = 0; i < avgSpectrum.length; i++) {
+                    avgSpectrum[i] += result.getMagnitudeAt(i);
+                }
+                framesAnalyzed++;
             }
+        }
 
-            framesAnalyzed++;
+        if (framesAnalyzed == 0) {
+            System.out.println("No complete analysis window");
+            return;
         }
 
         // Calculate average
@@ -1152,17 +1052,6 @@ public class AudioFileAnalyzer {
             avgSpectrum[maxBin] = 0; // Remove for next iteration
         }
 
-        audioStream.close();
-    }
-
-    private static double[] applyHammingWindow(double[] signal) {
-        int n = signal.length;
-        double[] windowed = new double[n];
-        for (int i = 0; i < n; i++) {
-            double window = 0.54 - 0.46 * Math.cos(2 * Math.PI * i / (n - 1));
-            windowed[i] = signal[i] * window;
-        }
-        return windowed;
     }
 
     public static void main(String[] args) throws Exception {
@@ -1337,14 +1226,9 @@ public FFTResult robustFFT(double[] signal) {
 }
 ```
 
-### 2. Use Windowing for Audio
+### 2. Choose a window for the analysis
 
-```java
-// Always window audio signals before FFT
-double[] audio = captureAudio();
-double[] windowed = applyHammingWindow(audio);
-FFTResult result = FFTUtils.fft(windowed);
-```
+See [windowing functions](#windowing-functions) for when to apply a window and how to preserve the raw input.
 
 ### 3. Reuse Implementations
 
@@ -1371,17 +1255,9 @@ int highResFFT = 8192;
 int fastFFT = 512;
 ```
 
-### 5. Only Process First Half of Results
+### 5. Use one-sided display for real input
 
-```java
-double[] magnitudes = result.getMagnitudes();
-int nyquist = magnitudes.length / 2;
-
-for (int i = 0; i < nyquist; i++) {
-    // Process only useful bins
-    processFrequencyBin(i, magnitudes[i]);
-}
-```
+See [frequency bins](#why-only-use-half-the-results) for the inclusive DC and Nyquist endpoints and the treatment of complex input.
 
 ### 6. Handle Silence Gracefully
 
@@ -1419,9 +1295,7 @@ public static void normalizeInPlace(double[] signal) {
 
 ### Q: What sizes does the FFT support?
 
-**A:** The FFT requires input sizes that are powers of 2:
-- Supported: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536
-- For other sizes, use `FFTUtils.zeroPadToPowerOfTwo()` to pad your signal
+See the factory's [size selection and fallback behavior](#optimal-sizes-for-this-library).
 
 ### Q: How do I convert FFT bin index to frequency?
 
@@ -1432,26 +1306,26 @@ double frequency = (binIndex * sampleRate) / (double) fftSize;
 
 ### Q: Why are there only useful results in the first half?
 
-**A:** For real-valued signals, the FFT produces symmetric results. The second half is a mirror of the first half, so you only need bins 0 to `fftSize/2`.
+**A:** For real-valued signals, the FFT produces symmetric results. The second half is the complex conjugate of the corresponding bins in the first half. For a one-sided magnitude spectrum use bins 0 to `fftSize/2`.
 
 ### Q: How do I improve frequency resolution?
 
-**A:** Use a larger FFT size. Frequency resolution = sampleRate / fftSize
-- FFT 1024: 43 Hz resolution at 44100 Hz sample rate
-- FFT 4096: 10.8 Hz resolution at 44100 Hz sample rate
-- FFT 8192: 5.4 Hz resolution at 44100 Hz sample rate
+Bin spacing is sample rate divided by FFT size. Collect more samples to improve the ability to separate nearby tones. Zero-padding alone only samples the same spectrum more finely.
+- FFT 1024: 43 Hz spacing at 44100 Hz sample rate
+- FFT 4096: 10.8 Hz spacing at 44100 Hz sample rate
+- FFT 8192: 5.4 Hz spacing at 44100 Hz sample rate
 
 ### Q: What is windowing and why do I need it?
 
-**A:** Windowing reduces "spectral leakage" - artifacts that occur because FFT assumes the signal repeats periodically. Always apply a window (like Hamming) to audio signals before FFT.
+**A:** Windowing reduces "spectral leakage" - artifacts that occur because FFT assumes the signal repeats periodically. A Hamming or Hann window can reduce leakage for spectral analysis. The window changes the measured amplitude and can broaden peaks.
 
 ### Q: How accurate is pitch detection?
 
-**A:** The library's hybrid pitch detection achieves **0.92% error** across 80Hz-2000Hz using the spectral method (kept primary for its noise robustness). YIN serves as a validation cross-check; its former subharmonic-locking issue was fixed with a harmonic sieve. See `docs/testing/PITCH_DETECTION_ANALYSIS.md` — the canonical source for exact accuracy figures.
+See the measured results for pure tones and noise. [Pitch detection analysis](docs/testing/PITCH_DETECTION_ANALYSIS.md)
 
 ### Q: Can I use this for real-time audio?
 
-**A:** Yes! The library processes 4096-point FFT in ~75ms on typical hardware, enabling real-time analysis at 44.1 kHz sample rate.
+At 44.1 kHz, a 4096-sample window spans about 93 ms. Measure the complete processing path against the time between successive windows. The [benchmark report](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md) gives transform-only timings for the measured machine.
 
 ### Q: What's the difference between magnitude and power spectrum?
 
@@ -1462,21 +1336,7 @@ double frequency = (binIndex * sampleRate) / (double) fftSize;
 
 ### Q: How do I filter specific frequencies?
 
-**A:** Compute FFT, zero out unwanted frequency bins, then compute inverse FFT:
-```java
-FFTResult forward = FFTUtils.fft(signal);
-double[] real = forward.getReal();
-double[] imag = forward.getImaginary();
-
-// Zero out high frequencies (low-pass filter)
-for (int i = 100; i < real.length; i++) {
-    real[i] = 0;
-    imag[i] = 0;
-}
-
-FFTResult inverse = FFTUtils.fft(real, imag, false);
-double[] filtered = inverse.getReal();
-```
+See the [inverse FFT example](#inverse-fft) for a band-pass filter that preserves the symmetry of a real signal.
 
 ### Q: What does "forward" and "inverse" mean?
 
@@ -1487,12 +1347,7 @@ double[] filtered = inverse.getReal();
 
 ### Q: How much memory does the FFT use?
 
-**A:** Approximately `8 * fftSize * 5` bytes for intermediate arrays:
-- FFT 1024: ~40 KB
-- FFT 4096: ~160 KB
-- FFT 8192: ~320 KB
-
-The library also uses a twiddle factor cache (~128 KB) for performance.
+Each result stores two doubles per bin, or `16 × N` bytes of array payload. The total also includes input arrays, work buffers, cached tables, array overhead and copies returned by bulk getters. For individual bins, use methods such as `getMagnitudeAt(k)`.
 
 ### Q: Can I process stereo audio?
 
@@ -1539,39 +1394,10 @@ saveToFile(magnitudes);
 
 ---
 
+## Migrating from the interleaved API
+
+`FFTUtils.fftLegacy(real, imaginary, forward)` returns alternating real and imaginary values. `FFTUtils.fft(real, imaginary, forward)` returns an `FFTResult`. Use `getRealAt(k)`, `getImaginaryAt(k)` and `getMagnitudeAt(k)` to read individual bins, or `getInterleavedResult()` to pass an array to existing code.
+
 ## Additional Resources
 
-### Documentation Files
-
-- **README.md**: Project overview and quick start
-- **docs/demos/DEMO_DOCUMENTATION.md**: Comprehensive demo application guide
-- **docs/testing/PITCH_DETECTION_ANALYSIS.md**: Pitch detection accuracy analysis
-- **docs/performance/FASE_2_LESSONS_LEARNED.md**: Optimization insights
-- **docs/testing/JMH_BENCHMARKING_GUIDE.md**: Performance benchmarking guide
-
-### Running Example Demos
-
-```bash
-# Real-time pitch detection
-mvn exec:java -Dexec.mainClass="com.fft.demo.PitchDetectionDemo"
-
-# Song recognition
-mvn exec:java -Dexec.mainClass="com.fft.demo.SongRecognitionDemo"
-
-# Chord recognition
-mvn exec:java -Dexec.mainClass="com.fft.demo.ChordRecognitionDemo"
-```
-
-### Getting Help
-
-1. Check this guide first
-2. Review the FAQ section
-3. Look at the demo applications for examples
-4. Check the JavaDoc API documentation
-5. Review the test files for usage patterns
-
----
-
-**Happy FFT Processing!** 🎵
-
-For questions, issues, or contributions, please refer to CONTRIBUTING.md
+See the [documentation index](DOCUMENTATION_INDEX.md) for demo commands, pitch detection measurements, testing and benchmarking. The [FFT interface](src/main/java/com/fft/core/FFT.java) documents normalization and sign conventions.

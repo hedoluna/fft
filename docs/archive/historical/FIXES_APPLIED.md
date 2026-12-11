@@ -1,5 +1,7 @@
 # FFT Library - Fixes Applied Summary
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Date**: June 2, 2025  
 **Status**: Major fixes completed - library now honest and functional
 

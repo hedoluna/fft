@@ -1,4 +1,6 @@
 # FFT Optimization Roadmap - Phase 2 & Beyond
+
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
 **Date**: January 7, 2026
 **Status**: Ready for Implementation
 **Approach**: Real measurement at every step (JMH benchmarks, not theoretical estimates)

@@ -1,5 +1,7 @@
 # AGENT Instructions
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 These guidelines apply to the entire repository. Follow them whenever modifying files or creating pull requests.
 
 ## Build/Lint/Test Commands
@@ -28,4 +30,3 @@ These guidelines apply to the entire repository. Follow them whenever modifying 
 - Include **Summary** and **Testing** sections.
 - Summaries must reference any modified files using repository-relative paths.
 - The Testing section must mention the command used to run tests and whether they passed.
-

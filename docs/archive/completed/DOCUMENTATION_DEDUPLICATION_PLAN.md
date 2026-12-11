@@ -1,5 +1,7 @@
 # Documentation Deduplication Plan
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Created**: October 6, 2025
 **Purpose**: Eliminate duplicate and obsolete documentation
 

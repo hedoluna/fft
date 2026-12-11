@@ -1,5 +1,7 @@
 # FFT Library - Corrected Analysis After Rigorous Verification
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Date**: June 2, 2025  
 **Verification Type**: Deep code inspection and evidence-based analysis  
 **Previous Assessment**: Partially inaccurate, performance claims overstated

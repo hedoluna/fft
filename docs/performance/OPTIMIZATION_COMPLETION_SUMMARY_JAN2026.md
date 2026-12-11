@@ -1,4 +1,6 @@
 # FFT Optimization Campaign - Final Summary
+
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
 **Date**: January 7, 2026
 **Status**: ✅ COMPLETED WITH VALUABLE LEARNINGS
 **Current Performance**: 1.06-1.09x speedup (6-9% improvement)

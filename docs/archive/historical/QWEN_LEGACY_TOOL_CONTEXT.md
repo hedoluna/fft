@@ -1,5 +1,7 @@
 # Qwen Context File for FFT Library
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 ## Overview
 
 This is a high-performance Java implementation of the Fast Fourier Transform algorithm with multiple optimization strategies. The library provides both educational reference implementations and production-ready optimized versions suitable for real-world signal processing applications including real-time audio analysis, pitch detection, and song recognition.

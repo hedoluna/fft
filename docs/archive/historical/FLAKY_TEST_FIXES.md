@@ -1,5 +1,7 @@
 # Flaky Test Investigation - Summary Report
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 ## Overview
 Investigation and resolution of flaky test failures in the FFT library test suite.
 

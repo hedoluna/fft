@@ -1,5 +1,7 @@
 # Test Coverage Implementation Summary
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Date**: November 15, 2025
 **Commit**: 6d2365d
 **Branch**: claude/testing-mi03v7key41952v6-017cLuQLwF1GmcNu7ctUDtMa

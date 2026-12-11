@@ -1,5 +1,7 @@
 # Testing & Compliance Report
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Report Date**: June 5, 2025  
 **Library Version**: 2.0.0-SNAPSHOT  
 **Test Suite Status**: ✅ ALL TESTS PASSING

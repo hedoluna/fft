@@ -2,9 +2,9 @@
 
 ## Quick Start
 
-**1. Run the demo:**
+**1. Run the demo from the repository root.**
 ```bash
-mvn exec:java -Dexec.mainClass="com.fft.demo.RealTimeSongRecognitionDemo"
+mvn test-compile exec:java -Dexec.mainClass="com.fft.demo.RealTimeSongRecognitionDemo"
 ```
 
 **2. Whistle or hum a melody** into your microphone
@@ -44,60 +44,9 @@ Top matches:
   2. Mary Had a Little Lamb - 52% [==========          ]
 ```
 
-## Supported Songs
+## Supported songs
 
-The demo recognizes **47+ famous melodies** from multiple decades and genres!
-
-> 💡 **Want to add more songs?** See `SONG_DATABASE_GUIDE.md` for instructions on expanding the database with your favorite melodies.
-
-### International Classics
-- ⭐ Twinkle, Twinkle, Little Star
-- 🎂 Happy Birthday
-- 🎵 Ode to Joy (Beethoven)
-- 🙏 Amazing Grace
-- 🎄 Silent Night
-- 🔔 Jingle Bells
-- 🌉 London Bridge
-- 🚣 Row, Row, Row Your Boat
-- 🇫🇷 Frère Jacques
-- 🐑 Mary Had a Little Lamb
-
-### Italian Favorites 🇮🇹
-- 🎗️ Bella Ciao (resistenza italiana)
-- ☀️ O Sole Mio (canzone napoletana)
-- 🚡 Funiculì Funiculà (canzone napoletana)
-- 🎭 Va' Pensiero (Nabucco - Verdi)
-- 🎪 La Donna è Mobile (Rigoletto - Verdi)
-- ✈️ Volare (Nel blu dipinto di blu - Domenico Modugno)
-- ⛵ Santa Lucia (canzone napoletana)
-
-### Modern Hits & Classics (30+ songs from JSON database) 🎸
-**70s-80s:**
-- Bohemian Rhapsody - Queen
-- Stairway to Heaven - Led Zeppelin
-- Hotel California - Eagles
-- Billie Jean - Michael Jackson
-- Sweet Child O' Mine - Guns N' Roses
-- Every Breath You Take - The Police
-- Purple Rain - Prince
-- ...and more!
-
-**90s-2000s:**
-- Smells Like Teen Spirit - Nirvana
-- Wonderwall - Oasis
-- My Heart Will Go On - Celine Dion
-- Wannabe - Spice Girls
-- ...and more!
-
-**2010s-2020s:**
-- Shape of You - Ed Sheeran
-- Uptown Funk - Mark Ronson
-- Blinding Lights - The Weeknd
-- Rolling in the Deep - Adele
-- Despacito - Luis Fonsi
-- ...and more!
-
-> 📄 Full list available in `SONG_DATABASE_GUIDE.md`
+The live demo loads the [song database resource](../../src/main/resources/songs/songs.json) and also includes built-in melodies. To expand the catalog, follow the [song database guide](SONG_DATABASE_GUIDE.md).
 
 ## Tips for Best Results
 
@@ -111,15 +60,9 @@ The demo recognizes **47+ famous melodies** from multiple decades and genres!
 - Reduce background noise
 - Adjust microphone sensitivity if needed
 
-### 3. **What to Sing**
-- **Start from the beginning** of the melody for best accuracy
-- Sing at least **5-7 notes** before expecting recognition
-- The more notes you sing, the higher the confidence
+### 3. What to sing
 
-### 4. **Accuracy Expectations**
-- **After 3 notes**: Initial detection (often multiple candidates)
-- **After 5-7 notes**: Usually identifies the correct song (70-80% confidence)
-- **After 10+ notes**: High confidence (85-95%)
+Start with a recognizable phrase from a song in the catalogue. The first matching pass can run at four detected notes. Subsequent passes run at every second detected note when the contour changes. Continue the phrase if several candidates share its opening.
 
 ## How It Works
 
@@ -132,7 +75,7 @@ Microphone → Audio Samples → FFT Analysis → Pitch Detection → Note Detec
 ### Algorithm Details
 
 1. **Audio Capture**: 44.1 kHz, 16-bit mono audio from microphone
-2. **Pitch Detection**: Spectral FFT method (0.92% error rate)
+2. **Pitch Detection**: Hybrid detector with spectral estimation and a YIN cross-check
 3. **Note Tracking**: Detects pitch changes with median filtering
 4. **Parsons Code**: Converts pitch sequence to U/D/R (Up/Down/Repeat)
 5. **Matching**: Compares against database using fuzzy matching
@@ -142,9 +85,7 @@ Microphone → Audio Samples → FFT Analysis → Pitch Detection → Note Detec
 
 ```
 Twinkle, Twinkle, Little Star:
-C C G G A A G  →  *RRUURRDR
-^ Same pitch (R)
-  ^ Pitch goes up (U)
+C C G G A A G  →  *RURURD
 ```
 
 ## Troubleshooting
@@ -155,7 +96,7 @@ C C G G A A G  →  *RRUURRDR
 - Try a different audio input device
 
 ### "No matches found yet"
-- Sing more notes (need at least 3-5 for initial matching)
+- Sing more notes (the first matching pass can run at four detected notes)
 - Sing more clearly with distinct pitches
 - Try a song from the supported list
 
@@ -170,37 +111,11 @@ C C G G A A G  →  *RRUURRDR
 - The more notes you provide, the more accurate the match
 - Check if you're singing the correct starting note
 
-## Technical Specifications
+## Technical specifications
 
-- **Sample Rate**: 44.1 kHz
-- **FFT Size**: 4096 points
-- **Frequency Range**: 80 Hz - 2000 Hz
-- **Pitch Accuracy**: 0.92% error (spectral method)
-- **Processing Latency**: ~100ms
-- **Recognition Speed**: Real-time (updates every 2 notes)
-- **Database Size**: 10+ songs with variations
-- **Match Accuracy**: 60-80% with partial melodies, 90%+ with complete melodies
+The demo requests 44.1 kHz, signed 16-bit mono PCM. A 4096-sample window spans about 93 ms. Pitch limits are 75–2500 Hz in the shared settings. End-to-end recognition also depends on how quickly the note tracker emits stable notes.
 
-## Advanced Features
-
-### Progressive Matching
-The system updates its guess as you sing:
-- **After 3 notes**: Initial candidates
-- **After 5 notes**: Refined list
-- **After 7+ notes**: High confidence match
-
-### Fuzzy Matching
-- Tolerates slight pitch variations (±3%)
-- Handles tempo differences
-- Works with partial melodies
-- Recognizes melody fragments anywhere in the song
-
-### Confidence Scoring
-- **90-100%**: Exact match
-- **70-90%**: Very likely match
-- **50-70%**: Possible match
-- **30-50%**: Low confidence
-- **<30%**: Not displayed
+An exact catalogue contour scores 100%. Prefixes, variations, substrings and fuzzy matches use separate scoring rules. The display suppresses scores below 30%. Treat these scores as ranking signals for the detected contour. [Live demo source](../../src/main/java/com/fft/demo/RealTimeSongRecognitionDemo.java) · [Pitch test results](../testing/PITCH_DETECTION_ANALYSIS.md)
 
 ## Exit
 

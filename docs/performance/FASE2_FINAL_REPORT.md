@@ -1,5 +1,7 @@
 # FASE 2 Final Report - FFT Optimization Project
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Date**: October 6, 2025
 **Status**: Partially Complete - FFT8 Success, FFT16+ Deferred
 

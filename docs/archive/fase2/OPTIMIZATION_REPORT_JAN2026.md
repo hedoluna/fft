@@ -1,4 +1,6 @@
 # FFT Performance Optimization Report
+
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
 **Milestone**: 1.1 - Conservative Refinement
 **Branch**: `performance-polish`
 **Date**: 2025-12-26

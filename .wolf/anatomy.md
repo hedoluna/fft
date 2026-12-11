@@ -105,6 +105,10 @@
 
 ## docs/performance/
 
+- `docs/performance/data/2026-12-10-fft-validation/README.md` — Verified archive of FFT benchmarks, numerical checks, Maven logs and source URLs
+
+- `docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md` — FFT correctness, JMH methodology and timings by transform size
+
 - `BASELINE_MEASUREMENT_JAN2026.md` — Baseline Performance Measurement - January 7, 2026 (~1372 tok)
 - `CONSENSUS_ANALYSIS.md` — FFT Optimization - Multi-Agent Consensus Analysis (~2825 tok)
 - `FASE_2_LESSONS_LEARNED.md` — FASE 2 Optimization - Lessons Learned (~1950 tok)

@@ -1,5 +1,7 @@
 # Phase 3: Butterfly Operations Optimization - Final Report
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Date**: January 7, 2026
 **Status**: ❌ OPTIMIZATION REJECTED (performance regression in actual FFT context)
 **Key Learning**: Isolated micro-benchmarks don't guarantee real-world improvements

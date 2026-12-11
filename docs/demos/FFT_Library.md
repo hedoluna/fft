@@ -1,5 +1,7 @@
 # FFT Library Documentation (HISTORICAL)
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 > ⚠️ **HISTORICAL / OUTDATED** — This document describes an earlier architecture
 > with many size-specific implementations (e.g. `FFTOptimized32`, `FFTOptimized64`,
 > "14 implementations") that no longer exist. The current codebase ships only

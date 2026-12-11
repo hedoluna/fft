@@ -1,5 +1,7 @@
 # FASE 2 Optimization - Lessons Learned
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Date**: October 6, 2025
 **Status**: Twiddle Cache Optimization Complete, Manual Unrolling Challenging
 
@@ -249,8 +251,8 @@ We achieved 30-50% speedup across ALL sizes with a simple, correct, maintainable
 ## 📚 References
 
 - [PROFILING_RESULTS.md](PROFILING_RESULTS.md) - Bottleneck analysis showing twiddle dominance
-- [PERFORMANCE_MEASUREMENT_CRISIS.md](PERFORMANCE_MEASUREMENT_CRISIS.md) - FFT8 verification
-- [TwiddleFactorCache.java](src/main/java/com/fft/core/TwiddleFactorCache.java) - The winning optimization
+- [PERFORMANCE_MEASUREMENT_CRISIS.md](../archive/fase2/PERFORMANCE_MEASUREMENT_CRISIS.md) - FFT8 verification
+- [TwiddleFactorCache.java](../../src/main/java/com/fft/core/TwiddleFactorCache.java) - The winning optimization
 
 ---
 

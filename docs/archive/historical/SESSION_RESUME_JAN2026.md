@@ -1,5 +1,7 @@
 # Session Resume - 27 Dicembre 2025
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 ## 🎯 Stato Attuale del Lavoro
 
 **Branch**: `performance-polish`

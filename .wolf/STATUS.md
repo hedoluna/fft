@@ -1,26 +1,11 @@
-# STATUS — fft
+# Status — fft
 
-> Single source of truth for resuming work. Read this FIRST when starting a session.
-> Last updated: 2026-09-01 (bootstrap OpenWolf/RTK)
+Maintenance state as of December 11, 2026. Start with the [documentation index](../DOCUMENTATION_INDEX.md) for user and contributor guides.
 
----
+- Java 17 FFT library built with Maven. CI tests on Java 17 and 21.
+- The factory selects dedicated implementations for powers of two from 8 through 65536.
+- Benchmark data, logs, the numerical audit source and SHA-256 checksums are in the [December evidence archive](../docs/performance/data/2026-12-10-fft-validation/README.md).
 
-## ✅ Concluso
+The December 11 Windows and Java 17 verification recorded 754 unit tests passed, one skipped, eight integration tests passed and all coverage gates met. The [large FFT memory profile](../docs/performance/data/2026-12-10-large-fft-memory/README.md) includes the four-worker follow-up with longer warmup.
 
-- Bootstrap iniziale OpenWolf/RTK completato.
-
-## 🚀 Next phase
-
-- Definire obiettivi tecnici correnti e piano operativo del repository.
-
-## 📁 Active architecture
-
-- Da compilare nel prossimo ciclo di lavoro con stack, struttura e comandi reali.
-
-## ⚠️ Bloccati
-
-- Nessuno al momento.
-
-## 🔧 Useful commands
-
-- Aggiungere qui i comandi canonici del progetto (build/test/lint/release).
+From the repository root, run `mvn verify` for tests and coverage or `mvn javadoc:javadoc` for the API reference. See the [JMH guide](../docs/testing/JMH_BENCHMARKING_GUIDE.md) for benchmarks.

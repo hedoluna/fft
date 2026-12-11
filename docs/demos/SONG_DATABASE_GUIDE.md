@@ -57,17 +57,13 @@ Result: *RUDUD
 
 ### Step 2: Create Variations
 
-Variations help with progressive matching (as user sings):
+Add alternative contours and prefixes to the `variations` array of the song entry. Here is an example of those fields.
 
 ```json
-"parsonsCode": "*RRUURRDRRDDRR",
-"variations": [
-  "*RRUUR",        // First 5 notes
-  "*RUURRDRR",     // Middle section
-  "*RRUURRDR",     // Almost complete
-  "*RRUURRD",      // Alternative ending
-  "*RUURRDRRD"     // Another fragment
-]
+{
+  "parsonsCode": "*RUDUD",
+  "variations": ["*RUD", "*UDUD", "*RUDU"]
+}
 ```
 
 **Tips for variations:**
@@ -78,16 +74,18 @@ Variations help with progressive matching (as user sings):
 
 ### Step 3: Add Metadata
 
+The recognizer uses the title and artist as the display key and the contours for matching. Year, genre, country and tags provide catalogue metadata.
+
 ```json
 {
   "title": "Shape of You",
   "artist": "Ed Sheeran",
   "year": 2017,
-  "genre": "Pop",           // Rock, Pop, Jazz, Classical, etc.
-  "country": "UK",          // ISO country code
+  "genre": "Pop",
+  "country": "UK",
   "parsonsCode": "*RRDRDRDURU",
   "variations": ["*RRDR", "*RDRDRD", "*RDRDR", "*RDRDRU", "*DRDURU"],
-  "tags": ["pop", "2010s", "dance"]  // Searchable tags
+  "tags": ["pop", "2010s", "dance"]
 }
 ```
 
@@ -107,78 +105,14 @@ mvn test -Dtest=JSONDatabaseLoaderTest
 
 ### Option 2: Live Recognition
 ```bash
-mvn exec:java -Dexec.mainClass="com.fft.demo.RealTimeSongRecognitionDemo"
+mvn test-compile exec:java -Dexec.mainClass=com.fft.demo.RealTimeSongRecognitionDemo
 ```
 
 Then whistle/hum your song!
 
-## Current Database Stats
+## Browse the catalog
 
-- **Total Songs**: 47+ (17 embedded + 30+ JSON)
-- **Decades Covered**: 1970s - 2020s
-- **Genres**: Rock, Pop, Disco, Funk, Metal, Grunge, Reggaeton, Synth-pop
-- **Countries**: US, UK, Italy, Sweden, Canada, Puerto Rico, Ireland
-
-## JSON Database (30+ songs)
-
-### By Decade
-
-**1970s (6 songs)**
-- Bohemian Rhapsody - Queen
-- Imagine - John Lennon
-- Stairway to Heaven - Led Zeppelin
-- Hotel California - Eagles
-- Stayin' Alive - Bee Gees
-- Dancing Queen - ABBA
-
-**1980s (8 songs)**
-- Sweet Child O' Mine - Guns N' Roses
-- Billie Jean - Michael Jackson
-- Thriller - Michael Jackson
-- Like a Prayer - Madonna
-- Every Breath You Take - The Police
-- Livin' on a Prayer - Bon Jovi
-- Don't Stop Believin' - Journey
-- Purple Rain - Prince
-
-**1990s (6 songs)**
-- Smells Like Teen Spirit - Nirvana
-- Wonderwall - Oasis
-- Enter Sandman - Metallica
-- Wannabe - Spice Girls
-- I Will Always Love You - Whitney Houston
-- My Heart Will Go On - Celine Dion
-
-**2010s-2020s (6 songs)**
-- Shape of You - Ed Sheeran
-- Despacito - Luis Fonsi
-- Uptown Funk - Mark Ronson ft. Bruno Mars
-- Radioactive - Imagine Dragons
-- Rolling in the Deep - Adele
-- Blinding Lights - The Weeknd
-
-## Embedded Database (17 songs)
-
-### International Classics (10 songs)
-- Twinkle, Twinkle, Little Star
-- Happy Birthday
-- Ode to Joy (Beethoven)
-- Amazing Grace
-- Silent Night
-- Jingle Bells
-- London Bridge
-- Row, Row, Row Your Boat
-- Frère Jacques
-- Mary Had a Little Lamb
-
-### Italian Favorites (7 songs) 🇮🇹
-- Bella Ciao (resistenza italiana)
-- O Sole Mio (canzone napoletana)
-- Funiculì Funiculà (canzone napoletana)
-- Va' Pensiero (Nabucco - Verdi)
-- La Donna è Mobile (Rigoletto - Verdi)
-- Volare (Domenico Modugno)
-- Santa Lucia (canzone napoletana)
+The [JSON resource](../../src/main/resources/songs/songs.json) lists the packaged songs. The [live demo source](../../src/main/java/com/fft/demo/RealTimeSongRecognitionDemo.java) defines the embedded melodies and loading behavior.
 
 ## Advanced Features
 
@@ -199,10 +133,7 @@ INFO: Using embedded song database
 
 ### Database Priority
 
-For duplicate songs:
-- **JSON version** takes priority
-- Embedded version used only if not in JSON
-- Example: If you add "Happy Birthday" to JSON, it overrides the embedded version
+Entries loaded from JSON use the key `title + " - " + artist`. A JSON entry takes precedence when its complete key equals an embedded key. Two JSON entries with the same complete key use the last entry in the array.
 
 ## Tools & Resources
 
@@ -250,16 +181,9 @@ mvn clean compile
 ls target/classes/songs/songs.json
 ```
 
-### Duplicate Keys
-```json
-// BAD: Same title causes overwrite
-{"title": "Imagine", "artist": "John Lennon"}
-{"title": "Imagine", "artist": "Ariana Grande"}
+### Duplicate keys
 
-// GOOD: Append artist to title
-{"title": "Imagine - John Lennon", ...}
-{"title": "Imagine - Ariana Grande", ...}
-```
+Two artists can have songs with the same title because the artist is part of the key. Use separate `title` and `artist` fields. [Database priority](#database-priority)
 
 ## Contributing
 

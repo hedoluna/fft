@@ -1,5 +1,7 @@
 # FFTBase Profiling Results
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Purpose**: Identify performance bottlenecks in FFTBase reference implementation
 **Created**: October 6, 2025 (P1 Implementation)
 **Status**: ⏳ BENCHMARKS PENDING - Run required

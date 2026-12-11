@@ -1,5 +1,7 @@
 # FFT Library Repository Cleanup Summary
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 ## Overview
 Successfully completed a comprehensive cleanup of the FFT library repository, eliminating duplicates, consolidating structure, and modernizing documentation while preserving all functionality and maintaining backward compatibility.
 

@@ -1,5 +1,7 @@
 # Quality Improvement Summary
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Date**: January 25, 2026
 **Repository**: FFT Library (D:\repos\fft)
 

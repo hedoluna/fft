@@ -1,5 +1,7 @@
 # Performance Measurement Crisis - Investigation Report
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Date**: October 6, 2025
 **Status**: 🚨 CRITICAL ISSUE IDENTIFIED
 
@@ -231,10 +233,10 @@ Performance measurement crisis resolved when:
 
 ## 🔗 Related Documents
 
-- [CONSENSUS_ANALYSIS.md](CONSENSUS_ANALYSIS.md) - Identified measurement instability
-- [PROFILING_RESULTS.md](PROFILING_RESULTS.md) - Bottleneck analysis (separate issue)
+- [CONSENSUS_ANALYSIS.md](../../performance/CONSENSUS_ANALYSIS.md) - Identified measurement instability
+- [PROFILING_RESULTS.md](../../performance/PROFILING_RESULTS.md) - Bottleneck analysis (separate issue)
 - [OPTIMIZATION_LESSONS_LEARNED.md](OPTIMIZATION_LESSONS_LEARNED.md) - Performance claims source
-- [FFTPerformanceBenchmarkTest.java](src/test/java/com/fft/optimized/FFTPerformanceBenchmarkTest.java) - Current broken benchmark
+- [FFTPerformanceBenchmarkTest.java](../../../src/test/java/com/fft/optimized/FFTPerformanceBenchmarkTest.java) - Current broken benchmark
 
 ---
 

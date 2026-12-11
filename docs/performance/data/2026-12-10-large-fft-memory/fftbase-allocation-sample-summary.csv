@@ -1,0 +1,5 @@
+class,twiddle_cache_frame,samples,sampled_weight_bytes
+[B,none,1,523568
+[D,none,371,969855600
+java/lang/Integer,getCos,170,336833424
+java/lang/Integer,getSin,167,361016288

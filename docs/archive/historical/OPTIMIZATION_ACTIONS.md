@@ -1,5 +1,7 @@
 # Actionable Optimization Activities
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 This document lists concrete tasks to enhance the performance of the optimized FFT implementations.
 
 ## Context

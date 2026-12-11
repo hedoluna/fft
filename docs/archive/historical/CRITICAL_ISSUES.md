@@ -1,5 +1,7 @@
 # Critical Issues Report - FFT Library
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Generated**: June 2, 2025  
 **Status**: ✅ **MAJOR ISSUES RESOLVED - LIBRARY FUNCTIONAL!**
 

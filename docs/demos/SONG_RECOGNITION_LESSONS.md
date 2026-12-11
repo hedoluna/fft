@@ -1,5 +1,7 @@
 # Lessons Learned: Song Recognition System
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Date**: December 26, 2025
 **Context**: Development of real-time song recognition with expandable database
 **Contributors**: Claude Sonnet 4.5 + User
@@ -629,4 +631,3 @@ The song recognition system evolution demonstrates that **incremental, test-driv
 **Last Updated**: 2025-12-26
 **Author**: Claude Sonnet 4.5 (with User collaboration)
 **Status**: ✅ Complete
-

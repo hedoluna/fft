@@ -1,5 +1,7 @@
 # FFT Library Cleanup Plan
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 ## Overview
 This document outlines the comprehensive cleanup of the FFT library repository to eliminate duplicates, consolidate structure, and improve maintainability.
 

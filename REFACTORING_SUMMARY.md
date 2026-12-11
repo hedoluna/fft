@@ -1,5 +1,7 @@
 # FFT Library Refactoring Summary
 
+> Historical record of the initial refactoring. See the [documentation index](DOCUMENTATION_INDEX.md) for current behavior and results.
+
 > **Start here:** [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) is the master navigation for all documentation.
 
 ## Overview

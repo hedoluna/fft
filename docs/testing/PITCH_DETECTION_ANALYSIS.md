@@ -5,22 +5,32 @@
 **Test Suite:** `PitchDetectionAccuracyTest.java`
 **Objective:** Evaluate accuracy and performance of pitch detection with base vs optimized FFT implementations
 
-> **📌 Canonical source.** This document is the single source of truth for
-> pitch-detection accuracy figures. README, CLAUDE.md, and USER_GUIDE link here
-> instead of repeating the exact numbers, so there is only one place to update
-> when behaviour changes. Canonical figures:
->
-> | Metric | Value |
-> |--------|-------|
-> | Spectral method (primary) mean error, pure tones | **0.92%** |
-> | YIN (harmonic sieve + textbook CMND, Dec 2026) mean error, pure tones | **0.9%** |
-> | YIN before the fix (subharmonic locking) | 40.6% |
-> | Noise robustness | Spectral robust to ≤5 dB SNR; YIN degrades below ~10 dB |
-> | FFT for size 4096 | `FFTBase` + universal caches (no `FFTOptimized4096`, as of v2.1) |
+## December 2026 verification
 
----
+The December 10 run of `PitchDetectionAccuracyTest` measured mean absolute percentage error on its synthetic pure tones. The two spectral paths used `FFTBase` and the factory-selected `FFTOptimized4096`, respectively.
 
-## Status: RESOLVED ✅
+| Method | Mean error |
+|---|---:|
+| Spectral with FFTBase | 0.922% |
+| Spectral with FFTOptimized4096 | 0.922% |
+| YIN with CMND and the harmonic sieve | 0.892% |
+
+These measurements use generated tones and the test suite's sample rate and window length. The noise observations below describe the test cases at the stated SNR levels. [Accuracy tests](../../src/test/java/com/fft/analysis/PitchDetectionAccuracyTest.java) · [Per-size FFT validation](../performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md)
+
+## Independent analysis of successive windows
+
+The hybrid detector analyzes each window with the supplied sample rate. The former cache sampled 32 positions to identify a window. A regression test constructs two windows at 440 Hz and 660 Hz with identical samples at those positions and verifies that both retain their own pitch in either call order. [Hybrid pitch tests](../../src/test/java/com/fft/utils/PitchDetectionUtilsTest.java)
+
+A local timing probe on Windows with Java 17 used synthetic 4096-sample windows at 44.1 kHz. Each case warmed up for 512 calls and then measured five batches of 256 calls in a separate JVM. The table shows the median batch time per call.
+
+| Input sequence | With the former cache | Independent analysis |
+|---|---:|---:|
+| One identical window repeated | 0.00046 ms | 1.728 ms |
+| Rotate through 64 distinct windows | 1.742 ms | 1.716 ms |
+
+The repeated-input case previously reused a cached result. Distinct windows already required full analysis. The difference in the distinct-window case falls within the observed timing range. These are exploratory timings, separate from the archived FFT JMH benchmarks.
+
+## May 2026 verification and prior findings
 
 The October 2025 investigation (preserved below) found that the YIN algorithm
 suffered a **40.6% mean error** on pure tones because its autocorrelation
@@ -47,15 +57,7 @@ keeps the **spectral method as primary** because it remains markedly more
 cross-check/validation pass. All the action items from the original
 investigation have been implemented (see §7).
 
-> **FFT-selection correction:** As of v2.1 there is no `FFTOptimized4096` —
-> only `FFTOptimized8` and `FFTOptimized16` exist, and every other size
-> (including the 4096-point transform used here) falls back to `FFTBase`
-> enriched with the universal `TwiddleFactorCache` / `BitReversalCache`. (If the
-> factory gains more size-specific implementations later, re-check this.) The
-> "FFTBase vs FFTOptimized" columns in this document therefore exercise the
-> *same* implementation for size 4096, which is why their results are
-> byte-for-byte identical. The earlier "FFTOptimized4096 / 1.18x speedup" claims
-> were inaccurate and have been removed.
+> The May 2026 measurements used a revision where both test paths selected `FFTBase` at N=4096. The current factory selects `FFTOptimized4096`. See the [December FFT results](../performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md) for the comparison of the two kernels.
 
 ---
 
@@ -64,7 +66,7 @@ investigation have been implemented (see §7).
 **FINDINGS (current, post-fix):**
 1. ✅ **YIN subharmonic defect is fixed** — harmonic sieve plus the textbook-CMND correction (running mean from τ=1) bring mean error from 40.6% down to **0.9%** on pure tones.
 2. ✅ **Spectral method (FFT-based) remains the primary detector** — 0.92% mean error and superior noise robustness.
-3. ✅ **FFT implementation does NOT affect accuracy** — for size 4096 both code paths resolve to `FFTBase` and produce identical results.
+3. The May run compared two paths that both resolved to `FFTBase` at N=4096.
 4. ✅ **Spectral method is faster than YIN** — FFT spectral analysis is O(N log N) vs YIN's O(N²) difference function.
 5. ✅ **Recommended fixes are implemented** — demo and `detectPitchHybrid` use spectral as primary with YIN validation.
 
@@ -142,7 +144,7 @@ measurement.
 **Findings:**
 - YIN now handles harmonic-rich signals correctly (≤0.8% error); the previous 50–75% subharmonic errors are gone.
 - Spectral method continues to handle harmonics well (0.3–1.9% error).
-- Both FFT code paths produce **identical results** for size 4096 (same underlying `FFTBase`).
+- Both FFT code paths produce **identical results** in the May run at N=4096 (same underlying `FFTBase`).
 
 ---
 
@@ -166,25 +168,7 @@ measurement.
 
 ## 5. FFT Implementation Comparison
 
-### Accuracy Impact: NONE
-
-For the 4096-point transform, the factory has **no size-specific optimized
-implementation** and returns `FFTBase`. Both the "FFTBase" and "optimized" code
-paths in the test therefore run the same algorithm and yield identical results.
-
-| Metric | FFTBase | "Optimized" path | Difference |
-|--------|---------|------------------|------------|
-| Mean Error | 0.922% | 0.922% | **0.000%** |
-| Max Error | 2.883% | 2.883% | **0.000%** |
-| Min Error | 0.110% | 0.110% | **0.000%** |
-
-### Performance Impact
-
-There is no dedicated `FFTOptimized4096`; size-specific unrolling exists only for
-sizes 8 and 16 (`FFTOptimized8`, `FFTOptimized16`). For size 4096 the speedups
-come from the **universal caches** (`TwiddleFactorCache`, `BitReversalCache`)
-that `FFTBase` already uses, not from a separate optimized class. Any
-"FFTBase vs optimized" timing difference observed for 4096 is measurement noise.
+The May 2026 accuracy figures compare two pitch-detection paths that both used `FFTBase` at N=4096. The current default factory selects `FFTOptimized4096`. The December FFT audit compared both implementations with an independent reference and benchmarked their transform times. [December FFT results](../performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md)
 
 ---
 
@@ -265,8 +249,7 @@ source rather than only working around it at the caller.
    and clearly superior noise robustness (YIN still fails at ≤5 dB SNR).
 
 3. **FFT implementation choice affects performance, not accuracy** — and for
-   size 4096 there is no dedicated optimized class, so both code paths are
-   `FFTBase` and yield identical numbers.
+   size 4096 the May measurements exercised `FFTBase` on both paths.
 
 ### Action Items — all complete
 
@@ -287,7 +270,7 @@ as primary.
 
 ## 9. Test Reproducibility
 
-All results can be reproduced by running:
+Re-run the current accuracy scenarios with the command below. The historical results reflect the code used at the time.
 
 ```bash
 mvn test -Dtest=PitchDetectionAccuracyTest

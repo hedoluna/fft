@@ -1,5 +1,7 @@
 # FFT Optimization - Multi-Agent Consensus Analysis
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Date**: October 6, 2025
 **Analysis Method**: 4 parallel independent agent reviews + synthesis
 

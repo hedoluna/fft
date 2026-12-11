@@ -579,6 +579,40 @@
    ],
    "occurrences": 1,
    "last_seen": "2026-12-10"
+  },
+  {
+   "id": "bug-034",
+   "timestamp": "2026-12-10T15:58:04Z",
+   "error_message": "Two consecutive windows at 440 Hz and 660 Hz with identical sparse samples could report the first window's frequency for both.",
+   "file": "src/main/java/com/fft/utils/PitchDetectionUtils.java",
+   "root_cause": "The shared hybrid pitch cache used a sampled, quantized fingerprint as proof that the complete input window matched.",
+   "fix": "Analyze each window independently. Keep the spectral estimate, YIN cross-check and early exit for unvoiced input. Added a 440/660 Hz regression in both call orders.",
+   "tags": [
+    "pitch",
+    "correctness",
+    "cache"
+   ],
+   "related_bugs": [
+    "bug-029"
+   ],
+   "occurrences": 1,
+   "last_seen": "2026-12-10"
+  },
+  {
+   "id": "bug-035",
+   "timestamp": "2026-12-10T15:58:04Z",
+   "error_message": "The FFT test helper could report success without a final capture or when a captured component was NaN.",
+   "file": "src/test/java/com/fft/validation/FFTValidationFramework.java",
+   "root_cause": "The no-capture branch returned success and the greater-than tolerance test did not reject unordered NaN values.",
+   "fix": "Require a final capture and check max error against a finite nonnegative tolerance. Add tests for missing captures, non-finite output and invalid tolerances.",
+   "tags": [
+    "fft",
+    "validation",
+    "correctness"
+   ],
+   "related_bugs": [],
+   "occurrences": 1,
+   "last_seen": "2026-12-10"
   }
  ]
 }

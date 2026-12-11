@@ -1,16 +1,17 @@
 # FFT Demo Documentation
 
-This document provides comprehensive documentation for all demonstration classes in the `com.fft.demo` package, showcasing the FFT library's capabilities in real-world audio processing applications.
+The demo package contains live and simulated pitch detection, chord recognition, song recognition and examples of the FFT API.
 
-## Overview
+| Entry point | Input and purpose |
+|---|---|
+| `PitchDetectionDemo` | Microphone input for live pitch tracking |
+| `SimulatedPitchDetectionDemo` | Generated signals for pitch detection |
+| `SongRecognitionDemo` | Simulated melody recognition |
+| `RealTimeSongRecognitionDemo` | [Recognize a song from microphone input](HOWTO_SONG_RECOGNITION.md) |
+| `ChordRecognitionDemo` | Analyze generated chords and chord progressions |
+| `RefactoringDemo` | Explore the FFT factory and result API |
 
-The demo package contains five main demonstration classes that showcase different aspects of the FFT library:
-
-1. **PitchDetectionDemo** - Real-time pitch detection from microphone input
-2. **SimulatedPitchDetectionDemo** - Controlled pitch detection using generated signals
-3. **SongRecognitionDemo** - Advanced melody recognition using Parsons code
-4. **ParsonsCodeUtils** - Utility class for melody pattern analysis
-5. **RefactoringDemo** - Demonstration of the refactored API and architecture
+`ParsonsCodeUtils` converts note sequences into a melodic contour for the recognition demos.
 
 ## Demo Classes
 
@@ -28,12 +29,12 @@ The demo package contains five main demonstration classes that showcase differen
 **Technical Specifications**:
 - Sample Rate: 44,100 Hz
 - FFT Size: 4096 samples (good balance of resolution and performance)
-- Frequency Range: 80 Hz - 2000 Hz (musical range)
+- The detectors use frequency limits from `AudioAlgorithmConstants`.
 - Overlap: 50% for better temporal resolution
 
 **Usage**:
 ```bash
-mvn exec:java -Dexec.mainClass="com.fft.demo.PitchDetectionDemo"
+mvn test-compile exec:java -Dexec.mainClass="com.fft.demo.PitchDetectionDemo"
 ```
 
 **Algorithm Overview**:
@@ -72,7 +73,7 @@ Parsons Code: *URURDR
 
 **Usage**:
 ```bash
-mvn exec:java -Dexec.mainClass="com.fft.demo.SimulatedPitchDetectionDemo"
+mvn test-compile exec:java -Dexec.mainClass="com.fft.demo.SimulatedPitchDetectionDemo"
 ```
 
 **Expected Output**:
@@ -115,7 +116,7 @@ Parsons Code Accuracy: 100.0%
 
 **Usage**:
 ```bash
-mvn exec:java -Dexec.mainClass="com.fft.demo.SongRecognitionDemo"
+mvn test-compile exec:java -Dexec.mainClass="com.fft.demo.SongRecognitionDemo"
 ```
 
 **Recognition Strategies**:
@@ -185,7 +186,7 @@ System.out.println(analysis); // Shows up/down/repeat counts and complexity
 
 **Usage**:
 ```bash
-mvn exec:java -Dexec.mainClass="com.fft.demo.RefactoringDemo"
+mvn test-compile exec:java -Dexec.mainClass="com.fft.demo.RefactoringDemo"
 ```
 
 **API Comparison**:
@@ -199,108 +200,18 @@ double magnitude = result.getMagnitudeAt(0);
 double[] phases = result.getPhases();
 ```
 
-## Running All Demos
+## Running the demos
 
-To run all demos sequentially, you can execute them individually:
+Run `mvn test-compile` once from the repository root. Replace the class name below with the entry point you want to run.
 
 ```bash
-# Real-time pitch detection (requires microphone)
-mvn exec:java -Dexec.mainClass="com.fft.demo.PitchDetectionDemo"
-
-# Simulated testing
-mvn exec:java -Dexec.mainClass="com.fft.demo.SimulatedPitchDetectionDemo"
-
-# Song recognition
-mvn exec:java -Dexec.mainClass="com.fft.demo.SongRecognitionDemo"
-
-# Refactoring showcase
-mvn exec:java -Dexec.mainClass="com.fft.demo.RefactoringDemo"
+mvn exec:java -Dexec.mainClass=com.fft.demo.ChordRecognitionDemo
 ```
 
-## Performance Characteristics
+See the measured results separately for the [FFT kernels](../performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md) and [pitch detection](../testing/PITCH_DETECTION_ANALYSIS.md).
 
-### FFT Implementation Performance
+## Technical details
 
-| Size | Implementation | Avg Time (ms) | Notes |
-|------|----------------|---------------|-------|
-| 8    | FFTOptimized8  | 0.001        | Hardcoded tables |
-| 32   | FFTOptimized32 | 0.001        | Hardcoded tables |
-| 64   | FFTOptimized64 | 0.005        | Hardcoded tables, used recursively |
-| 1024 | FFTOptimized1024| 0.132       | Recursively composed |
+Microphone demos use Java Sound. The live song demo uses hybrid pitch detection, tracks stable pitches and converts the detected notes to Parsons code. The simulated demos construct their inputs in Java and can run without an audio input device.
 
-Implementations without specific optimizations recursively compose the hardcoded tables. No external `FFToptimX` classes are required.
-
-### Recognition Performance
-
-- **Average Recognition Time**: ~2.5 ms per melody
-- **Database Size**: 10+ melodies with variations
-- **Recognition Rate**: ~400 recognitions/second
-- **FFT Analysis Time**: ~40% of total recognition time
-
-## Audio Processing Applications
-
-### Pitch Detection Accuracy
-- **Clean Signals**: >99% accuracy for musical notes
-- **Noisy Signals**: >95% accuracy up to 20% noise level
-- **Frequency Range**: 80 Hz - 2000 Hz (covers musical instruments)
-
-### Melody Recognition Capabilities
-- **Exact Matches**: 100% success rate for perfect input
-- **Partial Melodies**: 85% success rate with 3+ notes
-- **Transposed Melodies**: 90% success rate (key-independent)
-- **Noisy Input**: 80% success rate with moderate noise
-
-## Technical Implementation Details
-
-### Signal Processing Pipeline
-1. **Audio Capture**: Java Sound API with configurable formats
-2. **Windowing**: Hamming window to reduce spectral leakage
-3. **FFT Analysis**: Sizes up to 64 (or 128) rely on hardcoded tables. Larger sizes recursively compose these smaller transforms, so no external FFToptimX classes are needed.
-4. **Peak Detection**: Parabolic interpolation for sub-bin accuracy
-5. **Harmonic Analysis**: Fundamental frequency extraction
-6. **Note Recognition**: Equal temperament frequency mapping
-
-### Parsons Code Algorithm
-1. **Frequency Extraction**: FFT-based pitch detection
-2. **Threshold Application**: Configurable frequency or percentage-based
-3. **Direction Calculation**: Up/Down/Repeat classification
-4. **Code Generation**: String-based representation
-5. **Similarity Matching**: Edit distance with optimizations
-
-### Pattern Matching Strategies
-- **Exact Similarity**: Levenshtein distance normalized by length
-- **Partial Matching**: Substring detection and overlap analysis
-- **Variation Tolerance**: Multiple code variations per song
-- **Combined Scoring**: Weighted combination of different strategies
-
-## Error Handling and Edge Cases
-
-### Robust Input Handling
-- **Silent Periods**: Automatic detection and filtering
-- **Noise Immunity**: Configurable magnitude thresholds
-- **Invalid Input**: Graceful degradation and error reporting
-- **Memory Management**: Efficient array handling and reuse
-
-### Frequency Range Limitations
-- **Lower Bound**: 80 Hz (musical instrument range)
-- **Upper Bound**: 2000 Hz (harmonic content focus)
-- **Resolution**: Configurable based on FFT size and sample rate
-
-## Future Enhancements
-
-### Planned Improvements
-1. **Real-time Audio Streaming**: Continuous processing capabilities
-2. **Advanced Harmonic Analysis**: Multiple fundamental extraction
-3. **Machine Learning Integration**: Trained melody recognition models
-4. **Mobile Platform Support**: Android/iOS compatibility
-5. **Extended Database**: Larger melody collection with genres
-
-### Performance Optimizations
-1. **SIMD Instructions**: Vector processing for FFT operations
-2. **GPU Acceleration**: CUDA/OpenCL implementations
-3. **Memory Pool**: Reduced garbage collection overhead
-4. **Parallel Processing**: Multi-threaded recognition pipeline
-
-## Conclusion
-
-The demo package showcases the FFT library's comprehensive audio processing capabilities, from basic pitch detection to advanced song recognition. The combination of optimized FFT implementations, robust signal processing algorithms, and practical applications makes this library suitable for both research and production use in audio analysis applications.
+The default factory chooses the FFT kernel by transform length. For how to interpret bins, window data or choose a size, see the [user guide](../../USER_GUIDE.md). For song matching and catalogue changes, see the [recognition how-to](HOWTO_SONG_RECOGNITION.md) and [database guide](SONG_DATABASE_GUIDE.md).

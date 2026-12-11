@@ -1,5 +1,7 @@
 # FFT Optimization Handoff - April 28, 2026
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 ## Scope
 
 This handoff records the current optimization state before shutdown. The work intentionally focused on the active optimized FFT implementations only:

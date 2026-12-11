@@ -1,5 +1,7 @@
 # Session Reconstruction — December 2026 Work Log
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 > Purpose: reconstruct *what was done in this session, why, in which order,
 > and what was learned*, so a future session can repeat the good decisions and
 > avoid repeating the mistakes. Companion records: `.wolf/buglog.json`

@@ -1,5 +1,7 @@
 # P1 Important Priorities - Implementation Summary
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 **Date**: October 6, 2025
 **Context**: Implementing P1 priorities from CONSENSUS_ANALYSIS.md
 **Status**: ✅ COMPLETED (3/3 tasks)
@@ -407,11 +409,11 @@ From CONSENSUS_ANALYSIS.md:
 
 ## References
 
-- [CONSENSUS_ANALYSIS.md](CONSENSUS_ANALYSIS.md): P1 priorities definition
+- [CONSENSUS_ANALYSIS.md](../performance/CONSENSUS_ANALYSIS.md): P1 priorities definition
 - [P0_IMPLEMENTATION_SUMMARY.md](P0_IMPLEMENTATION_SUMMARY.md): JMH and documentation work
-- [VALIDATION_FRAMEWORK.md](VALIDATION_FRAMEWORK.md): Framework usage guide
-- [PROFILING_RESULTS.md](PROFILING_RESULTS.md): Benchmark template
-- [OPTIMIZATION_LESSONS_LEARNED.md](OPTIMIZATION_LESSONS_LEARNED.md): What to validate
+- [VALIDATION_FRAMEWORK.md](../testing/VALIDATION_FRAMEWORK.md): Framework usage guide
+- [PROFILING_RESULTS.md](../performance/PROFILING_RESULTS.md): Benchmark template
+- [OPTIMIZATION_LESSONS_LEARNED.md](../archive/fase2/OPTIMIZATION_LESSONS_LEARNED.md): What to validate
 
 ---
 

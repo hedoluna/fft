@@ -1,5 +1,7 @@
 # FFT Library Roadmap: Foundation-First Strategy
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **High-performance, open-source Fast Fourier Transform (FFT) library for Java, designed to be the fastest and most reliable pure-Java option with verified benchmarks and comprehensive audio processing capabilities.**
 
 **Date**: 2025-12-26
@@ -654,10 +656,10 @@ Expect to:
 **Living Document**: This roadmap will be updated as the project progresses. See git history for version changes and evolution of strategy.
 
 **Links to Supporting Documents:**
-- [PERFORMANCE_OPTIMIZATION_STATUS.md](../../PERFORMANCE_OPTIMIZATION_STATUS.md) - History of optimization work
-- [docs/testing/JMH_BENCHMARKING_GUIDE.md](../testing/JMH_BENCHMARKING_GUIDE.md) - Detailed benchmarking methodology
-- [USER_GUIDE.md](../../USER_GUIDE.md) - Current user-facing documentation
-- [DOCUMENTATION_INDEX.md](../../DOCUMENTATION_INDEX.md) - Master navigation to all docs
+- [PERFORMANCE_OPTIMIZATION_STATUS.md](../../performance/BASELINE_MEASUREMENT_JAN2026.md) - History of optimization work
+- [docs/testing/JMH_BENCHMARKING_GUIDE.md](../../testing/JMH_BENCHMARKING_GUIDE.md) - Detailed benchmarking methodology
+- [USER_GUIDE.md](../../../USER_GUIDE.md) - Current user-facing documentation
+- [DOCUMENTATION_INDEX.md](../../../DOCUMENTATION_INDEX.md) - Master navigation to all docs
 
 ---
 

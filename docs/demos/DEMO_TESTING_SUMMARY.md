@@ -1,5 +1,7 @@
 # Demo Testing Summary
 
+> Historical record. See the [documentation index](../../DOCUMENTATION_INDEX.md) for maintained guides and current measurements.
+
 ## Overview
 
 This document summarizes the comprehensive testing and documentation work completed for the FFT demo package. All demo classes have been thoroughly analyzed, documented, and tested to ensure robust functionality and code quality.

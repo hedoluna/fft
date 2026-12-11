@@ -1,5 +1,7 @@
 # Documentation Reorganization Plan
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Created**: November 4, 2025
 **Purpose**: Further reorganize documentation for better discoverability and reduced duplication
 

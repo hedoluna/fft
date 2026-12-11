@@ -1,0 +1,15 @@
+url	source_in_repository
+http://unlicense.org/	README.md
+https://codecov.io/gh/hedoluna/fft	README.md
+https://codecov.io/gh/hedoluna/fft/branch/main/graph/badge.svg	README.md
+https://deepwiki.com/badge.svg	README.md
+https://deepwiki.com/hedoluna/fft	README.md
+https://en.wikipedia.org/wiki/Parsons_code	docs/demos/SONG_RECOGNITION_LESSONS.md
+https://github.com/google/gson	docs/demos/SONG_RECOGNITION_LESSONS.md
+https://github.com/hedoluna/fft.git	CONTRIBUTING.md | README.md | git remote origin
+https://github.com/hedoluna/fft/actions/workflows/ci.yml	README.md
+https://github.com/hedoluna/fft/actions/workflows/ci.yml/badge.svg	README.md
+https://img.shields.io/badge/Java-17%2B-orange.svg	README.md
+https://img.shields.io/badge/Maven-2.1.0--SNAPSHOT-green.svg	README.md
+https://img.shields.io/badge/license-Unlicense-blue.svg	README.md
+https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html	README.md

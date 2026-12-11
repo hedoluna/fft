@@ -1,5 +1,7 @@
 # FFT Performance Improvement Plan
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Date:** 2025-08-30  
 **Status:** Analysis Complete, Implementation Pending  
 **Priority:** Correctness-First Optimization Strategy

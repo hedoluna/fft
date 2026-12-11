@@ -1,0 +1,220 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.fft.performance.FFTLargeSizeBenchmark.benchmarkLargeFFT",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Xms2G",
+            "-Xmx2G"
+        ],
+        "jdkVersion" : "17.0.21.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.21.1+2",
+        "warmupIterations" : 2,
+        "warmupTime" : "200 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "200 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "size" : "1"
+        },
+        "primaryMetric" : {
+            "score" : 85.04626132104582,
+            "scoreError" : 118.00870963622397,
+            "scoreConfidence" : [
+                -32.96244831517815,
+                203.0549709572698
+            ],
+            "scorePercentiles" : {
+                "0.0" : 77.94497083347377,
+                "50.0" : 86.59199444225989,
+                "90.0" : 90.60181868740378,
+                "95.0" : 90.60181868740378,
+                "99.0" : 90.60181868740378,
+                "99.9" : 90.60181868740378,
+                "99.99" : 90.60181868740378,
+                "99.999" : 90.60181868740378,
+                "99.9999" : 90.60181868740378,
+                "100.0" : 90.60181868740378
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    90.60181868740378,
+                    86.59199444225989,
+                    77.94497083347377
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.fft.performance.FFTLargeSizeBenchmark.benchmarkLargeFFT",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Xms2G",
+            "-Xmx2G"
+        ],
+        "jdkVersion" : "17.0.21.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.21.1+2",
+        "warmupIterations" : 2,
+        "warmupTime" : "200 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "200 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "size" : "2"
+        },
+        "primaryMetric" : {
+            "score" : 115.62973093150843,
+            "scoreError" : 175.6243050534481,
+            "scoreConfidence" : [
+                -59.994574121939664,
+                291.25403598495654
+            ],
+            "scorePercentiles" : {
+                "0.0" : 104.70879015137088,
+                "50.0" : 119.29563681635253,
+                "90.0" : 122.88476582680187,
+                "95.0" : 122.88476582680187,
+                "99.0" : 122.88476582680187,
+                "99.9" : 122.88476582680187,
+                "99.99" : 122.88476582680187,
+                "99.999" : 122.88476582680187,
+                "99.9999" : 122.88476582680187,
+                "100.0" : 122.88476582680187
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    122.88476582680187,
+                    119.29563681635253,
+                    104.70879015137088
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.fft.performance.FFTLargeSizeBenchmark.benchmarkLargeFFT",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Xms2G",
+            "-Xmx2G"
+        ],
+        "jdkVersion" : "17.0.21.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.21.1+2",
+        "warmupIterations" : 2,
+        "warmupTime" : "200 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "200 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "size" : "4"
+        },
+        "primaryMetric" : {
+            "score" : 177.3867587907317,
+            "scoreError" : 239.9109993202669,
+            "scoreConfidence" : [
+                -62.524240529535206,
+                417.29775811099864
+            ],
+            "scorePercentiles" : {
+                "0.0" : 162.45482259027625,
+                "50.0" : 182.46333840563847,
+                "90.0" : 187.2421153762804,
+                "95.0" : 187.2421153762804,
+                "99.0" : 187.2421153762804,
+                "99.9" : 187.2421153762804,
+                "99.99" : 187.2421153762804,
+                "99.999" : 187.2421153762804,
+                "99.9999" : 187.2421153762804,
+                "100.0" : 187.2421153762804
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    187.2421153762804,
+                    182.46333840563847,
+                    162.45482259027625
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.fft.performance.FFTLargeSizeBenchmark.benchmarkLargeFFT",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot\\bin\\java.exe",
+        "jvmArgs" : [
+            "-Xms2G",
+            "-Xmx2G"
+        ],
+        "jdkVersion" : "17.0.21.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.21.1+2",
+        "warmupIterations" : 2,
+        "warmupTime" : "200 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "200 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "size" : "131072"
+        },
+        "primaryMetric" : {
+            "score" : 1.5606135714285715E7,
+            "scoreError" : 6692366.309863209,
+            "scoreConfidence" : [
+                8913769.404422507,
+                2.2298502024148922E7
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.537115E7,
+                "50.0" : 1.541842142857143E7,
+                "90.0" : 1.6028835714285715E7,
+                "95.0" : 1.6028835714285715E7,
+                "99.0" : 1.6028835714285715E7,
+                "99.9" : 1.6028835714285715E7,
+                "99.99" : 1.6028835714285715E7,
+                "99.999" : 1.6028835714285715E7,
+                "99.9999" : 1.6028835714285715E7,
+                "100.0" : 1.6028835714285715E7
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.541842142857143E7,
+                    1.6028835714285715E7,
+                    1.537115E7
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

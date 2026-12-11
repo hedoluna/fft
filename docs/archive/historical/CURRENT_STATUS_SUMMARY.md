@@ -1,5 +1,7 @@
 # Current Status Summary
 
+> Archived record. The figures, commands and plans describe their original project state. See the [documentation index](../../../DOCUMENTATION_INDEX.md) for current guidance.
+
 **Updated**: June 5, 2025  
 **Build Status**: ✅ Compiles Successfully  
 **Test Status**: ✅ 100% Pass Rate (296/296 tests passing)  
