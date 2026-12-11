@@ -261,15 +261,15 @@ class PitchDetectionUtilsTest {
         }
 
         @Test
-        @DisplayName("Should use cache for repeated signals")
-        void shouldCacheResults() {
+        @DisplayName("Should return consistent results for repeated inputs")
+        void shouldReturnConsistentResults() {
             double[] signal = generatePureTone(440.0, 0.5, 0.8);
 
             // First call
             PitchDetectionUtils.PitchResult result1 =
                 PitchDetectionUtils.detectPitchHybrid(signal, SAMPLE_RATE);
 
-            // Second call with same signal should use cache
+            // Analyze the same samples again
             PitchDetectionUtils.PitchResult result2 =
                 PitchDetectionUtils.detectPitchHybrid(signal, SAMPLE_RATE);
 
@@ -565,30 +565,23 @@ class PitchDetectionUtilsTest {
         }
 
         @Test
-        @DisplayName("Should not return another sample rate's cached pitch")
-        void shouldNotReuseCacheAcrossSampleRates() {
+        @DisplayName("Should compute pitch using the supplied sample rate")
+        void shouldUseSuppliedSampleRate() {
             double[] signal = generatePureTone(440.0, 0.5, 0.8);
             PitchDetectionUtils.PitchResult at441 =
                 PitchDetectionUtils.detectPitchHybrid(signal, 44100.0);
             PitchDetectionUtils.PitchResult at480 =
                 PitchDetectionUtils.detectPitchHybrid(signal, 48000.0);
-            // Same buffer, different rates: results must be computed for each
-            // rate, not served from a rate-blind cache.
+            // The same samples represent different frequencies at different rates.
             org.junit.jupiter.api.Assertions.assertNotEquals(at441.frequency, at480.frequency, 1e-9);
         }
 
         @Test
         @DisplayName("Should reject non-positive or non-finite sample rates with IAE")
         void shouldRejectInvalidSampleRates() {
-            // Distinct signals per rate: the hybrid method returns cached
-            // results by fingerprint before validating the rate, so a shared
-            // signal would short-circuit after the first rate is cached.
-            int i = 0;
+            double[] signal = generatePureTone(433.7, 0.5, 0.8);
+            FFTResult spectrum = FFTUtils.fft(FFTUtils.zeroPadToPowerOfTwo(signal));
             for (double badRate : new double[]{0.0, -44100.0, Double.NaN, Double.POSITIVE_INFINITY}) {
-                // 433.7 Hz base: avoid frequencies other tests use (440 etc.) so the
-                // hybrid fingerprint cache cannot short-circuit with a valid-rate entry.
-                double[] signal = generatePureTone(433.7 + i, 0.5, 0.8);
-                FFTResult spectrum = FFTUtils.fft(FFTUtils.zeroPadToPowerOfTwo(signal));
                 final double rate = badRate;
                 org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
                     () -> PitchDetectionUtils.detectPitchYin(signal, rate),
@@ -599,7 +592,6 @@ class PitchDetectionUtilsTest {
                 org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
                     () -> PitchDetectionUtils.detectPitchHybrid(signal, rate),
                     "hybrid must reject sampleRate " + rate);
-                i++;
             }
         }
 
@@ -619,44 +611,28 @@ class PitchDetectionUtilsTest {
         }
     }
 
-    @Nested
-    @DisplayName("Performance and Caching Tests")
-    class PerformanceTests {
-
-        @Test
-        @DisplayName("Should cache fingerprints for identical signals")
-        void shouldCacheIdenticalSignals() {
-            double[] signal = generatePureTone(440.0, 0.5, 0.8);
-
-            // Warm up the JIT on a different signal so both measurements below
-            // are steady-state (single-shot nanoTime comparisons flake under load).
-            PitchDetectionUtils.detectPitchHybrid(generatePureTone(330.0, 0.5, 0.8), SAMPLE_RATE);
-
-            // Cold call on a new signal: full computation, then cached.
-            long start1 = System.nanoTime();
-            PitchDetectionUtils.detectPitchHybrid(signal, SAMPLE_RATE);
-            long coldNanos = System.nanoTime() - start1;
-
-            // Best of many warm calls (cache hits): must not be slower than cold.
-            long bestWarmNanos = Long.MAX_VALUE;
-            for (int i = 0; i < 20; i++) {
-                long start = System.nanoTime();
-                PitchDetectionUtils.detectPitchHybrid(signal, SAMPLE_RATE);
-                bestWarmNanos = Math.min(bestWarmNanos, System.nanoTime() - start);
+    @Test
+    @DisplayName("Should distinguish successive windows with identical sparse samples")
+    void shouldDistinguishWindowsWithIdenticalSparseSamples() {
+        for (double frequency : new double[]{440.0, 660.0, 440.0}) {
+            double[] signal = FFTUtils.generateSineWave(4096, frequency, SAMPLE_RATE);
+            // The old fingerprint inspected only these 32 positions.
+            for (int i = 0; i < signal.length; i += 128) {
+                signal[i] = 0.0;
             }
 
-            assertThat(bestWarmNanos).isLessThanOrEqualTo(coldNanos);
-        }
+            var result = PitchDetectionUtils.detectPitchHybrid(signal, SAMPLE_RATE);
 
-        @Test
-        @DisplayName("Should not cache very short signals")
-        void shouldNotCacheShortSignals() {
-            double[] shortSignal = new double[10]; // Less than CACHE_FINGERPRINT_SIZE
-
-            // Should still work but won't cache
-            assertThatCode(() ->
-                PitchDetectionUtils.detectPitchHybrid(shortSignal, SAMPLE_RATE)
-            ).doesNotThrowAnyException();
+            assertThat(result.isVoiced).isTrue();
+            assertThat(result.frequency).as("pitch for %.0f Hz input", frequency)
+                    .isBetween(frequency - 5.0, frequency + 5.0);
         }
+    }
+
+    @Test
+    @DisplayName("Should report very short hybrid input as unvoiced")
+    void shouldReportShortInputAsUnvoiced() {
+        assertThat(PitchDetectionUtils.detectPitchHybrid(new double[10], SAMPLE_RATE).isVoiced)
+                .isFalse();
     }
 }

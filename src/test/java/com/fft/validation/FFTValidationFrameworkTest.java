@@ -46,6 +46,48 @@ class FFTValidationFrameworkTest {
     }
 
     @Test
+    @DisplayName("Should fail validation when no output was captured")
+    void testRequiresFinalCapture() {
+        validator.setInput(new double[8], new double[8], true);
+
+        var report = validator.validate();
+
+        assertThat(report.isValid()).isFalse();
+        assertThat(report.getMessage()).contains("No stages captured");
+    }
+
+    @Test
+    @DisplayName("Should fail on non-finite output even when the remaining bins match")
+    void testRejectsNonFiniteOutput() {
+        double[] real = {1, 0, 0, 0, 0, 0, 0, 0};
+        double[] imaginary = new double[8];
+        FFTResult expected = new FFTBase().transform(real, imaginary, true);
+
+        for (double invalid : new double[]{Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY}) {
+            validator.reset();
+            validator.setInput(real, imaginary, true);
+            double[] actual = expected.getRealParts();
+            actual[1] = invalid;
+            validator.captureStage("FINAL", actual, expected.getImaginaryParts());
+
+            var report = validator.validate();
+
+            assertThat(report.isValid()).as("invalid bin: %s", invalid).isFalse();
+            assertThat(report.getMessage()).contains("non-finite");
+        }
+    }
+
+    @Test
+    @DisplayName("Should reject non-finite and negative tolerances")
+    void testRejectsInvalidTolerance() {
+        for (double invalid : new double[]{Double.NaN, Double.POSITIVE_INFINITY, -1.0}) {
+            assertThatThrownBy(() -> new FFTValidationFramework(8, invalid))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("Tolerance");
+        }
+    }
+
+    @Test
     @DisplayName("Should validate correct implementation (FFTBase vs FFTBase)")
     void testValidateCorrectImplementation() {
         // Input data
@@ -120,7 +162,7 @@ class FFTValidationFrameworkTest {
     }
 
     @Test
-    @DisplayName("Should validate multiple stages")
+    @DisplayName("Should compare the final output and retain earlier snapshots")
     void testMultipleStages() {
         // Simulate FFT with multiple stages
         double[] real = {1, 2, 3, 4, 5, 6, 7, 8};

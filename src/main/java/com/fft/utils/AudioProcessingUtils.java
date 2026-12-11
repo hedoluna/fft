@@ -222,11 +222,11 @@ public final class AudioProcessingUtils {
     }
 
     /**
-     * Convert byte array PCM format to normalized audio samples.
-     * Converts byte[] [-128, 127] to double[] [-1.0, 1.0].
+     * Converts signed 8-bit PCM to normalized samples. Each byte is one
+     * sample and is divided by 128.
      *
      * @param bytes Byte array in range [-128, 127]
-     * @return Normalized samples in range [-1.0, 1.0]
+     * @return normalized samples in [-1, 127/128], or an empty array for null input
      */
     public static double[] bytesToSamples(byte[] bytes) {
         if (bytes == null) {
@@ -242,8 +242,8 @@ public final class AudioProcessingUtils {
     }
 
     /**
-     * Convert byte array PCM to samples with destination array.
-     * Avoids allocation when reusing existing array.
+     * Converts signed 8-bit PCM into a preallocated destination. Both arrays
+     * must be non-null and have the same length for any samples to be written.
      *
      * @param bytes Source byte array
      * @param samples Destination sample array (must be same length as bytes)

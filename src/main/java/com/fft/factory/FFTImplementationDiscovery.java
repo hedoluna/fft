@@ -73,6 +73,12 @@ public class FFTImplementationDiscovery {
         private final FFTImplementation annotation;
         private final Supplier<FFT> supplier;
 
+        /**
+         * Creates an entry for an annotated FFT implementation.
+         *
+         * @param implementationClass FFT class with a no-argument constructor
+         * @param annotation registration metadata
+         */
         public DiscoveredImplementation(Class<? extends FFT> implementationClass,
                 FFTImplementation annotation) {
             this.implementationClass = implementationClass;
@@ -80,30 +86,51 @@ public class FFTImplementationDiscovery {
             this.supplier = createSupplier(implementationClass);
         }
 
+        /**
+         * @return the transform size declared by the annotation
+         */
         public int getSize() {
             return annotation.size();
         }
 
+        /**
+         * @return the selection priority declared by the annotation
+         */
         public int getPriority() {
             return annotation.priority();
         }
 
+        /**
+         * @return the annotation description or the class name when empty
+         */
         public String getDescription() {
             return annotation.description().isEmpty() ? implementationClass.getSimpleName() : annotation.description();
         }
 
+        /**
+         * @return whether automatic registration is enabled
+         */
         public boolean isAutoRegister() {
             return annotation.autoRegister();
         }
 
+        /**
+         * @return the supplier that constructs implementation instances
+         */
         public Supplier<FFT> getSupplier() {
             return supplier;
         }
 
+        /**
+         * @return the discovered FFT class
+         */
         public Class<? extends FFT> getImplementationClass() {
             return implementationClass;
         }
 
+        /**
+         * @return the implementation characteristics from the annotation
+         */
         public String[] getCharacteristics() {
             return annotation.characteristics();
         }

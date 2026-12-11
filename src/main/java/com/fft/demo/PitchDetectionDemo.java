@@ -38,7 +38,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * 1. Capture audio samples from microphone
  * 2. Apply windowing function (Hamming window) to reduce spectral leakage
  * 3. Perform voicing detection to distinguish sound from silence
- * 4. Use FFT-based spectral analysis for accurate frequency detection (0.92% error)
+ * 4. Use FFT-based spectral analysis for frequency estimation
  * 5. Validate with YIN algorithm to detect subharmonic issues
  * 6. Use median filtering for pitch stability
  * 7. Convert frequency to musical note
@@ -47,7 +47,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *
  * <h2>Key Improvements:</h2>
  * <ul>
- * <li><b>Spectral Method (primary):</b> FFT-based pitch detection with 0.92% error; YIN (~0.83% on clean tones) as validation pass</li>
+ * <li><b>Spectral Method (primary):</b> FFT-based pitch detection with YIN as a validation pass</li>
  * <li><b>Subharmonic Detection:</b> Validates YIN results to avoid octave errors</li>
  * <li><b>Voicing Detection:</b> Distinguishes between sound and silence</li>
  * <li><b>Median Filtering:</b> Reduces pitch jitter for stable detection</li>

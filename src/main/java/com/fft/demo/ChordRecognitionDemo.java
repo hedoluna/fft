@@ -50,12 +50,17 @@ public class ChordRecognitionDemo {
     // Enhanced chord progression database
     private final Map<String, ChordProgressionEntry> chordDatabase;
 
+    /**
+     * Creates the demo with its embedded chord-progression database.
+     */
     public ChordRecognitionDemo() {
         this.chordDatabase = createChordProgressionDatabase();
     }
 
     /**
-     * Entry point for the chord recognition demonstration.
+     * Runs the chord recognition demonstrations on generated signals.
+     *
+     * @param args unused command-line arguments
      */
     public static void main(String[] args) {
         logger.info("=== FFT-Based Chord Recognition Demo ===");
@@ -329,7 +334,11 @@ public class ChordRecognitionDemo {
     }
 
     /**
-     * Recognizes a chord from its name (generates synthetic signal).
+     * Synthesizes the named chord and analyzes its spectrum.
+     *
+     * @param chordName chord to synthesize
+     * @param verbose whether to log the supplied chord name
+     * @return the detected chord and frequency components
      */
     public PitchDetectionUtils.ChordResult recognizeChord(String chordName, boolean verbose) {
         // Generate synthetic chord signal

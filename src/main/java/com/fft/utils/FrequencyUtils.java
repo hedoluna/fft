@@ -98,7 +98,7 @@ public final class FrequencyUtils {
      * Formula: MIDI_NOTE = A4_NOTE + 12 * log2(frequency / A4_FREQUENCY)
      *
      * @param frequency Frequency in Hz
-     * @return MIDI note number (0-127, clamped to piano range 21-108)
+     * @return nearest MIDI note number clamped to 0 through 127, or -1 for nonpositive input or NaN
      */
     public static int frequencyToMidiNote(double frequency) {
         if (!(frequency > 0)) {
@@ -159,10 +159,10 @@ public final class FrequencyUtils {
 
     /**
      * Convert a note name with octave to frequency (Hz).
-     * Example: "A4" → 440.0, "C4" → 261.63, "D#5" → 311.13, "Db5" → 277.18
+     * Example: "A4" → 440.0, "C4" → 261.63, "D#4" → 311.13, "Db4" → 277.18
      * Supports both sharp (#) and flat (b) notation.
      *
-     * @param noteName Note name like "A4", "C#5", "Db5", "E3"
+     * @param noteName Note name like "A4", "C#5", "Db4", "E3"
      * @return Frequency in Hz, or -1 if note name is invalid
      */
     public static double noteNameToFrequency(String noteName) {

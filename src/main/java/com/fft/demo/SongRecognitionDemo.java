@@ -67,6 +67,9 @@ public class SongRecognitionDemo {
     // Learning system for continuous improvement
     private final LearningSystem learningSystem = new LearningSystem();
 
+    /**
+     * Creates the simulated recognition demo with its embedded melody database.
+     */
     public SongRecognitionDemo() {
         this.melodyDatabase = createEnhancedMelodyDatabase();
     }

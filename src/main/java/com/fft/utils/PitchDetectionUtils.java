@@ -5,7 +5,6 @@ import com.fft.core.FFTResult;
 import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Utility class providing advanced pitch detection algorithms.
@@ -55,12 +54,6 @@ public class PitchDetectionUtils {
     // Performance optimization parameters
     private static final int YIN_MAX_BUFFER_SIZE = 4096;
 
-    // Caching for performance optimization
-    private static final int CACHE_SIZE = 16; // Number of cached results
-    private static final int CACHE_FINGERPRINT_SIZE = 32; // Max samples hashed for the cache key (spread across the window)
-    private static final CacheEntry[] pitchCache = new CacheEntry[CACHE_SIZE];
-    private static final AtomicInteger cacheIndex = new AtomicInteger(0);
-
     // Chord identification constants
     private static final List<int[]> CHORD_PATTERNS = Arrays.asList(
             new int[]{0, 4, 7},     // Major
@@ -74,37 +67,23 @@ public class PitchDetectionUtils {
     private static final String[] ROOT_NAMES = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
 
     /**
-     * Simple cache entry for pitch detection results.
-     */
-    private static class CacheEntry {
-        final long fingerprint;
-        final double frequency;
-        final double confidence;
-        final boolean isVoiced;
-        final long timestamp;
-
-        CacheEntry(long fingerprint, double frequency, double confidence, boolean isVoiced) {
-            this.fingerprint = fingerprint;
-            this.frequency = frequency;
-            this.confidence = confidence;
-            this.isVoiced = isVoiced;
-            this.timestamp = System.nanoTime();
-        }
-
-        boolean isExpired() {
-            // Expire after 100ms to avoid stale results
-            return (System.nanoTime() - timestamp) > 100_000_000;
-        }
-    }
-
-    /**
      * Result class for pitch detection operations.
      */
     public static class PitchResult {
+        /** Estimated fundamental frequency in hertz, or zero when no pitch was returned. */
         public final double frequency;
+        /** Confidence score assigned by the pitch estimator. */
         public final double confidence;
+        /** Whether the result represents voiced input. */
         public final boolean isVoiced;
 
+        /**
+         * Creates a pitch estimate.
+         *
+         * @param frequency estimated frequency in hertz
+         * @param confidence confidence score
+         * @param isVoiced whether the input is voiced
+         */
         public PitchResult(double frequency, double confidence, boolean isVoiced) {
             this.frequency = frequency;
             this.confidence = confidence;
@@ -395,7 +374,7 @@ public class PitchDetectionUtils {
     }
 
     /**
-     * Hybrid pitch detection combining spectral and YIN analysis with caching.
+     * Hybrid pitch detection combining spectral and YIN analysis for each input window.
      *
      * <p>
      * This method provides the best accuracy and robustness:
@@ -403,72 +382,38 @@ public class PitchDetectionUtils {
      * tones since the May 2026 harmonic-sieve fix, but degrades under noise)
      * - Validates with YIN to detect potential subharmonic issues
      * - Combines results when both methods agree
-     * - Includes intelligent caching for repeated signals
      * </p>
      *
      * @param audioSamples the audio samples to analyze
      * @param sampleRate   the sampling rate in Hz
      * @return pitch detection result
+     * @throws IllegalArgumentException if the sample rate is nonpositive or non-finite
      */
     public static PitchResult detectPitchHybrid(double[] audioSamples, double sampleRate) {
-        // Null/too-short inputs: same contract as detectPitchYin (and it keeps
-        // calculateFingerprint from dereferencing null).
-        if (audioSamples == null || audioSamples.length < (int) (sampleRate / MIN_FREQUENCY) * 2) {
+        if (!(sampleRate > 0) || Double.isInfinite(sampleRate)) {
+            throw new IllegalArgumentException("Sample rate must be finite and positive, got: " + sampleRate);
+        }
+        double minRequiredSamples = Math.floor(sampleRate / MIN_FREQUENCY) * 2;
+        if (audioSamples == null || audioSamples.length < minRequiredSamples || !checkVoicing(audioSamples)) {
             return new PitchResult(0.0, 0.0, false);
         }
-        // Same buffer at a different rate must not return the other rate's pitch,
-        // so the rate is part of the cache key.
-        long fingerprint = calculateFingerprint(audioSamples, sampleRate);
-        PitchResult cachedResult = checkCache(fingerprint);
-        if (cachedResult != null) {
-            return cachedResult;
-        }
 
-        // Quick voicing check first
-        if (!checkVoicing(audioSamples)) {
-            PitchResult result = new PitchResult(0.0, 0.0, false);
-            addToCache(fingerprint, result);
-            return result;
-        }
-
-        // Use spectral method as primary (most accurate)
         double[] paddedSignal = FFTUtils.zeroPadToPowerOfTwo(audioSamples);
         FFTResult spectrum = FFTUtils.fft(paddedSignal);
         PitchResult spectralResult = detectPitchSpectral(spectrum, sampleRate);
-
-        // If spectral method failed, try YIN as fallback
-        if (spectralResult.frequency == 0.0) {
-            PitchResult yinResult = detectPitchYin(audioSamples, sampleRate);
-            addToCache(fingerprint, yinResult);
-            return yinResult;
-        }
-
-        // Validate with YIN to improve confidence
         PitchResult yinResult = detectPitchYin(audioSamples, sampleRate);
 
-        // Combine results intelligently
-        PitchResult finalResult;
-        if (yinResult.frequency > 0) {
-            // Check if YIN detected a subharmonic (common YIN error)
-            if (isSubharmonic(yinResult.frequency, spectralResult.frequency)) {
-                // YIN detected subharmonic, trust spectral result
-                finalResult = spectralResult;
-            } else if (resultsAgree(yinResult.frequency, spectralResult.frequency, 0.05)) {
-                // Both methods agree (within 5%), take average for best accuracy
-                double combinedFreq = (yinResult.frequency + spectralResult.frequency) / 2.0;
-                double combinedConfidence = Math.max(yinResult.confidence, spectralResult.confidence);
-                finalResult = new PitchResult(combinedFreq, combinedConfidence, true);
-            } else {
-                // Results disagree and it's not a subharmonic, trust spectral (more accurate)
-                finalResult = spectralResult;
-            }
-        } else {
-            // YIN failed, use spectral result
-            finalResult = spectralResult;
+        if (spectralResult.frequency == 0.0) {
+            return yinResult;
         }
-
-        addToCache(fingerprint, finalResult);
-        return finalResult;
+        if (yinResult.frequency > 0
+                && !isSubharmonic(yinResult.frequency, spectralResult.frequency)
+                && resultsAgree(yinResult.frequency, spectralResult.frequency, 0.05)) {
+            double combinedFrequency = (yinResult.frequency + spectralResult.frequency) / 2.0;
+            double combinedConfidence = Math.max(yinResult.confidence, spectralResult.confidence);
+            return new PitchResult(combinedFrequency, combinedConfidence, true);
+        }
+        return spectralResult;
     }
 
     /**
@@ -583,56 +528,12 @@ public class PitchDetectionUtils {
     }
 
     /**
-     * Calculates a fingerprint for caching based on signal characteristics.
-     * Values are sampled across the whole window (not just the onset) and the
-     * signal length participates in the hash, so distinct signals never share
-     * a cache key even when they start identically.
-     */
-    private static long calculateFingerprint(double[] samples, double sampleRate) {
-        long hash = 17;
-        hash = hash * 31 + samples.length;
-        hash = hash * 31 + Double.hashCode(sampleRate);
-
-        // Spread-sampled values, quantized for robustness
-        int count = Math.min(CACHE_FINGERPRINT_SIZE, Math.max(1, samples.length));
-        int step = Math.max(1, samples.length / count);
-        double rms = 0;
-        int hashed = 0;
-        for (int i = 0; i < samples.length; i += step) {
-            hash = hash * 31 + Double.hashCode(Math.round(samples[i] * 1000));
-            rms += samples[i] * samples[i];
-            hashed++;
-        }
-
-        // Add RMS as additional fingerprint component
-        double rmsValue = (hashed > 0) ? Math.sqrt(rms / hashed) : 0.0;
-        hash = hash * 31 + Double.hashCode(Math.round(rmsValue * 1000));
-
-        return hash;
-    }
-
-    /**
-     * Checks if we have a cached result for this fingerprint.
-     */
-    private static PitchResult checkCache(long fingerprint) {
-        for (CacheEntry entry : pitchCache) {
-            if (entry != null && entry.fingerprint == fingerprint && !entry.isExpired()) {
-                return new PitchResult(entry.frequency, entry.confidence, entry.isVoiced);
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Adds a result to the cache.
-     */
-    private static void addToCache(long fingerprint, PitchResult result) {
-        int index = cacheIndex.getAndUpdate(i -> (i + 1) % CACHE_SIZE);
-        pitchCache[index] = new CacheEntry(fingerprint, result.frequency, result.confidence, result.isVoiced);
-    }
-
-    /**
-     * Converts frequency to FFT bin index.
+     * Maps a frequency to the nearest FFT bin.
+     *
+     * @param frequency frequency in hertz
+     * @param sampleRate sample rate in hertz
+     * @param fftSize transform length
+     * @return rounded bin index
      */
     public static int frequencyToBin(double frequency, double sampleRate, int fftSize) {
         return (int) Math.round(frequency * fftSize / sampleRate);
@@ -649,11 +550,23 @@ public class PitchDetectionUtils {
      * Result class for chord detection operations.
      */
     public static class ChordResult {
+        /** Detected frequency components in hertz. */
         public final double[] frequencies;
+        /** Confidence score assigned by the chord estimator. */
         public final double confidence;
+        /** Name assigned by the chord estimator. */
         public final String chordName;
+        /** Chord category assigned by the estimator. */
         public final String chordType;
 
+        /**
+         * Creates a chord estimate and copies the detected frequencies.
+         *
+         * @param frequencies detected frequency components in hertz
+         * @param confidence confidence score
+         * @param chordName detected chord name
+         * @param chordType detected chord category
+         */
         public ChordResult(double[] frequencies, double confidence, String chordName, String chordType) {
             this.frequencies = frequencies.clone();
             this.confidence = confidence;

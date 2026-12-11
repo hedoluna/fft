@@ -31,11 +31,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * <h2>Features:</h2>
  * <ul>
  * <li><b>Live Microphone Input:</b> Captures audio from your microphone in real-time</li>
- * <li><b>Spectral Pitch Detection:</b> 0.92% error rate using FFT-based analysis</li>
+ * <li><b>Spectral Pitch Detection:</b> FFT-based analysis cross-checked with YIN</li>
  * <li><b>Progressive Matching:</b> Shows possible songs as you sing/whistle</li>
  * <li><b>Confidence Scoring:</b> Real-time confidence levels for each match</li>
  * <li><b>20+ Song Database:</b> International classics + Italian favorites (Bella Ciao, O Sole Mio, Volare, etc.)</li>
- * <li><b>Partial Matching:</b> Works with melody fragments (60-80% accuracy)</li>
+ * <li><b>Partial Matching:</b> Scores prefixes, variations and other melody fragments</li>
  * </ul>
  *
  * <h2>How to Use:</h2>
@@ -90,12 +90,17 @@ public class RealTimeSongRecognitionDemo {
     private int noteCount = 0;
     private String lastParsonsCode = "";
 
+    /**
+     * Creates the demo and loads the packaged and embedded song catalogue.
+     */
     public RealTimeSongRecognitionDemo() {
         this.melodyDatabase = createMelodyDatabase();
     }
 
     /**
-     * Application entry point.
+     * Starts microphone-based song recognition.
+     *
+     * @param args unused command-line arguments
      */
     public static void main(String[] args) {
         logger.info("=== Real-Time Song Recognition from Microphone ===");

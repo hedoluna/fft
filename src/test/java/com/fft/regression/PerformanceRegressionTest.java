@@ -264,22 +264,19 @@ class PerformanceRegressionTest {
         }
 
         @Test
-        @DisplayName("Should benefit from hybrid method caching")
-        void shouldBenefitFromCaching() {
+        @DisplayName("Should analyze a 4096-sample window within the hybrid latency guard")
+        void shouldMaintainHybridLatency() {
             double[] signal = new double[4096];
             for (int i = 0; i < signal.length; i++) {
                 signal[i] = 0.8 * Math.sin(2 * Math.PI * 440.0 * i / 44100.0);
             }
 
-            // First call (cache miss)
             warmup(() -> PitchDetectionUtils.detectPitchHybrid(signal, 44100.0));
-            long firstCallTime = benchmark(() -> {
+            long averageTime = benchmark(() -> {
                 PitchDetectionUtils.detectPitchHybrid(signal, 44100.0);
             });
 
-            // Subsequent calls might benefit from cache
-            // (though cache expiration might affect this)
-            assertThat(firstCallTime).isLessThan(10_000_000L); // < 10ms
+            assertThat(averageTime).isLessThan(10_000_000L); // < 10ms
         }
     }
 

@@ -19,12 +19,11 @@ package com.fft.core;
  * <p><b>{@code forward=true} computes the kernel e<sup>+2&pi;ijk/n</sup></b>:
  * X[k] = (1/&radic;n) &middot; &Sigma;<sub>j</sub> x[j] &middot; e<sup>+2&pi;ijk/n</sup>;
  * {@code forward=false} computes the conjugate kernel e<sup>-2&pi;ijk/n</sup>.
- * This is the opposite sign of the common engineering convention (e<sup>-2&pi;ijk/n</sup>
- * for the forward DFT). In practice: peak bins and magnitudes for real signals
- * are identical, forward-then-inverse round-trips are exact, and only raw bin
- * phases are conjugated relative to the textbook forward DFT. All shipped
- * implementations (FFTBase, FFTOptimized8, FFTOptimized16) share this
- * convention, verified numerically against a reference DFT.</p>
+ * Compared with the equally normalized negative-exponent forward DFT,
+ * the bin at index k equals its bin at index (n-k) mod n. For real
+ * input this also conjugates each bin at the same index and preserves
+ * its magnitude. Forward-then-inverse transforms reconstruct the
+ * input within floating-point precision.</p>
  *
  * <h2>Implementation Guidelines:</h2>
  * <ul>

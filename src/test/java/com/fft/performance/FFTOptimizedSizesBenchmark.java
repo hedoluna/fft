@@ -32,9 +32,10 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * JMH benchmark: FFTBase vs dedicated optimized implementation for the
- * generalized radix-2 chain sizes (32..65536).
+ * generalized radix-2 chain sizes (32..65536), using the real and complex
+ * transform entry points with inputs prepared outside the measurement.
  *
- *  * <pre>
+ * <pre>
  * run-jmh-benchmarks.bat FFTOptimizedSizes
  * </pre>
  */
@@ -89,6 +90,18 @@ public class FFTOptimizedSizesBenchmark {
     @Benchmark
     public void benchmarkBase(Blackhole bh) {
         FFTResult result = fftBase.transform(testReal, testImag, true);
+        bh.consume(result);
+    }
+
+    @Benchmark
+    public void benchmarkOptimizedReal(Blackhole bh) {
+        FFTResult result = optimized.transform(testReal, true);
+        bh.consume(result);
+    }
+
+    @Benchmark
+    public void benchmarkBaseReal(Blackhole bh) {
+        FFTResult result = fftBase.transform(testReal, true);
         bh.consume(result);
     }
 }

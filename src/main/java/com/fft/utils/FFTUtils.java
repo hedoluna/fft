@@ -79,7 +79,7 @@ public class FFTUtils {
      * @param inputImag imaginary part of input (must be power of 2 length)
      * @param forward true for forward transform, false for inverse
      * @return FFT result containing the transformed data
-     * @throws IllegalArgumentException if arrays have different lengths or invalid size
+     * @throws IllegalArgumentException if either array is null, lengths differ, or the length is not a positive power of two
      */
     public static FFTResult fft(double[] inputReal, double[] inputImag, boolean forward) {
         if (inputReal == null || inputImag == null) {
@@ -103,7 +103,7 @@ public class FFTUtils {
      * @param inputReal real-valued input array
      * @param forward true for forward transform, false for inverse
      * @return FFT result containing the transformed data
-     * @throws IllegalArgumentException if array size is not a power of 2
+     * @throws IllegalArgumentException if input is null or its length is not a positive power of two
      */
     public static FFTResult fft(double[] inputReal, boolean forward) {
         if (inputReal == null) {
@@ -122,14 +122,21 @@ public class FFTUtils {
      * 
      * @param inputReal real-valued input array
      * @return FFT result containing the transformed data
-     * @throws IllegalArgumentException if array size is not a power of 2
+     * @throws IllegalArgumentException if input is null or its length is not a positive power of two
      */
     public static FFTResult fft(double[] inputReal) {
         return fft(inputReal, true);
     }
     
     /**
-     * Generates a test signal with specified frequencies.
+     * Generates a sum of sinusoids.
+     *
+     * @param size number of output samples
+     * @param sampleRate sample rate in hertz
+     * @param frequencies sinusoid frequencies in hertz
+     * @param amplitudes amplitude for each frequency
+     * @return the generated samples
+     * @throws IllegalArgumentException if the frequency and amplitude counts differ
      */
     public static double[] generateTestSignal(int size, double sampleRate, 
                                             double[] frequencies, double[] amplitudes) {
@@ -233,7 +240,8 @@ public class FFTUtils {
      * Finds the next power of 2 greater than or equal to n.
      * 
      * @param n the input number
-     * @return the next power of 2 >= n
+     * @return the smallest power of two greater than or equal to n, or 1 for nonpositive n
+     * @throws IllegalArgumentException if n exceeds 2^30
      */
     public static int nextPowerOfTwo(int n) {
         if (n <= 0) return 1;
@@ -253,10 +261,12 @@ public class FFTUtils {
     }
     
     /**
-     * Zero-pads an array to the next power of 2 size.
+     * Returns a new array with its length rounded up to a power of two.
+     * The input samples are copied and any additional elements are zero.
      * 
      * @param input the input array
-     * @return zero-padded array with power-of-2 length
+     * @return the padded copy, or one zero for an empty input
+     * @throws NullPointerException if input is null
      */
     public static double[] zeroPadToPowerOfTwo(double[] input) {
         int newSize = nextPowerOfTwo(input.length);

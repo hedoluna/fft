@@ -88,7 +88,7 @@ public class PitchDetectionAccuracyTest {
         assertThat(spectralBaseResults.getMeanError())
             .as("Spectral mean error must stay low")
             .isLessThan(2.0);
-        // The factory returns FFTBase for size 4096 (no FFTOptimized4096), so the two paths must match exactly.
+        // Compare the measured mean errors from FFTBase and the factory-selected FFTOptimized4096.
         assertThat(spectralOptimizedResults.getMeanError())
             .as("FFT implementation choice must not affect accuracy")
             .isCloseTo(spectralBaseResults.getMeanError(), within(1e-9));

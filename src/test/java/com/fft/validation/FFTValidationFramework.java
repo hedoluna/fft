@@ -54,11 +54,14 @@ public class FFTValidationFramework {
      * Create a validation framework for a specific FFT size.
      *
      * @param size FFT size (must be power of 2)
-     * @param tolerance Tolerance for value comparison (e.g., 1e-10)
+     * @param tolerance finite nonnegative absolute tolerance for each bin component
      */
     public FFTValidationFramework(int size, double tolerance) {
         if (!isPowerOfTwo(size)) {
             throw new IllegalArgumentException("Size must be power of 2, got: " + size);
+        }
+        if (!Double.isFinite(tolerance) || tolerance < 0) {
+            throw new IllegalArgumentException("Tolerance must be finite and nonnegative, got: " + tolerance);
         }
         this.size = size;
         this.tolerance = tolerance;
@@ -96,7 +99,7 @@ public class FFTValidationFramework {
     }
 
     /**
-     * Validate the captured stages against FFTBase reference.
+     * Validates the final capture against FFTBase and includes earlier snapshots for diagnostics.
      *
      * @return Validation report with detailed results
      */
@@ -105,46 +108,30 @@ public class FFTValidationFramework {
             throw new IllegalStateException("Input must be set before validation");
         }
 
-        // Compute reference result using FFTBase
-        FFTBase reference = new FFTBase();
-        FFTResult referenceResult = reference.transform(
-            inputReal.clone(),
-            inputImag.clone(),
-            forward
-        );
+        if (stages.isEmpty()) {
+            return new ValidationReport(false, "No stages captured; capture the final output before validating");
+        }
 
+        FFTResult referenceResult = new FFTBase().transform(inputReal, inputImag, forward);
         double[] refReal = referenceResult.getRealParts();
         double[] refImag = referenceResult.getImaginaryParts();
-
-        // Validate final stage (if captured)
-        if (stages.isEmpty()) {
-            return new ValidationReport(true, "No stages captured");
-        }
-
         StageCapture finalStage = stages.get(stages.size() - 1);
-        boolean finalValid = arraysEqual(finalStage.real, refReal, tolerance) &&
-                            arraysEqual(finalStage.imag, refImag, tolerance);
+        double maxError = findMaxError(finalStage.real, refReal, finalStage.imag, refImag);
 
-        if (!finalValid) {
-            double maxError = findMaxError(finalStage.real, refReal, finalStage.imag, refImag);
-            return new ValidationReport(
-                false,
-                String.format("Final stage '%s' FAILED: max error %.2e > tolerance %.2e",
-                    finalStage.stageName, maxError, tolerance),
-                stages,
-                refReal,
-                refImag
-            );
+        boolean valid = maxError <= tolerance;
+        String message;
+        if (!Double.isFinite(maxError)) {
+            message = String.format("Final stage '%s' FAILED: non-finite comparison with FFTBase",
+                    finalStage.stageName);
+        } else if (valid) {
+            message = String.format("Final stage '%s' validated successfully within tolerance %.2e",
+                    finalStage.stageName, tolerance);
+        } else {
+            message = String.format("Final stage '%s' FAILED: max error %.2e > tolerance %.2e",
+                    finalStage.stageName, maxError, tolerance);
         }
 
-        return new ValidationReport(
-            true,
-            String.format("All %d stages validated successfully within tolerance %.2e",
-                stages.size(), tolerance),
-            stages,
-            refReal,
-            refImag
-        );
+        return new ValidationReport(valid, message, stages, refReal, refImag);
     }
 
     /**
@@ -157,16 +144,6 @@ public class FFTValidationFramework {
     }
 
     // ==================== Helper Methods ====================
-
-    private boolean arraysEqual(double[] a, double[] b, double tol) {
-        if (a.length != b.length) return false;
-        for (int i = 0; i < a.length; i++) {
-            if (Math.abs(a[i] - b[i]) > tol) {
-                return false;
-            }
-        }
-        return true;
-    }
 
     private double findMaxError(double[] real1, double[] real2, double[] imag1, double[] imag2) {
         double maxError = 0.0;
@@ -255,16 +232,17 @@ public class FFTValidationFramework {
                     double maxErrorReal = 0.0;
                     double maxErrorImag = 0.0;
                     int maxErrorIndex = 0;
+                    double largestError = 0.0;
 
                     for (int j = 0; j < stage.real.length; j++) {
                         double errReal = Math.abs(stage.real[j] - referenceReal[j]);
                         double errImag = Math.abs(stage.imag[j] - referenceImag[j]);
-                        if (errReal > maxErrorReal) {
-                            maxErrorReal = errReal;
+                        maxErrorReal = Math.max(maxErrorReal, errReal);
+                        maxErrorImag = Math.max(maxErrorImag, errImag);
+                        double binError = Math.max(errReal, errImag);
+                        if (Double.compare(binError, largestError) > 0) {
+                            largestError = binError;
                             maxErrorIndex = j;
-                        }
-                        if (errImag > maxErrorImag) {
-                            maxErrorImag = errImag;
                         }
                     }
 
@@ -272,8 +250,8 @@ public class FFTValidationFramework {
                         maxErrorReal, maxErrorIndex));
                     sb.append(String.format("Max Error Imag: %.2e\n", maxErrorImag));
 
-                    if (maxErrorReal > 1e-10 || maxErrorImag > 1e-10) {
-                        sb.append(String.format("\nFirst discrepancy at index %d:\n", maxErrorIndex));
+                    if (!valid) {
+                        sb.append(String.format("\nLargest discrepancy at index %d:\n", maxErrorIndex));
                         sb.append(String.format("  Actual:    (%.6f, %.6f)\n",
                             stage.real[maxErrorIndex], stage.imag[maxErrorIndex]));
                         sb.append(String.format("  Reference: (%.6f, %.6f)\n",

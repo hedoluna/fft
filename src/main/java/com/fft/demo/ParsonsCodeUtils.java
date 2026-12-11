@@ -371,14 +371,30 @@ public class ParsonsCodeUtils {
      * Data class containing analysis results for a Parsons code.
      */
     public static class ParsonsAnalysis {
+        /** Contour string that was analyzed. */
         public final String originalCode;
+        /** Number of upward movements. */
         public final int upCount;
+        /** Number of downward movements. */
         public final int downCount;
+        /** Number of repeated pitches. */
         public final int repeatCount;
+        /** Number of changes between upward and downward movement. */
         public final int directionChanges;
+        /** Number of contour symbols excluding the initial marker. */
         public final int totalLength;
+        /** Direction changes divided by the contour length, or zero for an empty contour. */
         public final double complexity;
         
+        /**
+         * Creates a summary and derives the normalized complexity.
+         *
+         * @param originalCode contour including the initial marker
+         * @param upCount upward movements
+         * @param downCount downward movements
+         * @param repeatCount repeated pitches
+         * @param directionChanges changes between upward and downward movement
+         */
         public ParsonsAnalysis(String originalCode, int upCount, int downCount, 
                               int repeatCount, int directionChanges) {
             this.originalCode = originalCode;

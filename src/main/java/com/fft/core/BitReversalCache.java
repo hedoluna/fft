@@ -6,24 +6,10 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Cached bit-reversal lookup tables for FFT implementations.
  *
- * <p>Bit-reversal permutation is required in the Cooley-Tukey FFT algorithm.
- * Computing bit-reversal on-the-fly has O(n log n) complexity. This cache
- * precomputes lookup tables for common FFT sizes, reducing complexity to O(n).</p>
- *
- * <h2>Performance Impact:</h2>
- * <ul>
- * <li>Without cache: O(n log n) - each of n elements requires O(log n) bit operations</li>
- * <li>With cache: O(n) - direct table lookup for each element</li>
- * <li>Expected speedup: 50-70% on bit-reversal operation</li>
- * <li>Overall FFT impact: 4-6% faster (bit-reversal is ~8% of total time)</li>
- * </ul>
- *
- * <h2>Memory Usage:</h2>
- * <ul>
- * <li>Each table uses 4 * size bytes (e.g., 512 bytes for size=128)</li>
- * <li>Precomputed sizes: 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096</li>
- * <li>Total memory: ~40 KB for all precomputed sizes</li>
- * </ul>
+ * <p>Common FFT sizes from 8 through 4096 are initialized eagerly. Other
+ * positive powers of two are cached on first use. A table contains one
+ * integer per input element. {@link #getTable(int)} returns a caller-owned
+ * copy, while FFTBase can reuse the cached table internally.</p>
  *
  * <h2>Thread Safety:</h2>
  * <p>This class is thread-safe. Multiple threads can safely access cached tables

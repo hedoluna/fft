@@ -15,8 +15,10 @@ import java.util.Arrays;
  * [real0, imag0, real1, imag1, real2, imag2, ...]</p>
  * 
  * <h2>Thread Safety:</h2>
- * <p>This class is immutable and thread-safe. All accessor methods return new arrays
- * to prevent external modification of the internal state.</p>
+ * <p>Instances created through the constructors copy their inputs. Bulk accessors
+ * return fresh arrays, while scalar accessors return values directly. An
+ * instance created with {@link #fromTrustedArray(double[])} is immutable only
+ * when the caller observes that method's ownership contract.</p>
  *
  * <h2>Example Usage:</h2>
  * <pre>{@code
@@ -38,7 +40,7 @@ public class FFTResult {
      * Creates a new FFT result from interleaved real/imaginary data.
      * 
      * @param interleavedResult the interleaved result array [real0, imag0, real1, imag1, ...]
-     * @throws IllegalArgumentException if the result array length is not even
+     * @throws IllegalArgumentException if the input is null or its length is odd
      */
     public FFTResult(double[] interleavedResult) {
         if (interleavedResult == null) {
@@ -87,7 +89,7 @@ public class FFTResult {
      * 
      * @param realParts the real parts array
      * @param imaginaryParts the imaginary parts array
-     * @throws IllegalArgumentException if arrays have different lengths
+     * @throws IllegalArgumentException if either input is null or their lengths differ
      */
     public FFTResult(double[] realParts, double[] imaginaryParts) {
         if (realParts == null || imaginaryParts == null) {

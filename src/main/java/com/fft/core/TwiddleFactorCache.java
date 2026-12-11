@@ -6,33 +6,13 @@ import java.util.Map;
 /**
  * Cache for precomputed twiddle factors (complex exponentials) used in FFT computation.
  *
- * <p>Twiddle factors are complex exponentials of the form W_N^k = e^(-2πik/N) that appear
- * in the Cooley-Tukey FFT algorithm. Computing Math.cos() and Math.sin() in the innermost
- * FFT loop accounts for 43-56% of execution time (measured via profiling). Precomputing
- * these values provides a 2.3-3.2x speedup for twiddle factor operations.</p>
+ * <p>The powers of two from 8 through 4096 use precomputed cosine and sine
+ * values. Other positive powers of two compute these values on demand.
+ * The precomputed tables are immutable after initialization.</p>
  *
- * <h2>Performance Impact:</h2>
- * <ul>
- * <li>Without precomputation: 43-56% of FFT time spent on Math.cos/sin</li>
- * <li>With precomputation: Reduces to 15-36% (memory lookup only)</li>
- * <li>Overall speedup: 2.3x (size 64) to 3.2x (size 256)</li>
- * <li>Memory cost: ~16 bytes per twiddle factor (2 doubles)</li>
- * </ul>
- *
- * <h2>Cache Strategy:</h2>
- * <ul>
- * <li>Common sizes (8-4096) are precomputed at class initialization</li>
- * <li>Uncommon sizes fall back to on-the-fly computation</li>
- * <li>Thread-safe: Cache is immutable after initialization</li>
- * </ul>
- *
- * <h2>Mathematical Definition:</h2>
- * <pre>
- * W_N^k = e^(-2πik/N) = cos(2πk/N) - i*sin(2πk/N)
- *
- * For inverse transform:
- * W_N^k = e^(2πik/N) = cos(2πk/N) + i*sin(2πk/N)
- * </pre>
+ * <p>The cache's direction flag selects the negative sine for
+ * {@code forward=true}. The FFT kernel's sign convention is documented by
+ * {@link FFT#transform(double[], double[], boolean)}.</p>
  *
  * @author Claude Code (2025) - Based on profiling insights from PROFILING_RESULTS.md
  * @since 2.0

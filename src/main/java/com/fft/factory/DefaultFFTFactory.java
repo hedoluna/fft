@@ -122,6 +122,11 @@ public class DefaultFFTFactory implements FFTFactory {
         return new FFTBase();
     }
 
+    /**
+     * Lists the powers of two from 2 through 65536 and all registered sizes.
+     * {@link #createFFT(int)} can use the generic implementation for other
+     * positive powers of two.
+     */
     @Override
     public List<Integer> getSupportedSizes() {
         Set<Integer> sizes = new TreeSet<>(implementations.keySet());

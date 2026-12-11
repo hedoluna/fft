@@ -37,9 +37,10 @@ public interface FFTFactory {
     FFT createFFT(int size);
     
     /**
-     * Returns a list of all sizes supported by this factory.
+     * Returns the sizes enumerated by this factory. Implementations with a generic
+     * fallback may accept additional sizes through {@link #supportsSize(int)}.
      * 
-     * @return sorted list of supported sizes
+     * @return sorted list of enumerated sizes
      */
     List<Integer> getSupportedSizes();
     
