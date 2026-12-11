@@ -44,3 +44,49 @@ jobs:
       if: matrix.java == '17'
       run: mvn -B dependency:analyze
       continue-on-error: true
+
+  jmh-smoke:
+    name: JMH runner on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Check JMH error propagation and benchmark output
+      shell: pwsh
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $false
+        $runner = if ($IsWindows) { '.\run-jmh-benchmarks.bat' } else { './run-jmh-benchmarks.sh' }
+        $benchmark = 'com.fft.performance.FFTPerformanceBenchmark.benchmarkFFT8_Optimized'
+        $pattern = $benchmark + '$'
+        $resultFile = Join-Path $env:RUNNER_TEMP 'jmh-smoke.json'
+
+        $failureOutput = & $runner $pattern -notARealJmhOption 2>&1 | Out-String
+        $failureExitCode = $LASTEXITCODE
+        if ($failureExitCode -ne 1 -or $failureOutput -notmatch 'Error parsing command line') {
+            throw "Expected JMH exit code 1 after rejecting an invalid option. Got ${failureExitCode}.`n$failureOutput"
+        }
+
+        & $runner $pattern -f 1 -wf 0 -wi 0 -i 1 -r 100ms -foe true -rf json -rff $resultFile
+        if ($LASTEXITCODE -ne 0) { throw "JMH smoke benchmark exited with code $LASTEXITCODE" }
+
+        $results = @(Get-Content -LiteralPath $resultFile -Raw | ConvertFrom-Json)
+        $score = [double]$results[0].primaryMetric.score
+        if ($results.Count -ne 1 -or $results[0].benchmark -ne $benchmark -or -not [double]::IsFinite($score) -or $score -le 0) {
+            throw 'JMH result does not contain a positive score for the selected benchmark'
+        }
+
+    - name: Upload smoke benchmark result
+      uses: actions/upload-artifact@v4
+      with:
+        name: jmh-smoke-${{ matrix.os }}
+        path: ${{ runner.temp }}/jmh-smoke.json
+        if-no-files-found: error

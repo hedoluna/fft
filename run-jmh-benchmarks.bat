@@ -1,4 +1,5 @@
 @echo off
+setlocal
 REM JMH Benchmark Runner for FFT Library
 REM
 REM This script runs JMH benchmarks using direct java -cp instead of exec-maven-plugin
@@ -11,10 +12,7 @@ REM   run-jmh-benchmarks.bat FFTBaseProfiling  # Run specific benchmark
 REM Compile test classes and generate JMH metadata
 echo Compiling test classes and generating JMH metadata...
 call mvn clean test-compile
-if %ERRORLEVEL% NEQ 0 (
-    echo ERROR: Compilation failed!
-    exit /b 1
-)
+if errorlevel 1 exit /b %errorlevel%
 
 REM Build classpath
 set CP=target\test-classes;target\classes
@@ -26,19 +24,6 @@ set CP=%CP%;%USERPROFILE%\.m2\repository\org\slf4j\slf4j-api\2.0.9\slf4j-api-2.0
 set CP=%CP%;%USERPROFILE%\.m2\repository\ch\qos\logback\logback-classic\1.5.19\logback-classic-1.5.19.jar
 set CP=%CP%;%USERPROFILE%\.m2\repository\ch\qos\logback\logback-core\1.5.19\logback-core-1.5.19.jar
 
-REM Set benchmark pattern (empty means run all)
-set BENCHMARK_PATTERN=%1
-
-echo.
-if "%BENCHMARK_PATTERN%"=="" (
-    echo Running ALL JMH benchmarks...
-) else (
-    echo Running JMH benchmarks matching pattern: %BENCHMARK_PATTERN%
-)
-echo.
-
-REM Run JMH with the specified benchmark pattern (or all if empty)
-java -cp "%CP%" org.openjdk.jmh.Main %BENCHMARK_PATTERN% %2 %3 %4 %5 %6 %7 %8 %9
-
-echo.
-echo Benchmark run complete!
+REM Forward the full argument list, including any optional benchmark pattern.
+java -cp "%CP%" org.openjdk.jmh.Main %*
+exit /b %errorlevel%
