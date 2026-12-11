@@ -81,5 +81,6 @@ jspm_packages/
 .wolf/anatomy.md
 .wolf/anatomy-index.json
 
-# OpenWolf daemon (locale)
-.wolf/tests/
+# OpenWolf daemon output stays local. Keep the regression suite in Git.
+/.wolf/tests/*
+!/.wolf/tests/hooks.test.mjs
