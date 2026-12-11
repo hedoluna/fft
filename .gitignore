@@ -76,3 +76,7 @@ jspm_packages/
 .fft-analysis-report.md
 .ralph-bench-output/
 .factorypath
+
+# OpenWolf: anatomy rigenerata dai daemon pm2 (locale, non tracciare)
+.wolf/anatomy.md
+.wolf/anatomy-index.json
