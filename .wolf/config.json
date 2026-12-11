@@ -27,7 +27,8 @@
         ".output",
         "*.min.js",
         "*.min.css"
-      ]
+      ],
+      "respect_gitignore": true
     },
     "token_audit": {
       "enabled": true,
@@ -58,7 +59,8 @@
     },
     "dashboard": {
       "enabled": true,
-      "port": 18916
+      "port": 18916,
+      "host": "127.0.0.1"
     },
     "designqc": {
       "enabled": true,
@@ -76,6 +78,55 @@
       ],
       "max_screenshots": 6,
       "chrome_path": null
-    }
+    },
+    "reads": {
+      "duplicate_mode": "warn",
+      "skeleton_hints": true
+    },
+    "bash": {
+      "filter_mode": "suggest",
+      "governor": {
+        "mode": "replace",
+        "threshold_tokens": 2000,
+        "families": {
+          "grep_flood": "replace",
+          "file_print": "replace",
+          "git_show": "replace",
+          "test": "suggest",
+          "build": "suggest",
+          "unknown": "suggest"
+        }
+      }
+    },
+    "context": {
+      "session_digest_budget_tokens": 1500,
+      "reinjection_interval": 25,
+      "state_budgets": {
+        ".wolf/cerebrum.md": 2000,
+        ".wolf/STATUS.md": 1000
+      },
+      "budgets": {
+        "claude": 1500,
+        "codex": 1200,
+        "gemini": 1200,
+        "opencode": 1200,
+        "cursor": 800
+      }
+    },
+    "visibility": {
+      "mode": "quiet"
+    },
+    "updates": {
+      "mode": "compatible"
+    },
+    "task_review": {
+      "enabled": false,
+      "failure_threshold": 2,
+      "interval_minutes": 5,
+      "cooldown_minutes": 5
+    },
+    "agents": [
+      "claude"
+    ]
   }
 }

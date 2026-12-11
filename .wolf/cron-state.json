@@ -1,5 +1,5 @@
 {
-  "last_heartbeat": "2026-08-31T21:57:31.320Z",
+  "last_heartbeat": "2026-12-11T11:12:04.575Z",
   "engine_status": "running",
   "execution_log": [
     {
@@ -10,5 +10,19 @@
     }
   ],
   "dead_letter_queue": [],
-  "upcoming": []
+  "upcoming": [],
+  "schedules": {
+    "anatomy-rescan": {
+      "signature": "[\"0 */6 * * *\",{\"type\":\"scan_project\"}]",
+      "next_due": "2026-12-11T17:00:00.000Z"
+    },
+    "memory-consolidation": {
+      "signature": "[\"0 2 * * *\",{\"type\":\"consolidate_memory\",\"params\":{\"older_than_days\":7}}]",
+      "next_due": "2026-12-12T01:00:00.000Z"
+    },
+    "token-audit": {
+      "signature": "[\"0 0 * * 1\",{\"type\":\"generate_token_report\"}]",
+      "next_due": "2026-12-13T23:00:00.000Z"
+    }
+  }
 }
