@@ -1,12 +1,12 @@
 {
   "version": 1,
   "meta": {
-    "lastScanned": "2026-12-11T11:13:02.005Z",
+    "lastScanned": "2026-12-11T11:19:50.346Z",
     "fileCount": 223,
     "hits": 0,
     "misses": 0,
-    "renderedHash": "56d8aac6ac5ce0ffa949ac6ef11cba57bdb7dbd472d97750eabfb7e20c20c929",
-    "storeUpdatedAt": "2026-12-11T11:13:02.008Z",
+    "renderedHash": "b617594e3d7933201e7fb4d0b710a526ea3aa2c5974eb43e092f8213baa7623f",
+    "storeUpdatedAt": "2026-12-11T11:19:50.349Z",
     "rootHash": "d8a6fc68f0dfd17d"
   },
   "files": {
@@ -16,7 +16,7 @@
       "hash": "b377e7e52292366b",
       "size": 937,
       "mtimeMs": 1796811128860.2295,
-      "updatedAt": "2026-12-11T11:13:01.698Z",
+      "updatedAt": "2026-12-11T11:19:50.076Z",
       "source": "scan"
     },
     ".gitattributes": {
@@ -25,7 +25,7 @@
       "hash": "d5666f7da8586059",
       "size": 196,
       "mtimeMs": 1796828898600.3984,
-      "updatedAt": "2026-12-11T11:13:01.698Z",
+      "updatedAt": "2026-12-11T11:19:50.076Z",
       "source": "scan"
     },
     ".github/workflows/ci.yml": {
@@ -34,7 +34,7 @@
       "hash": "0e1ce6b8db351382",
       "size": 2935,
       "mtimeMs": 1796918838033.281,
-      "updatedAt": "2026-12-11T11:13:01.699Z",
+      "updatedAt": "2026-12-11T11:19:50.076Z",
       "source": "scan"
     },
     ".github/workflows/dependency-check.yml": {
@@ -43,7 +43,7 @@
       "hash": "a26902eebef494f6",
       "size": 624,
       "mtimeMs": 1796833885397.583,
-      "updatedAt": "2026-12-11T11:13:01.699Z",
+      "updatedAt": "2026-12-11T11:19:50.077Z",
       "source": "scan"
     },
     ".github/workflows/javadoc.yml": {
@@ -52,7 +52,7 @@
       "hash": "ff57806bb5f4ac46",
       "size": 968,
       "mtimeMs": 1796811128860.2295,
-      "updatedAt": "2026-12-11T11:13:01.699Z",
+      "updatedAt": "2026-12-11T11:19:50.077Z",
       "source": "scan"
     },
     ".gitignore": {
@@ -61,7 +61,7 @@
       "hash": "c3790eb5550dd2bd",
       "size": 1123,
       "mtimeMs": 1796811128860.2295,
-      "updatedAt": "2026-12-11T11:13:01.699Z",
+      "updatedAt": "2026-12-11T11:19:50.077Z",
       "source": "scan"
     },
     ".rtk/filters.toml": {
@@ -70,7 +70,7 @@
       "hash": "fdbc16cd7ad922bf",
       "size": 490,
       "mtimeMs": 1796811128860.2295,
-      "updatedAt": "2026-12-11T11:13:01.700Z",
+      "updatedAt": "2026-12-11T11:19:50.077Z",
       "source": "scan"
     },
     "CLAUDE.md": {
@@ -79,7 +79,7 @@
       "hash": "f9a3da2dedf60f69",
       "size": 18352,
       "mtimeMs": 1796914349753.4744,
-      "updatedAt": "2026-12-11T11:13:01.700Z",
+      "updatedAt": "2026-12-11T11:19:50.077Z",
       "source": "scan"
     },
     "CONTRIBUTING.md": {
@@ -88,7 +88,7 @@
       "hash": "f0363a520c5417b2",
       "size": 8263,
       "mtimeMs": 1796914349753.4744,
-      "updatedAt": "2026-12-11T11:13:01.700Z",
+      "updatedAt": "2026-12-11T11:19:50.078Z",
       "source": "scan"
     },
     "docs/archive/completed/DOCUMENTATION_DEDUPLICATION_PLAN.md": {
@@ -97,7 +97,7 @@
       "hash": "432ed6241443c6bb",
       "size": 9073,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.702Z",
+      "updatedAt": "2026-12-11T11:19:50.078Z",
       "source": "scan"
     },
     "docs/archive/completed/OPTIMIZATION_ROADMAP_PHASE_2.md": {
@@ -106,7 +106,7 @@
       "hash": "4d0634b201314322",
       "size": 11208,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.702Z",
+      "updatedAt": "2026-12-11T11:19:50.079Z",
       "source": "scan"
     },
     "docs/archive/completed/REORGANIZATION_PLAN.md": {
@@ -115,7 +115,7 @@
       "hash": "572b9730800ae3ce",
       "size": 8520,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.702Z",
+      "updatedAt": "2026-12-11T11:19:50.079Z",
       "source": "scan"
     },
     "docs/archive/completed/ROADMAP_DESIGN_DEC2025.md": {
@@ -124,7 +124,7 @@
       "hash": "53b3f5cc4a3116f0",
       "size": 27310,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.702Z",
+      "updatedAt": "2026-12-11T11:19:50.079Z",
       "source": "scan"
     },
     "docs/archive/fase2/FASE2_OVERHEAD_REMOVAL.md": {
@@ -133,7 +133,7 @@
       "hash": "044ce12b2ac5f221",
       "size": 4362,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.704Z",
+      "updatedAt": "2026-12-11T11:19:50.079Z",
       "source": "scan"
     },
     "docs/archive/fase2/OPTIMIZATION_2_ANALYSIS.md": {
@@ -142,7 +142,7 @@
       "hash": "4302cb3568003ae6",
       "size": 8688,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.704Z",
+      "updatedAt": "2026-12-11T11:19:50.080Z",
       "source": "scan"
     },
     "docs/archive/fase2/OPTIMIZATION_LESSONS_LEARNED.md": {
@@ -151,7 +151,7 @@
       "hash": "6c72f3d8f2e4f300",
       "size": 10047,
       "mtimeMs": 1796913094043.7466,
-      "updatedAt": "2026-12-11T11:13:01.705Z",
+      "updatedAt": "2026-12-11T11:19:50.080Z",
       "source": "scan"
     },
     "docs/archive/fase2/OPTIMIZATION_REPORT_JAN2026.md": {
@@ -160,7 +160,7 @@
       "hash": "163798991576cdfb",
       "size": 17190,
       "mtimeMs": 1796913094043.7466,
-      "updatedAt": "2026-12-11T11:13:01.705Z",
+      "updatedAt": "2026-12-11T11:19:50.080Z",
       "source": "scan"
     },
     "docs/archive/fase2/PERFORMANCE_MEASUREMENT_CRISIS.md": {
@@ -169,7 +169,7 @@
       "hash": "14f34094e0cc7de9",
       "size": 8905,
       "mtimeMs": 1796913094043.7466,
-      "updatedAt": "2026-12-11T11:13:01.706Z",
+      "updatedAt": "2026-12-11T11:19:50.080Z",
       "source": "scan"
     },
     "docs/archive/fase2/PERFORMANCE_OPTIMIZATION_STATUS_OCT2025.md": {
@@ -178,7 +178,7 @@
       "hash": "b0276a33a2ec3722",
       "size": 9725,
       "mtimeMs": 1796913094043.7466,
-      "updatedAt": "2026-12-11T11:13:01.706Z",
+      "updatedAt": "2026-12-11T11:19:50.080Z",
       "source": "scan"
     },
     "docs/archive/historical/AGENTS.md": {
@@ -187,7 +187,7 @@
       "hash": "a9571c97fecf137f",
       "size": 1763,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.706Z",
+      "updatedAt": "2026-12-11T11:19:50.081Z",
       "source": "scan"
     },
     "docs/archive/historical/CLEANUP_PLAN.md": {
@@ -196,7 +196,7 @@
       "hash": "249e6e2eb3fee4e1",
       "size": 4136,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.707Z",
+      "updatedAt": "2026-12-11T11:19:50.081Z",
       "source": "scan"
     },
     "docs/archive/historical/CLEANUP_SUMMARY.md": {
@@ -205,7 +205,7 @@
       "hash": "d65c62d0f628d1b7",
       "size": 8256,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.707Z",
+      "updatedAt": "2026-12-11T11:19:50.081Z",
       "source": "scan"
     },
     "docs/archive/historical/CORRECTED_ANALYSIS.md": {
@@ -214,7 +214,7 @@
       "hash": "45263bceac732804",
       "size": 6412,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.707Z",
+      "updatedAt": "2026-12-11T11:19:50.081Z",
       "source": "scan"
     },
     "docs/archive/historical/CRITICAL_ISSUES.md": {
@@ -223,7 +223,7 @@
       "hash": "e0476c9fc4ba15e3",
       "size": 5905,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.707Z",
+      "updatedAt": "2026-12-11T11:19:50.081Z",
       "source": "scan"
     },
     "docs/archive/historical/CURRENT_STATUS_SUMMARY.md": {
@@ -232,7 +232,7 @@
       "hash": "c21ba07094509188",
       "size": 5640,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.707Z",
+      "updatedAt": "2026-12-11T11:19:50.082Z",
       "source": "scan"
     },
     "docs/archive/historical/FIXES_APPLIED.md": {
@@ -241,7 +241,7 @@
       "hash": "45c14dec21037437",
       "size": 7880,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.708Z",
+      "updatedAt": "2026-12-11T11:19:50.082Z",
       "source": "scan"
     },
     "docs/archive/historical/FLAKY_TEST_FIXES.md": {
@@ -250,7 +250,7 @@
       "hash": "d8a62c736ae00441",
       "size": 4882,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.708Z",
+      "updatedAt": "2026-12-11T11:19:50.082Z",
       "source": "scan"
     },
     "docs/archive/historical/OPTIMIZATION_ACTIONS.md": {
@@ -259,7 +259,7 @@
       "hash": "4d03bc5dc2266b1f",
       "size": 2537,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.708Z",
+      "updatedAt": "2026-12-11T11:19:50.082Z",
       "source": "scan"
     },
     "docs/archive/historical/PERFORMANCE_IMPROVEMENT_PLAN.md": {
@@ -268,7 +268,7 @@
       "hash": "4cd563dc1dc97903",
       "size": 6612,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.708Z",
+      "updatedAt": "2026-12-11T11:19:50.082Z",
       "source": "scan"
     },
     "docs/archive/historical/QWEN_LEGACY_TOOL_CONTEXT.md": {
@@ -277,7 +277,7 @@
       "hash": "8a58922db3e41b2d",
       "size": 9701,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.709Z",
+      "updatedAt": "2026-12-11T11:19:50.083Z",
       "source": "scan"
     },
     "docs/archive/historical/REFACTORING_ROADMAP.md": {
@@ -286,7 +286,7 @@
       "hash": "d499c9cb8eab958c",
       "size": 22714,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.709Z",
+      "updatedAt": "2026-12-11T11:19:50.083Z",
       "source": "scan"
     },
     "docs/archive/historical/SESSION_RESUME_JAN2026.md": {
@@ -295,7 +295,7 @@
       "hash": "c710d5c39036ed52",
       "size": 8098,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.709Z",
+      "updatedAt": "2026-12-11T11:19:50.083Z",
       "source": "scan"
     },
     "docs/archive/historical/TEST_COVERAGE_SUMMARY.md": {
@@ -304,7 +304,7 @@
       "hash": "4ed22bfe2989ea62",
       "size": 15213,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.709Z",
+      "updatedAt": "2026-12-11T11:19:50.083Z",
       "source": "scan"
     },
     "docs/archive/historical/TESTING_COMPLIANCE_JUN2025.md": {
@@ -313,7 +313,7 @@
       "hash": "3724726492f402e3",
       "size": 5410,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.710Z",
+      "updatedAt": "2026-12-11T11:19:50.083Z",
       "source": "scan"
     },
     "docs/archive/README.md": {
@@ -322,7 +322,7 @@
       "hash": "44aa1d6a50635148",
       "size": 3468,
       "mtimeMs": 1796911130404.6987,
-      "updatedAt": "2026-12-11T11:13:01.710Z",
+      "updatedAt": "2026-12-11T11:19:50.083Z",
       "source": "scan"
     },
     "docs/demos/DEMO_DOCUMENTATION.md": {
@@ -331,7 +331,7 @@
       "hash": "7441b6b5907f4499",
       "size": 7678,
       "mtimeMs": 1796914349753.4744,
-      "updatedAt": "2026-12-11T11:13:01.710Z",
+      "updatedAt": "2026-12-11T11:19:50.085Z",
       "source": "scan"
     },
     "docs/demos/DEMO_TESTING_SUMMARY.md": {
@@ -340,7 +340,7 @@
       "hash": "6eb8f54f23e59c6d",
       "size": 8996,
       "mtimeMs": 1796911130404.6987,
-      "updatedAt": "2026-12-11T11:13:01.710Z",
+      "updatedAt": "2026-12-11T11:19:50.085Z",
       "source": "scan"
     },
     "docs/demos/FFT_Library.md": {
@@ -349,7 +349,7 @@
       "hash": "ad664aeebbec222a",
       "size": 6064,
       "mtimeMs": 1796911130404.6987,
-      "updatedAt": "2026-12-11T11:13:01.711Z",
+      "updatedAt": "2026-12-11T11:19:50.085Z",
       "source": "scan"
     },
     "docs/demos/HOWTO_SONG_RECOGNITION.md": {
@@ -358,7 +358,7 @@
       "hash": "309f226233760c6e",
       "size": 4361,
       "mtimeMs": 1796913184591.6113,
-      "updatedAt": "2026-12-11T11:13:01.711Z",
+      "updatedAt": "2026-12-11T11:19:50.085Z",
       "source": "scan"
     },
     "docs/demos/SONG_DATABASE_GUIDE.md": {
@@ -367,7 +367,7 @@
       "hash": "180d7b71f1e5950b",
       "size": 6461,
       "mtimeMs": 1796913352290.589,
-      "updatedAt": "2026-12-11T11:13:01.711Z",
+      "updatedAt": "2026-12-11T11:19:50.085Z",
       "source": "scan"
     },
     "docs/demos/SONG_RECOGNITION_LESSONS.md": {
@@ -376,7 +376,7 @@
       "hash": "a1e3a62ae21f4423",
       "size": 20389,
       "mtimeMs": 1796911130404.6987,
-      "updatedAt": "2026-12-11T11:13:01.712Z",
+      "updatedAt": "2026-12-11T11:19:50.086Z",
       "source": "scan"
     },
     "docs/implementation/P0_IMPLEMENTATION_SUMMARY.md": {
@@ -385,7 +385,7 @@
       "hash": "d9775c486fb1eca1",
       "size": 7588,
       "mtimeMs": 1796911130398.9187,
-      "updatedAt": "2026-12-11T11:13:01.712Z",
+      "updatedAt": "2026-12-11T11:19:50.086Z",
       "source": "scan"
     },
     "docs/implementation/P1_IMPLEMENTATION_SUMMARY.md": {
@@ -394,7 +394,7 @@
       "hash": "dd48d6063a172ac0",
       "size": 13369,
       "mtimeMs": 1796911285758.831,
-      "updatedAt": "2026-12-11T11:13:01.713Z",
+      "updatedAt": "2026-12-11T11:19:50.086Z",
       "source": "scan"
     },
     "docs/implementation/SESSION_RECONSTRUCTION_DEC2026.md": {
@@ -403,7 +403,7 @@
       "hash": "5156affc3c19b925",
       "size": 17163,
       "mtimeMs": 1796911130398.9187,
-      "updatedAt": "2026-12-11T11:13:01.713Z",
+      "updatedAt": "2026-12-11T11:19:50.086Z",
       "source": "scan"
     },
     "docs/performance/BASELINE_MEASUREMENT_JAN2026.md": {
@@ -412,7 +412,7 @@
       "hash": "43750270abe4364d",
       "size": 5522,
       "mtimeMs": 1796911130386.8884,
-      "updatedAt": "2026-12-11T11:13:01.714Z",
+      "updatedAt": "2026-12-11T11:19:50.087Z",
       "source": "scan"
     },
     "docs/performance/CONSENSUS_ANALYSIS.md": {
@@ -421,7 +421,7 @@
       "hash": "1338aee5ccb0c722",
       "size": 11270,
       "mtimeMs": 1796911130390.996,
-      "updatedAt": "2026-12-11T11:13:01.714Z",
+      "updatedAt": "2026-12-11T11:19:50.087Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/.gitattributes": {
@@ -430,7 +430,7 @@
       "hash": "0a327c9927036dc4",
       "size": 63,
       "mtimeMs": 1796912302496.9966,
-      "updatedAt": "2026-12-11T11:13:01.715Z",
+      "updatedAt": "2026-12-11T11:19:50.089Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/ARTIFACT_INVENTORY.csv": {
@@ -439,7 +439,7 @@
       "hash": "a69f3576fc5536c1",
       "size": 2964,
       "mtimeMs": 1796986536603.5403,
-      "updatedAt": "2026-12-11T11:13:01.715Z",
+      "updatedAt": "2026-12-11T11:19:50.089Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/check-documentation-links.py": {
@@ -448,7 +448,7 @@
       "hash": "8bd20cb5ec130a0f",
       "size": 1120,
       "mtimeMs": 1796912302251.583,
-      "updatedAt": "2026-12-11T11:13:01.715Z",
+      "updatedAt": "2026-12-11T11:19:50.090Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/documentation-source-urls.tsv": {
@@ -457,7 +457,7 @@
       "hash": "92333922e7e21195",
       "size": 925,
       "mtimeMs": 1796912302496.9966,
-      "updatedAt": "2026-12-11T11:13:01.715Z",
+      "updatedAt": "2026-12-11T11:19:50.090Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/fft-numerical-audit-by-size.csv": {
@@ -466,7 +466,7 @@
       "hash": "053b49e2b27d4bfa",
       "size": 1574,
       "mtimeMs": 1796912302330.837,
-      "updatedAt": "2026-12-11T11:13:01.716Z",
+      "updatedAt": "2026-12-11T11:19:50.090Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/FFTAudit.java": {
@@ -475,7 +475,7 @@
       "hash": "5b3846d806ea80d6",
       "size": 4954,
       "mtimeMs": 1796912302251.583,
-      "updatedAt": "2026-12-11T11:13:01.716Z",
+      "updatedAt": "2026-12-11T11:19:50.090Z",
       "source": "scan",
       "symbols": [
         {
@@ -515,7 +515,7 @@
       "hash": "7ff62c6a9a3c076e",
       "size": 193274,
       "mtimeMs": 1796912302251.583,
-      "updatedAt": "2026-12-11T11:13:01.716Z",
+      "updatedAt": "2026-12-11T11:19:50.091Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/jmh-fftbase-fallback-with-input-clones.json": {
@@ -524,7 +524,7 @@
       "hash": "5eeb0b4048cb2fbd",
       "size": 7108,
       "mtimeMs": 1796912302251.583,
-      "updatedAt": "2026-12-11T11:13:01.717Z",
+      "updatedAt": "2026-12-11T11:19:50.091Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/jmh-repeat-dedicated-8-16.json": {
@@ -533,7 +533,7 @@
       "hash": "7b0a1cb1c4cc58a6",
       "size": 8134,
       "mtimeMs": 1796912302251.583,
-      "updatedAt": "2026-12-11T11:13:01.717Z",
+      "updatedAt": "2026-12-11T11:19:50.091Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/jmh-repeat-dedicated-8192-32768-65536.json": {
@@ -542,7 +542,7 @@
       "hash": "348974a2e19590e0",
       "size": 12458,
       "mtimeMs": 1796912302251.583,
-      "updatedAt": "2026-12-11T11:13:01.717Z",
+      "updatedAt": "2026-12-11T11:19:50.092Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/jmh-suite-all-methods.json": {
@@ -551,7 +551,7 @@
       "hash": "5c78db006e071a39",
       "size": 231186,
       "mtimeMs": 1796912302249.0464,
-      "updatedAt": "2026-12-11T11:13:01.718Z",
+      "updatedAt": "2026-12-11T11:19:50.092Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/maven-failsafe-integration-summary.xml": {
@@ -560,7 +560,7 @@
       "hash": "4fb2f50f883667bb",
       "size": 469,
       "mtimeMs": 1796912302251.583,
-      "updatedAt": "2026-12-11T11:13:01.718Z",
+      "updatedAt": "2026-12-11T11:19:50.092Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/maven-verification-test-suites.csv": {
@@ -569,7 +569,7 @@
       "hash": "114797f55d535e24",
       "size": 11282,
       "mtimeMs": 1796912302408.614,
-      "updatedAt": "2026-12-11T11:13:01.718Z",
+      "updatedAt": "2026-12-11T11:19:50.093Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/README.md": {
@@ -578,7 +578,7 @@
       "hash": "34a35296371792f8",
       "size": 4128,
       "mtimeMs": 1796986536587.6414,
-      "updatedAt": "2026-12-11T11:13:01.719Z",
+      "updatedAt": "2026-12-11T11:19:50.093Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-fft-validation/SHA256SUMS": {
@@ -587,7 +587,7 @@
       "hash": "2828553734670204",
       "size": 2100,
       "mtimeMs": 1796986536619.1804,
-      "updatedAt": "2026-12-11T11:13:01.719Z",
+      "updatedAt": "2026-12-11T11:19:50.093Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-large-fft-memory/.gitattributes": {
@@ -596,7 +596,7 @@
       "hash": "705fd4d6451a31d3",
       "size": 8,
       "mtimeMs": 1796919507901.7588,
-      "updatedAt": "2026-12-11T11:13:01.719Z",
+      "updatedAt": "2026-12-11T11:19:50.094Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-large-fft-memory/fftbase-allocation-sample-summary.csv": {
@@ -605,7 +605,7 @@
       "hash": "eb28c9fbf37ebc9d",
       "size": 172,
       "mtimeMs": 1796919507901.7588,
-      "updatedAt": "2026-12-11T11:13:01.720Z",
+      "updatedAt": "2026-12-11T11:19:50.094Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-large-fft-memory/FFTRetainedArraysProbe.java": {
@@ -614,7 +614,7 @@
       "hash": "86abeabd486575c9",
       "size": 4449,
       "mtimeMs": 1796919507901.7588,
-      "updatedAt": "2026-12-11T11:13:01.720Z",
+      "updatedAt": "2026-12-11T11:19:50.094Z",
       "source": "scan",
       "symbols": [
         {
@@ -654,7 +654,7 @@
       "hash": "73de616e5dd3fb41",
       "size": 83308,
       "mtimeMs": 1796919507901.7588,
-      "updatedAt": "2026-12-11T11:13:01.720Z",
+      "updatedAt": "2026-12-11T11:19:50.094Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-large-fft-memory/jmh-4-threads-longer-warmup.json": {
@@ -663,7 +663,7 @@
       "hash": "28433612505c35f5",
       "size": 28481,
       "mtimeMs": 1796919536416.4087,
-      "updatedAt": "2026-12-11T11:13:01.721Z",
+      "updatedAt": "2026-12-11T11:19:50.094Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-large-fft-memory/jmh-4-threads.json": {
@@ -672,7 +672,7 @@
       "hash": "3cf1f2aed4dd6cee",
       "size": 85166,
       "mtimeMs": 1796919507901.7588,
-      "updatedAt": "2026-12-11T11:13:01.722Z",
+      "updatedAt": "2026-12-11T11:19:50.095Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-large-fft-memory/README.md": {
@@ -681,7 +681,7 @@
       "hash": "770d5e270715364f",
       "size": 2725,
       "mtimeMs": 1796986536587.6414,
-      "updatedAt": "2026-12-11T11:13:01.722Z",
+      "updatedAt": "2026-12-11T11:19:50.095Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-large-fft-memory/retained-double-arrays.csv": {
@@ -690,7 +690,7 @@
       "hash": "0719a1f54729bef0",
       "size": 650,
       "mtimeMs": 1796919507901.7588,
-      "updatedAt": "2026-12-11T11:13:01.722Z",
+      "updatedAt": "2026-12-11T11:19:50.095Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-10-large-fft-memory/SHA256SUMS": {
@@ -699,7 +699,7 @@
       "hash": "92d04befd6c2e660",
       "size": 1114,
       "mtimeMs": 1796986536623.2876,
-      "updatedAt": "2026-12-11T11:13:01.723Z",
+      "updatedAt": "2026-12-11T11:19:50.095Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/ARTIFACT_INVENTORY.csv": {
@@ -708,7 +708,7 @@
       "hash": "e163b78bb5779b11",
       "size": 25810,
       "mtimeMs": 1796986705702.24,
-      "updatedAt": "2026-12-11T11:13:01.724Z",
+      "updatedAt": "2026-12-11T11:19:50.096Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/archive-fft-evidence.py": {
@@ -717,7 +717,7 @@
       "hash": "a889badb224cd2c1",
       "size": 5049,
       "mtimeMs": 1796986705470.0647,
-      "updatedAt": "2026-12-11T11:13:01.725Z",
+      "updatedAt": "2026-12-11T11:19:50.097Z",
       "source": "scan",
       "symbols": [
         {
@@ -757,7 +757,7 @@
       "hash": "34162f0830eabaf2",
       "size": 3100,
       "mtimeMs": 1796986705472.065,
-      "updatedAt": "2026-12-11T11:13:01.725Z",
+      "updatedAt": "2026-12-11T11:19:50.097Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/check-current-fft-links.py": {
@@ -766,7 +766,7 @@
       "hash": "b1008a50210ee04e",
       "size": 1473,
       "mtimeMs": 1796986705474.3003,
-      "updatedAt": "2026-12-11T11:13:01.725Z",
+      "updatedAt": "2026-12-11T11:19:50.097Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/check-fft-doc-links.py": {
@@ -775,7 +775,7 @@
       "hash": "c60d9c0c0ec9404f",
       "size": 1168,
       "mtimeMs": 1796986705475.308,
-      "updatedAt": "2026-12-11T11:13:01.725Z",
+      "updatedAt": "2026-12-11T11:19:50.097Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/consolidate-fft-docs.py": {
@@ -784,7 +784,7 @@
       "hash": "7f70b46cf517c529",
       "size": 6528,
       "mtimeMs": 1796986705476.307,
-      "updatedAt": "2026-12-11T11:13:01.726Z",
+      "updatedAt": "2026-12-11T11:19:50.097Z",
       "source": "scan",
       "symbols": [
         {
@@ -817,7 +817,7 @@
       "hash": "f440d8ac102d06c0",
       "size": 1669,
       "mtimeMs": 1796986705477.7273,
-      "updatedAt": "2026-12-11T11:13:01.726Z",
+      "updatedAt": "2026-12-11T11:19:50.098Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/fft-classpath.txt": {
@@ -826,7 +826,7 @@
       "hash": "7cfcd12b8a6b4199",
       "size": 376,
       "mtimeMs": 1796986705481.678,
-      "updatedAt": "2026-12-11T11:13:01.726Z",
+      "updatedAt": "2026-12-11T11:19:50.098Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/fft-hybrid-pitch-timing.txt": {
@@ -835,7 +835,7 @@
       "hash": "d9efa23a9be4c796",
       "size": 299,
       "mtimeMs": 1796986705530.1538,
-      "updatedAt": "2026-12-11T11:13:01.727Z",
+      "updatedAt": "2026-12-11T11:19:50.098Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/FFTValidatorProbe.java": {
@@ -844,7 +844,7 @@
       "hash": "f4452fe987753473",
       "size": 720,
       "mtimeMs": 1796986705570.7102,
-      "updatedAt": "2026-12-11T11:13:01.727Z",
+      "updatedAt": "2026-12-11T11:19:50.098Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/finalize-fft-docs.py": {
@@ -853,7 +853,7 @@
       "hash": "bc59b8c0c4c6f3bb",
       "size": 6502,
       "mtimeMs": 1796986705570.7102,
-      "updatedAt": "2026-12-11T11:13:01.727Z",
+      "updatedAt": "2026-12-11T11:19:50.099Z",
       "source": "scan",
       "symbols": [
         {
@@ -886,7 +886,7 @@
       "hash": "caaea9802b5ed8b6",
       "size": 808,
       "mtimeMs": 1796986705570.7102,
-      "updatedAt": "2026-12-11T11:13:01.728Z",
+      "updatedAt": "2026-12-11T11:19:50.099Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/jmh-runner-windows-smoke.json": {
@@ -895,7 +895,7 @@
       "hash": "d7e982290c9c7059",
       "size": 1602,
       "mtimeMs": 1796986705570.7102,
-      "updatedAt": "2026-12-11T11:13:01.728Z",
+      "updatedAt": "2026-12-11T11:19:50.099Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/build-evidence/polish-fft-docs.py": {
@@ -904,7 +904,7 @@
       "hash": "f7ab510a1a23991d",
       "size": 2619,
       "mtimeMs": 1796986705570.7102,
-      "updatedAt": "2026-12-11T11:13:01.728Z",
+      "updatedAt": "2026-12-11T11:19:50.099Z",
       "source": "scan",
       "symbols": [
         {
@@ -923,7 +923,7 @@
       "hash": "f7241307324e2a2c",
       "size": 8273,
       "mtimeMs": 1796986705583.888,
-      "updatedAt": "2026-12-11T11:13:01.729Z",
+      "updatedAt": "2026-12-11T11:19:50.100Z",
       "source": "scan",
       "symbols": [
         {
@@ -957,7 +957,7 @@
       "hash": "8e43584a9836e5f2",
       "size": 9662,
       "mtimeMs": 1796986705586.9663,
-      "updatedAt": "2026-12-11T11:13:01.729Z",
+      "updatedAt": "2026-12-11T11:19:50.100Z",
       "source": "scan",
       "symbols": [
         {
@@ -1005,7 +1005,7 @@
       "hash": "04bb5025d97b0d98",
       "size": 7037,
       "mtimeMs": 1796986705586.9663,
-      "updatedAt": "2026-12-11T11:13:01.729Z",
+      "updatedAt": "2026-12-11T11:19:50.100Z",
       "source": "scan",
       "symbols": [
         {
@@ -1039,7 +1039,7 @@
       "hash": "fae2ea7f1376a518",
       "size": 9010,
       "mtimeMs": 1796986705588.99,
-      "updatedAt": "2026-12-11T11:13:01.730Z",
+      "updatedAt": "2026-12-11T11:19:50.100Z",
       "source": "scan",
       "symbols": [
         {
@@ -1073,7 +1073,7 @@
       "hash": "32c7c8bb9f5c3648",
       "size": 6180,
       "mtimeMs": 1796986705588.99,
-      "updatedAt": "2026-12-11T11:13:01.730Z",
+      "updatedAt": "2026-12-11T11:19:50.101Z",
       "source": "scan",
       "symbols": [
         {
@@ -1099,7 +1099,7 @@
       "hash": "c1fab3743a61ff1b",
       "size": 414899,
       "mtimeMs": 1796986705435.4583,
-      "updatedAt": "2026-12-11T11:13:01.733Z",
+      "updatedAt": "2026-12-11T11:19:50.104Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/README.md": {
@@ -1108,7 +1108,7 @@
       "hash": "256e1e7b13a6fd6c",
       "size": 2296,
       "mtimeMs": 1796986745589.2068,
-      "updatedAt": "2026-12-11T11:13:01.734Z",
+      "updatedAt": "2026-12-11T11:19:50.104Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/SESSION_RESULTS.md": {
@@ -1117,7 +1117,7 @@
       "hash": "a7756072c5afbfd7",
       "size": 1941,
       "mtimeMs": 1796986745590.217,
-      "updatedAt": "2026-12-11T11:13:01.734Z",
+      "updatedAt": "2026-12-11T11:19:50.105Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/SHA256SUMS": {
@@ -1126,7 +1126,7 @@
       "hash": "3f2dafb45fa17439",
       "size": 6578,
       "mtimeMs": 1796986745627.5513,
-      "updatedAt": "2026-12-11T11:13:01.735Z",
+      "updatedAt": "2026-12-11T11:19:50.105Z",
       "source": "scan"
     },
     "docs/performance/data/2026-12-11-local-session-archive/SOURCE_URLS.tsv": {
@@ -1135,7 +1135,7 @@
       "hash": "fdcf80ec13fb7f39",
       "size": 1705,
       "mtimeMs": 1796986745591.2024,
-      "updatedAt": "2026-12-11T11:13:01.735Z",
+      "updatedAt": "2026-12-11T11:19:50.105Z",
       "source": "scan"
     },
     "docs/performance/FASE_2_LESSONS_LEARNED.md": {
@@ -1144,7 +1144,7 @@
       "hash": "1654495d471f958a",
       "size": 7757,
       "mtimeMs": 1796911285767.896,
-      "updatedAt": "2026-12-11T11:13:01.736Z",
+      "updatedAt": "2026-12-11T11:19:50.105Z",
       "source": "scan"
     },
     "docs/performance/FASE2_FINAL_REPORT.md": {
@@ -1153,7 +1153,7 @@
       "hash": "e5cc0c988ad984dd",
       "size": 13802,
       "mtimeMs": 1796911130390.996,
-      "updatedAt": "2026-12-11T11:13:01.736Z",
+      "updatedAt": "2026-12-11T11:19:50.106Z",
       "source": "scan"
     },
     "docs/performance/FFT_OPTIMIZATION_HANDOFF_APR2026.md": {
@@ -1162,7 +1162,7 @@
       "hash": "247283d4917b35b2",
       "size": 5485,
       "mtimeMs": 1796911130390.996,
-      "updatedAt": "2026-12-11T11:13:01.736Z",
+      "updatedAt": "2026-12-11T11:19:50.106Z",
       "source": "scan"
     },
     "docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md": {
@@ -1171,7 +1171,7 @@
       "hash": "e9994b56dc996712",
       "size": 4491,
       "mtimeMs": 1796913657688.5283,
-      "updatedAt": "2026-12-11T11:13:01.736Z",
+      "updatedAt": "2026-12-11T11:19:50.106Z",
       "source": "scan"
     },
     "docs/performance/OPTIMIZATION_COMPLETION_SUMMARY_JAN2026.md": {
@@ -1180,7 +1180,7 @@
       "hash": "af65c9a233380db2",
       "size": 9713,
       "mtimeMs": 1796911130390.996,
-      "updatedAt": "2026-12-11T11:13:01.737Z",
+      "updatedAt": "2026-12-11T11:19:50.106Z",
       "source": "scan"
     },
     "docs/performance/PHASE_3_BUTTERFLY_OPTIMIZATION_REPORT.md": {
@@ -1189,7 +1189,7 @@
       "hash": "f398c44c81294827",
       "size": 7677,
       "mtimeMs": 1796911130390.996,
-      "updatedAt": "2026-12-11T11:13:01.737Z",
+      "updatedAt": "2026-12-11T11:19:50.106Z",
       "source": "scan"
     },
     "docs/performance/PROFILING_RESULTS.md": {
@@ -1198,7 +1198,7 @@
       "hash": "6796f6423f211a85",
       "size": 10459,
       "mtimeMs": 1796911130398.9187,
-      "updatedAt": "2026-12-11T11:13:01.737Z",
+      "updatedAt": "2026-12-11T11:19:50.106Z",
       "source": "scan"
     },
     "docs/quality/QUALITY_IMPROVEMENTS_JAN2026.md": {
@@ -1207,7 +1207,7 @@
       "hash": "f0e70f3ab68cab56",
       "size": 7833,
       "mtimeMs": 1796911130398.9187,
-      "updatedAt": "2026-12-11T11:13:01.738Z",
+      "updatedAt": "2026-12-11T11:19:50.107Z",
       "source": "scan"
     },
     "docs/quality/REVIEW_2026-12-10.md": {
@@ -1216,7 +1216,7 @@
       "hash": "1bb75d9ef9929154",
       "size": 2741,
       "mtimeMs": 1796918915257.885,
-      "updatedAt": "2026-12-11T11:13:01.738Z",
+      "updatedAt": "2026-12-11T11:19:50.107Z",
       "source": "scan"
     },
     "docs/testing/JMH_BENCHMARKING_GUIDE.md": {
@@ -1225,7 +1225,7 @@
       "hash": "0d9989921bf7c0aa",
       "size": 4358,
       "mtimeMs": 1796918915257.885,
-      "updatedAt": "2026-12-11T11:13:01.739Z",
+      "updatedAt": "2026-12-11T11:19:50.107Z",
       "source": "scan"
     },
     "docs/testing/PITCH_DETECTION_ANALYSIS.md": {
@@ -1234,7 +1234,7 @@
       "hash": "9135ebafb89abd6f",
       "size": 14765,
       "mtimeMs": 1796918411341.1382,
-      "updatedAt": "2026-12-11T11:13:01.739Z",
+      "updatedAt": "2026-12-11T11:19:50.108Z",
       "source": "scan"
     },
     "docs/testing/VALIDATION_FRAMEWORK.md": {
@@ -1243,7 +1243,7 @@
       "hash": "6194b181a8dead26",
       "size": 2283,
       "mtimeMs": 1796918225580.8884,
-      "updatedAt": "2026-12-11T11:13:01.739Z",
+      "updatedAt": "2026-12-11T11:19:50.108Z",
       "source": "scan"
     },
     "DOCUMENTATION_INDEX.md": {
@@ -1252,7 +1252,7 @@
       "hash": "925bd9afa633870f",
       "size": 1621,
       "mtimeMs": 1796919508172.676,
-      "updatedAt": "2026-12-11T11:13:01.739Z",
+      "updatedAt": "2026-12-11T11:19:50.108Z",
       "source": "scan"
     },
     "LICENSE": {
@@ -1261,7 +1261,7 @@
       "hash": "436a6d536138f203",
       "size": 1235,
       "mtimeMs": 1796811128876.404,
-      "updatedAt": "2026-12-11T11:13:01.739Z",
+      "updatedAt": "2026-12-11T11:19:50.108Z",
       "source": "scan"
     },
     "pom.xml": {
@@ -1270,7 +1270,7 @@
       "hash": "17b135f3903cad9a",
       "size": 13928,
       "mtimeMs": 1796827288921.4482,
-      "updatedAt": "2026-12-11T11:13:01.740Z",
+      "updatedAt": "2026-12-11T11:19:50.108Z",
       "source": "scan"
     },
     "README.md": {
@@ -1279,7 +1279,7 @@
       "hash": "6c982570221b9e31",
       "size": 4074,
       "mtimeMs": 1796911348643.5447,
-      "updatedAt": "2026-12-11T11:13:01.740Z",
+      "updatedAt": "2026-12-11T11:19:50.108Z",
       "source": "scan"
     },
     "REFACTORING_SUMMARY.md": {
@@ -1288,7 +1288,7 @@
       "hash": "6ee5c49d06fc174b",
       "size": 7190,
       "mtimeMs": 1796911130404.6987,
-      "updatedAt": "2026-12-11T11:13:01.740Z",
+      "updatedAt": "2026-12-11T11:19:50.109Z",
       "source": "scan"
     },
     "run_tests.bat": {
@@ -1297,7 +1297,7 @@
       "hash": "3f0e534bda48dde9",
       "size": 5785,
       "mtimeMs": 1796910165229.054,
-      "updatedAt": "2026-12-11T11:13:01.740Z",
+      "updatedAt": "2026-12-11T11:19:50.109Z",
       "source": "scan"
     },
     "run-jmh-benchmarks.bat": {
@@ -1306,7 +1306,7 @@
       "hash": "abea42d6c83e33ff",
       "size": 1504,
       "mtimeMs": 1796918747658.724,
-      "updatedAt": "2026-12-11T11:13:01.740Z",
+      "updatedAt": "2026-12-11T11:19:50.109Z",
       "source": "scan"
     },
     "run-jmh-benchmarks.sh": {
@@ -1315,7 +1315,7 @@
       "hash": "f75645797fc23435",
       "size": 1395,
       "mtimeMs": 1796918747658.724,
-      "updatedAt": "2026-12-11T11:13:01.741Z",
+      "updatedAt": "2026-12-11T11:19:50.109Z",
       "source": "scan"
     },
     "spotbugs-exclude.xml": {
@@ -1324,7 +1324,7 @@
       "hash": "0a020cc8291c187f",
       "size": 143,
       "mtimeMs": 1796811128910.677,
-      "updatedAt": "2026-12-11T11:13:01.741Z",
+      "updatedAt": "2026-12-11T11:19:50.109Z",
       "source": "scan"
     },
     "src/main/java/com/fft/core/BitReversalCache.java": {
@@ -1333,7 +1333,7 @@
       "hash": "e31f17591bc4d299",
       "size": 5136,
       "mtimeMs": 1796913256631.0212,
-      "updatedAt": "2026-12-11T11:13:01.743Z",
+      "updatedAt": "2026-12-11T11:19:50.111Z",
       "source": "scan",
       "symbols": [
         {
@@ -1415,7 +1415,7 @@
       "hash": "87f4e67520202170",
       "size": 4527,
       "mtimeMs": 1796913676178.6326,
-      "updatedAt": "2026-12-11T11:13:01.743Z",
+      "updatedAt": "2026-12-11T11:19:50.111Z",
       "source": "scan",
       "symbols": [
         {
@@ -1476,7 +1476,7 @@
       "hash": "febfbc570f8e7945",
       "size": 9092,
       "mtimeMs": 1796909084428.3628,
-      "updatedAt": "2026-12-11T11:13:01.743Z",
+      "updatedAt": "2026-12-11T11:19:50.111Z",
       "source": "scan",
       "symbols": [
         {
@@ -1545,7 +1545,7 @@
       "hash": "069fc23fd837cf34",
       "size": 668,
       "mtimeMs": 1796811128914.7026,
-      "updatedAt": "2026-12-11T11:13:01.743Z",
+      "updatedAt": "2026-12-11T11:19:50.111Z",
       "source": "scan"
     },
     "src/main/java/com/fft/core/FFTResult.java": {
@@ -1554,7 +1554,7 @@
       "hash": "6a30ec76b24bb66e",
       "size": 10363,
       "mtimeMs": 1796914349753.4744,
-      "updatedAt": "2026-12-11T11:13:01.744Z",
+      "updatedAt": "2026-12-11T11:19:50.111Z",
       "source": "scan",
       "symbols": [
         {
@@ -1700,7 +1700,7 @@
       "hash": "934ac616343f11d7",
       "size": 411,
       "mtimeMs": 1796913093996.6475,
-      "updatedAt": "2026-12-11T11:13:01.744Z",
+      "updatedAt": "2026-12-11T11:19:50.111Z",
       "source": "scan"
     },
     "src/main/java/com/fft/core/TwiddleFactorCache.java": {
@@ -1709,7 +1709,7 @@
       "hash": "6dcb527dfcfcec7c",
       "size": 5432,
       "mtimeMs": 1796913256631.0212,
-      "updatedAt": "2026-12-11T11:13:01.744Z",
+      "updatedAt": "2026-12-11T11:19:50.112Z",
       "source": "scan",
       "symbols": [
         {
@@ -1763,7 +1763,7 @@
       "hash": "6814efb2e969adef",
       "size": 23627,
       "mtimeMs": 1796913094013.8623,
-      "updatedAt": "2026-12-11T11:13:01.745Z",
+      "updatedAt": "2026-12-11T11:19:50.112Z",
       "source": "scan",
       "symbols": [
         {
@@ -1972,7 +1972,7 @@
       "hash": "267e3e538a77f749",
       "size": 446,
       "mtimeMs": 1796913093996.6475,
-      "updatedAt": "2026-12-11T11:13:01.745Z",
+      "updatedAt": "2026-12-11T11:19:50.112Z",
       "source": "scan"
     },
     "src/main/java/com/fft/demo/ParsonsCodeUtils.java": {
@@ -1981,7 +1981,7 @@
       "hash": "9d527735ba0eb12b",
       "size": 14704,
       "mtimeMs": 1796913094013.8623,
-      "updatedAt": "2026-12-11T11:13:01.745Z",
+      "updatedAt": "2026-12-11T11:19:50.113Z",
       "source": "scan",
       "symbols": [
         {
@@ -2085,7 +2085,7 @@
       "hash": "e1348557ec654f7d",
       "size": 28325,
       "mtimeMs": 1796913094013.8623,
-      "updatedAt": "2026-12-11T11:13:01.745Z",
+      "updatedAt": "2026-12-11T11:19:50.113Z",
       "source": "scan",
       "symbols": [
         {
@@ -2273,7 +2273,7 @@
       "hash": "ec2a5dae7cc9444b",
       "size": 24058,
       "mtimeMs": 1796913094013.8623,
-      "updatedAt": "2026-12-11T11:13:01.746Z",
+      "updatedAt": "2026-12-11T11:19:50.113Z",
       "source": "scan",
       "symbols": [
         {
@@ -2405,7 +2405,7 @@
       "hash": "1593c4948d884ea7",
       "size": 7295,
       "mtimeMs": 1796811128917.5022,
-      "updatedAt": "2026-12-11T11:13:01.746Z",
+      "updatedAt": "2026-12-11T11:19:50.113Z",
       "source": "scan",
       "symbols": [
         {
@@ -2467,7 +2467,7 @@
       "hash": "dc4f9d725e6b4906",
       "size": 19373,
       "mtimeMs": 1796812803329.8628,
-      "updatedAt": "2026-12-11T11:13:01.746Z",
+      "updatedAt": "2026-12-11T11:19:50.113Z",
       "source": "scan",
       "symbols": [
         {
@@ -2613,7 +2613,7 @@
       "hash": "92cfeffb6342ad6b",
       "size": 86382,
       "mtimeMs": 1796913094013.8623,
-      "updatedAt": "2026-12-11T11:13:01.747Z",
+      "updatedAt": "2026-12-11T11:19:50.114Z",
       "source": "scan",
       "symbols": [
         {
@@ -2836,7 +2836,7 @@
       "hash": "3c3dbd6eb468e0d9",
       "size": 10114,
       "mtimeMs": 1796911172364.8691,
-      "updatedAt": "2026-12-11T11:13:01.748Z",
+      "updatedAt": "2026-12-11T11:19:50.114Z",
       "source": "scan",
       "symbols": [
         {
@@ -2968,7 +2968,7 @@
       "hash": "da9dd1b6eca728fd",
       "size": 3569,
       "mtimeMs": 1796911172364.8691,
-      "updatedAt": "2026-12-11T11:13:01.748Z",
+      "updatedAt": "2026-12-11T11:19:50.114Z",
       "source": "scan",
       "symbols": [
         {
@@ -3043,7 +3043,7 @@
       "hash": "1edc127dbfcc724c",
       "size": 2374,
       "mtimeMs": 1796812803335.027,
-      "updatedAt": "2026-12-11T11:13:01.749Z",
+      "updatedAt": "2026-12-11T11:19:50.114Z",
       "source": "scan"
     },
     "src/main/java/com/fft/factory/FFTImplementationDiscovery.java": {
@@ -3052,7 +3052,7 @@
       "hash": "b7631efcb95ccd1a",
       "size": 16873,
       "mtimeMs": 1796913093996.6475,
-      "updatedAt": "2026-12-11T11:13:01.749Z",
+      "updatedAt": "2026-12-11T11:19:50.115Z",
       "source": "scan",
       "symbols": [
         {
@@ -3142,7 +3142,7 @@
       "hash": "3ec5c45636460579",
       "size": 618,
       "mtimeMs": 1796913093996.6475,
-      "updatedAt": "2026-12-11T11:13:01.749Z",
+      "updatedAt": "2026-12-11T11:19:50.115Z",
       "source": "scan"
     },
     "src/main/java/com/fft/optimized/FFTOptimized1024.java": {
@@ -3151,7 +3151,7 @@
       "hash": "6f7d95c486cd5de8",
       "size": 4367,
       "mtimeMs": 1796830734980.653,
-      "updatedAt": "2026-12-11T11:13:01.750Z",
+      "updatedAt": "2026-12-11T11:19:50.115Z",
       "source": "scan",
       "symbols": [
         {
@@ -3212,7 +3212,7 @@
       "hash": "5ef5f4ca451fed99",
       "size": 4339,
       "mtimeMs": 1796829277872.8335,
-      "updatedAt": "2026-12-11T11:13:01.750Z",
+      "updatedAt": "2026-12-11T11:19:50.116Z",
       "source": "scan",
       "symbols": [
         {
@@ -3273,7 +3273,7 @@
       "hash": "15c4805aab8b6e20",
       "size": 4289,
       "mtimeMs": 1796829260325.2751,
-      "updatedAt": "2026-12-11T11:13:01.751Z",
+      "updatedAt": "2026-12-11T11:19:50.116Z",
       "source": "scan",
       "symbols": [
         {
@@ -3334,7 +3334,7 @@
       "hash": "e2dea386eb3e9deb",
       "size": 4394,
       "mtimeMs": 1796830734877.2876,
-      "updatedAt": "2026-12-11T11:13:01.751Z",
+      "updatedAt": "2026-12-11T11:19:50.116Z",
       "source": "scan",
       "symbols": [
         {
@@ -3395,7 +3395,7 @@
       "hash": "c12ed4500ca05101",
       "size": 4376,
       "mtimeMs": 1796830734994.0095,
-      "updatedAt": "2026-12-11T11:13:01.751Z",
+      "updatedAt": "2026-12-11T11:19:50.116Z",
       "source": "scan",
       "symbols": [
         {
@@ -3456,7 +3456,7 @@
       "hash": "75b412efcc1b649d",
       "size": 4348,
       "mtimeMs": 1796830734953.7764,
-      "updatedAt": "2026-12-11T11:13:01.751Z",
+      "updatedAt": "2026-12-11T11:19:50.116Z",
       "source": "scan",
       "symbols": [
         {
@@ -3517,7 +3517,7 @@
       "hash": "2cf0bf002ff0cc76",
       "size": 4314,
       "mtimeMs": 1796829277825.672,
-      "updatedAt": "2026-12-11T11:13:01.752Z",
+      "updatedAt": "2026-12-11T11:19:50.116Z",
       "source": "scan",
       "symbols": [
         {
@@ -3578,7 +3578,7 @@
       "hash": "3e3a6a559845bc87",
       "size": 4403,
       "mtimeMs": 1796830734901.5764,
-      "updatedAt": "2026-12-11T11:13:01.752Z",
+      "updatedAt": "2026-12-11T11:19:50.117Z",
       "source": "scan",
       "symbols": [
         {
@@ -3639,7 +3639,7 @@
       "hash": "b3a0dd44b612478b",
       "size": 4375,
       "mtimeMs": 1796830735006.2144,
-      "updatedAt": "2026-12-11T11:13:01.752Z",
+      "updatedAt": "2026-12-11T11:19:50.118Z",
       "source": "scan",
       "symbols": [
         {
@@ -3700,7 +3700,7 @@
       "hash": "fed4b3dcea63d5e3",
       "size": 4348,
       "mtimeMs": 1796830734967.4917,
-      "updatedAt": "2026-12-11T11:13:01.752Z",
+      "updatedAt": "2026-12-11T11:19:50.118Z",
       "source": "scan",
       "symbols": [
         {
@@ -3761,7 +3761,7 @@
       "hash": "34dc21dd66fb0144",
       "size": 4320,
       "mtimeMs": 1796829277849.452,
-      "updatedAt": "2026-12-11T11:13:01.752Z",
+      "updatedAt": "2026-12-11T11:19:50.118Z",
       "source": "scan",
       "symbols": [
         {
@@ -3822,7 +3822,7 @@
       "hash": "f7afa30b8fff3e14",
       "size": 4403,
       "mtimeMs": 1796830734926.4822,
-      "updatedAt": "2026-12-11T11:13:01.753Z",
+      "updatedAt": "2026-12-11T11:19:50.118Z",
       "source": "scan",
       "symbols": [
         {
@@ -3883,7 +3883,7 @@
       "hash": "a9464dbe6b795f0a",
       "size": 7145,
       "mtimeMs": 1796826050334.2095,
-      "updatedAt": "2026-12-11T11:13:01.753Z",
+      "updatedAt": "2026-12-11T11:19:50.119Z",
       "source": "scan",
       "symbols": [
         {
@@ -3945,7 +3945,7 @@
       "hash": "0fd3f94f7242e53f",
       "size": 4375,
       "mtimeMs": 1796830734852.3867,
-      "updatedAt": "2026-12-11T11:13:01.753Z",
+      "updatedAt": "2026-12-11T11:19:50.119Z",
       "source": "scan",
       "symbols": [
         {
@@ -4006,7 +4006,7 @@
       "hash": "05676133cd98b28e",
       "size": 579,
       "mtimeMs": 1796911172364.8691,
-      "updatedAt": "2026-12-11T11:13:01.753Z",
+      "updatedAt": "2026-12-11T11:19:50.119Z",
       "source": "scan"
     },
     "src/main/java/com/fft/package-info.java": {
@@ -4015,7 +4015,7 @@
       "hash": "533a741778b0e464",
       "size": 423,
       "mtimeMs": 1796913093996.6475,
-      "updatedAt": "2026-12-11T11:13:01.753Z",
+      "updatedAt": "2026-12-11T11:19:50.119Z",
       "source": "scan"
     },
     "src/main/java/com/fft/utils/AudioAlgorithmConstants.java": {
@@ -4024,7 +4024,7 @@
       "hash": "ad61b6e3339b51b0",
       "size": 5998,
       "mtimeMs": 1796812404446.5745,
-      "updatedAt": "2026-12-11T11:13:01.754Z",
+      "updatedAt": "2026-12-11T11:19:50.120Z",
       "source": "scan",
       "symbols": [
         {
@@ -4050,7 +4050,7 @@
       "hash": "1aff734052d55da7",
       "size": 2657,
       "mtimeMs": 1796811128927.4795,
-      "updatedAt": "2026-12-11T11:13:01.754Z",
+      "updatedAt": "2026-12-11T11:19:50.120Z",
       "source": "scan",
       "symbols": [
         {
@@ -4076,7 +4076,7 @@
       "hash": "e16ef2f6b9c7665b",
       "size": 12623,
       "mtimeMs": 1796914349753.4744,
-      "updatedAt": "2026-12-11T11:13:01.754Z",
+      "updatedAt": "2026-12-11T11:19:50.120Z",
       "source": "scan",
       "symbols": [
         {
@@ -4222,7 +4222,7 @@
       "hash": "ff376a7615a2ba8b",
       "size": 13927,
       "mtimeMs": 1796914349753.4744,
-      "updatedAt": "2026-12-11T11:13:01.755Z",
+      "updatedAt": "2026-12-11T11:19:50.121Z",
       "source": "scan",
       "symbols": [
         {
@@ -4368,7 +4368,7 @@
       "hash": "621fc0544dd8c7d1",
       "size": 10607,
       "mtimeMs": 1796913657688.5283,
-      "updatedAt": "2026-12-11T11:13:01.755Z",
+      "updatedAt": "2026-12-11T11:19:50.121Z",
       "source": "scan",
       "symbols": [
         {
@@ -4493,7 +4493,7 @@
       "hash": "36b71a0e6c076015",
       "size": 533,
       "mtimeMs": 1796913093996.6475,
-      "updatedAt": "2026-12-11T11:13:01.755Z",
+      "updatedAt": "2026-12-11T11:19:50.121Z",
       "source": "scan"
     },
     "src/main/java/com/fft/utils/PitchDetectionUtils.java": {
@@ -4502,7 +4502,7 @@
       "hash": "0dcc8d3c0188f1a0",
       "size": 28739,
       "mtimeMs": 1796918335271.3494,
-      "updatedAt": "2026-12-11T11:13:01.755Z",
+      "updatedAt": "2026-12-11T11:19:50.122Z",
       "source": "scan",
       "symbols": [
         {
@@ -4669,7 +4669,7 @@
       "hash": "6a84b000755254dd",
       "size": 9290,
       "mtimeMs": 1796811128933.4722,
-      "updatedAt": "2026-12-11T11:13:01.756Z",
+      "updatedAt": "2026-12-11T11:19:50.122Z",
       "source": "scan"
     },
     "src/test/java/com/fft/analysis/PitchDetectionAccuracyTest.java": {
@@ -4678,7 +4678,7 @@
       "hash": "51f679793a54842f",
       "size": 19427,
       "mtimeMs": 1796913094027.8916,
-      "updatedAt": "2026-12-11T11:13:01.758Z",
+      "updatedAt": "2026-12-11T11:19:50.123Z",
       "source": "scan",
       "symbols": [
         {
@@ -4782,7 +4782,7 @@
       "hash": "57735b2db448ad49",
       "size": 21055,
       "mtimeMs": 1796813879838.6155,
-      "updatedAt": "2026-12-11T11:13:01.758Z",
+      "updatedAt": "2026-12-11T11:19:50.124Z",
       "source": "scan",
       "symbols": [
         {
@@ -4802,7 +4802,7 @@
       "hash": "760f05c2de0cd9be",
       "size": 5967,
       "mtimeMs": 1796811128938.994,
-      "updatedAt": "2026-12-11T11:13:01.759Z",
+      "updatedAt": "2026-12-11T11:19:50.125Z",
       "source": "scan",
       "symbols": [
         {
@@ -4877,7 +4877,7 @@
       "hash": "c9f126c1dddbff27",
       "size": 8767,
       "mtimeMs": 1796909084582.3076,
-      "updatedAt": "2026-12-11T11:13:01.759Z",
+      "updatedAt": "2026-12-11T11:19:50.125Z",
       "source": "scan",
       "symbols": [
         {
@@ -4897,7 +4897,7 @@
       "hash": "c67d10001b1cedd8",
       "size": 7821,
       "mtimeMs": 1796811128941.0044,
-      "updatedAt": "2026-12-11T11:13:01.759Z",
+      "updatedAt": "2026-12-11T11:19:50.125Z",
       "source": "scan",
       "symbols": [
         {
@@ -4938,7 +4938,7 @@
       "hash": "7daca1a52a2cf2a2",
       "size": 9006,
       "mtimeMs": 1796811128941.0044,
-      "updatedAt": "2026-12-11T11:13:01.759Z",
+      "updatedAt": "2026-12-11T11:19:50.125Z",
       "source": "scan",
       "symbols": [
         {
@@ -5000,7 +5000,7 @@
       "hash": "b6ed5a90ded3c867",
       "size": 4747,
       "mtimeMs": 1796812950396.5796,
-      "updatedAt": "2026-12-11T11:13:01.760Z",
+      "updatedAt": "2026-12-11T11:19:50.125Z",
       "source": "scan",
       "symbols": [
         {
@@ -5061,7 +5061,7 @@
       "hash": "7bf891fac249ad85",
       "size": 7448,
       "mtimeMs": 1796811128942.8098,
-      "updatedAt": "2026-12-11T11:13:01.760Z",
+      "updatedAt": "2026-12-11T11:19:50.125Z",
       "source": "scan",
       "symbols": [
         {
@@ -5165,7 +5165,7 @@
       "hash": "61fd33cf6f41e0dc",
       "size": 1450,
       "mtimeMs": 1796811128942.8098,
-      "updatedAt": "2026-12-11T11:13:01.760Z",
+      "updatedAt": "2026-12-11T11:19:50.126Z",
       "source": "scan"
     },
     "src/test/java/com/fft/core/FFTResultTest.java": {
@@ -5174,7 +5174,7 @@
       "hash": "c8a83bf91761ab1a",
       "size": 8919,
       "mtimeMs": 1796811128942.8098,
-      "updatedAt": "2026-12-11T11:13:01.760Z",
+      "updatedAt": "2026-12-11T11:19:50.126Z",
       "source": "scan",
       "symbols": [
         {
@@ -5299,7 +5299,7 @@
       "hash": "eb49f70dc16863bf",
       "size": 2828,
       "mtimeMs": 1796831698655.9639,
-      "updatedAt": "2026-12-11T11:13:01.760Z",
+      "updatedAt": "2026-12-11T11:19:50.126Z",
       "source": "scan",
       "symbols": [
         {
@@ -5367,7 +5367,7 @@
       "hash": "ccee953bdfb778e8",
       "size": 12206,
       "mtimeMs": 1796828969773.02,
-      "updatedAt": "2026-12-11T11:13:01.761Z",
+      "updatedAt": "2026-12-11T11:19:50.126Z",
       "source": "scan",
       "symbols": [
         {
@@ -5520,7 +5520,7 @@
       "hash": "ffcca02a9323965b",
       "size": 2438,
       "mtimeMs": 1796811128944.8174,
-      "updatedAt": "2026-12-11T11:13:01.761Z",
+      "updatedAt": "2026-12-11T11:19:50.127Z",
       "source": "scan",
       "symbols": [
         {
@@ -5553,7 +5553,7 @@
       "hash": "b7f16f46ed4a08cb",
       "size": 3967,
       "mtimeMs": 1796811128944.8174,
-      "updatedAt": "2026-12-11T11:13:01.761Z",
+      "updatedAt": "2026-12-11T11:19:50.127Z",
       "source": "scan",
       "symbols": [
         {
@@ -5572,7 +5572,7 @@
       "hash": "864b19b61a32b2d9",
       "size": 7469,
       "mtimeMs": 1796811128944.8174,
-      "updatedAt": "2026-12-11T11:13:01.762Z",
+      "updatedAt": "2026-12-11T11:19:50.127Z",
       "source": "scan",
       "symbols": [
         {
@@ -5669,7 +5669,7 @@
       "hash": "56453613e677ffa6",
       "size": 6957,
       "mtimeMs": 1796811128944.8174,
-      "updatedAt": "2026-12-11T11:13:01.762Z",
+      "updatedAt": "2026-12-11T11:19:50.127Z",
       "source": "scan",
       "symbols": [
         {
@@ -5744,7 +5744,7 @@
       "hash": "991d7b10724ea48a",
       "size": 11326,
       "mtimeMs": 1796811128944.8174,
-      "updatedAt": "2026-12-11T11:13:01.762Z",
+      "updatedAt": "2026-12-11T11:19:50.128Z",
       "source": "scan",
       "symbols": [
         {
@@ -5764,7 +5764,7 @@
       "hash": "c6f1400e578edb6f",
       "size": 20887,
       "mtimeMs": 1796811128944.8174,
-      "updatedAt": "2026-12-11T11:13:01.762Z",
+      "updatedAt": "2026-12-11T11:19:50.128Z",
       "source": "scan",
       "symbols": [
         {
@@ -5791,7 +5791,7 @@
       "hash": "5d4d192327a6e52d",
       "size": 16640,
       "mtimeMs": 1796811128944.8174,
-      "updatedAt": "2026-12-11T11:13:01.762Z",
+      "updatedAt": "2026-12-11T11:19:50.128Z",
       "source": "scan",
       "symbols": [
         {
@@ -5867,7 +5867,7 @@
       "hash": "a206ffc70ebce8c5",
       "size": 18032,
       "mtimeMs": 1796811128948.1736,
-      "updatedAt": "2026-12-11T11:13:01.763Z",
+      "updatedAt": "2026-12-11T11:19:50.128Z",
       "source": "scan",
       "symbols": [
         {
@@ -5887,7 +5887,7 @@
       "hash": "1ec5a441826a790d",
       "size": 5219,
       "mtimeMs": 1796811128948.6016,
-      "updatedAt": "2026-12-11T11:13:01.763Z",
+      "updatedAt": "2026-12-11T11:19:50.129Z",
       "source": "scan",
       "symbols": [
         {
@@ -5934,7 +5934,7 @@
       "hash": "e031404cf40d9325",
       "size": 16050,
       "mtimeMs": 1796811128948.6016,
-      "updatedAt": "2026-12-11T11:13:01.763Z",
+      "updatedAt": "2026-12-11T11:19:50.129Z",
       "source": "scan",
       "symbols": [
         {
@@ -5968,7 +5968,7 @@
       "hash": "1e8a87f9e576a8d7",
       "size": 28452,
       "mtimeMs": 1796811128949.6082,
-      "updatedAt": "2026-12-11T11:13:01.764Z",
+      "updatedAt": "2026-12-11T11:19:50.129Z",
       "source": "scan",
       "symbols": [
         {
@@ -6009,7 +6009,7 @@
       "hash": "a41fe1a5d77af8cf",
       "size": 8069,
       "mtimeMs": 1796811128949.6082,
-      "updatedAt": "2026-12-11T11:13:01.764Z",
+      "updatedAt": "2026-12-11T11:19:50.129Z",
       "source": "scan",
       "symbols": [
         {
@@ -6113,7 +6113,7 @@
       "hash": "5b63f4583ee161e7",
       "size": 7685,
       "mtimeMs": 1796811128949.6082,
-      "updatedAt": "2026-12-11T11:13:01.765Z",
+      "updatedAt": "2026-12-11T11:19:50.130Z",
       "source": "scan",
       "symbols": [
         {
@@ -6189,7 +6189,7 @@
       "hash": "92e7975f73f3ad01",
       "size": 8954,
       "mtimeMs": 1796814034471.1162,
-      "updatedAt": "2026-12-11T11:13:01.765Z",
+      "updatedAt": "2026-12-11T11:19:50.130Z",
       "source": "scan",
       "symbols": [
         {
@@ -6209,7 +6209,7 @@
       "hash": "316382a625cab86f",
       "size": 13039,
       "mtimeMs": 1796813907376.612,
-      "updatedAt": "2026-12-11T11:13:01.765Z",
+      "updatedAt": "2026-12-11T11:19:50.130Z",
       "source": "scan",
       "symbols": [
         {
@@ -6236,7 +6236,7 @@
       "hash": "f4750dd1603d4aaf",
       "size": 12200,
       "mtimeMs": 1796813907380.3118,
-      "updatedAt": "2026-12-11T11:13:01.766Z",
+      "updatedAt": "2026-12-11T11:19:50.130Z",
       "source": "scan",
       "symbols": [
         {
@@ -6263,7 +6263,7 @@
       "hash": "f0ca6f22621d98f3",
       "size": 5204,
       "mtimeMs": 1796829767493.343,
-      "updatedAt": "2026-12-11T11:13:01.766Z",
+      "updatedAt": "2026-12-11T11:19:50.131Z",
       "source": "scan",
       "symbols": [
         {
@@ -6345,7 +6345,7 @@
       "hash": "8687119c13acfda7",
       "size": 5183,
       "mtimeMs": 1796829328341.778,
-      "updatedAt": "2026-12-11T11:13:01.766Z",
+      "updatedAt": "2026-12-11T11:19:50.131Z",
       "source": "scan",
       "symbols": [
         {
@@ -6427,7 +6427,7 @@
       "hash": "09faec31c294a474",
       "size": 5225,
       "mtimeMs": 1796830734889.1438,
-      "updatedAt": "2026-12-11T11:13:01.767Z",
+      "updatedAt": "2026-12-11T11:19:50.131Z",
       "source": "scan",
       "symbols": [
         {
@@ -6509,7 +6509,7 @@
       "hash": "37e1122bb0d06fc7",
       "size": 8166,
       "mtimeMs": 1796811128951.6172,
-      "updatedAt": "2026-12-11T11:13:01.767Z",
+      "updatedAt": "2026-12-11T11:19:50.132Z",
       "source": "scan",
       "symbols": [
         {
@@ -6606,7 +6606,7 @@
       "hash": "7acf7ca2400fefed",
       "size": 5204,
       "mtimeMs": 1796829767517.17,
-      "updatedAt": "2026-12-11T11:13:01.767Z",
+      "updatedAt": "2026-12-11T11:19:50.132Z",
       "source": "scan",
       "symbols": [
         {
@@ -6688,7 +6688,7 @@
       "hash": "d71d20cc52258b7d",
       "size": 5183,
       "mtimeMs": 1796829767442.5896,
-      "updatedAt": "2026-12-11T11:13:01.767Z",
+      "updatedAt": "2026-12-11T11:19:50.132Z",
       "source": "scan",
       "symbols": [
         {
@@ -6770,7 +6770,7 @@
       "hash": "ea0fef80555d158c",
       "size": 5225,
       "mtimeMs": 1796830734913.5322,
-      "updatedAt": "2026-12-11T11:13:01.768Z",
+      "updatedAt": "2026-12-11T11:19:50.132Z",
       "source": "scan",
       "symbols": [
         {
@@ -6852,7 +6852,7 @@
       "hash": "0ef7286d2de7770d",
       "size": 5162,
       "mtimeMs": 1796829328318.8657,
-      "updatedAt": "2026-12-11T11:13:01.768Z",
+      "updatedAt": "2026-12-11T11:19:50.132Z",
       "source": "scan",
       "symbols": [
         {
@@ -6934,7 +6934,7 @@
       "hash": "405092045d8d3f76",
       "size": 5204,
       "mtimeMs": 1796829767542.954,
-      "updatedAt": "2026-12-11T11:13:01.769Z",
+      "updatedAt": "2026-12-11T11:19:50.133Z",
       "source": "scan",
       "symbols": [
         {
@@ -7016,7 +7016,7 @@
       "hash": "2df4219db75ce75c",
       "size": 5183,
       "mtimeMs": 1796829767466.9224,
-      "updatedAt": "2026-12-11T11:13:01.769Z",
+      "updatedAt": "2026-12-11T11:19:50.133Z",
       "source": "scan",
       "symbols": [
         {
@@ -7098,7 +7098,7 @@
       "hash": "29119e55522932a4",
       "size": 5162,
       "mtimeMs": 1796829328331.0022,
-      "updatedAt": "2026-12-11T11:13:01.769Z",
+      "updatedAt": "2026-12-11T11:19:50.133Z",
       "source": "scan",
       "symbols": [
         {
@@ -7180,7 +7180,7 @@
       "hash": "d29ac4d60936a757",
       "size": 5225,
       "mtimeMs": 1796830734938.44,
-      "updatedAt": "2026-12-11T11:13:01.770Z",
+      "updatedAt": "2026-12-11T11:19:50.133Z",
       "source": "scan",
       "symbols": [
         {
@@ -7262,7 +7262,7 @@
       "hash": "d2f2cb26dfcf7a55",
       "size": 5204,
       "mtimeMs": 1796830734864.9082,
-      "updatedAt": "2026-12-11T11:13:01.770Z",
+      "updatedAt": "2026-12-11T11:19:50.133Z",
       "source": "scan",
       "symbols": [
         {
@@ -7344,7 +7344,7 @@
       "hash": "7c1ff3c5164c4f6b",
       "size": 9028,
       "mtimeMs": 1796811128954.928,
-      "updatedAt": "2026-12-11T11:13:01.770Z",
+      "updatedAt": "2026-12-11T11:19:50.133Z",
       "source": "scan",
       "symbols": [
         {
@@ -7448,7 +7448,7 @@
       "hash": "b36dc4711e2a678d",
       "size": 15457,
       "mtimeMs": 1796813935255.5894,
-      "updatedAt": "2026-12-11T11:13:01.771Z",
+      "updatedAt": "2026-12-11T11:19:50.134Z",
       "source": "scan",
       "symbols": [
         {
@@ -7496,7 +7496,7 @@
       "hash": "9fe7f8049c8bb77d",
       "size": 7065,
       "mtimeMs": 1796829390136.4758,
-      "updatedAt": "2026-12-11T11:13:01.771Z",
+      "updatedAt": "2026-12-11T11:19:50.134Z",
       "source": "scan",
       "symbols": [
         {
@@ -7586,7 +7586,7 @@
       "hash": "f18cfc1eb81ef665",
       "size": 3850,
       "mtimeMs": 1796811128957.8757,
-      "updatedAt": "2026-12-11T11:13:01.772Z",
+      "updatedAt": "2026-12-11T11:19:50.135Z",
       "source": "scan",
       "symbols": [
         {
@@ -7640,7 +7640,7 @@
       "hash": "5c57c740b1902721",
       "size": 6649,
       "mtimeMs": 1796811128957.8757,
-      "updatedAt": "2026-12-11T11:13:01.772Z",
+      "updatedAt": "2026-12-11T11:19:50.135Z",
       "source": "scan",
       "symbols": [
         {
@@ -7736,7 +7736,7 @@
       "hash": "093a3baec2174728",
       "size": 2071,
       "mtimeMs": 1796824269471.618,
-      "updatedAt": "2026-12-11T11:13:01.772Z",
+      "updatedAt": "2026-12-11T11:19:50.135Z",
       "source": "scan",
       "symbols": [
         {
@@ -7769,7 +7769,7 @@
       "hash": "ad8345ffe1d3be75",
       "size": 3832,
       "mtimeMs": 1796919247337.9373,
-      "updatedAt": "2026-12-11T11:13:01.772Z",
+      "updatedAt": "2026-12-11T11:19:50.135Z",
       "source": "scan",
       "symbols": [
         {
@@ -7823,7 +7823,7 @@
       "hash": "7f7162265a48d766",
       "size": 4193,
       "mtimeMs": 1796811128957.8757,
-      "updatedAt": "2026-12-11T11:13:01.773Z",
+      "updatedAt": "2026-12-11T11:19:50.135Z",
       "source": "scan",
       "symbols": [
         {
@@ -7905,7 +7905,7 @@
       "hash": "f4ac76f95e9a5b9a",
       "size": 1114,
       "mtimeMs": 1796811128957.8757,
-      "updatedAt": "2026-12-11T11:13:01.773Z",
+      "updatedAt": "2026-12-11T11:19:50.136Z",
       "source": "scan"
     },
     "src/test/java/com/fft/performance/SimpleProfilingTest.java": {
@@ -7914,7 +7914,7 @@
       "hash": "44f7fdea8d3c68a4",
       "size": 13618,
       "mtimeMs": 1796811128957.8757,
-      "updatedAt": "2026-12-11T11:13:01.774Z",
+      "updatedAt": "2026-12-11T11:19:50.136Z",
       "source": "scan",
       "symbols": [
         {
@@ -8060,7 +8060,7 @@
       "hash": "0ea0f902ab7de307",
       "size": 18960,
       "mtimeMs": 1796918335271.3494,
-      "updatedAt": "2026-12-11T11:13:01.775Z",
+      "updatedAt": "2026-12-11T11:19:50.136Z",
       "source": "scan",
       "symbols": [
         {
@@ -8101,7 +8101,7 @@
       "hash": "3af194ff5f29b80c",
       "size": 14140,
       "mtimeMs": 1796813907389.173,
-      "updatedAt": "2026-12-11T11:13:01.776Z",
+      "updatedAt": "2026-12-11T11:19:50.137Z",
       "source": "scan",
       "symbols": [
         {
@@ -8121,7 +8121,7 @@
       "hash": "175afc55d0bba1f5",
       "size": 11493,
       "mtimeMs": 1796811128935.4788,
-      "updatedAt": "2026-12-11T11:13:01.776Z",
+      "updatedAt": "2026-12-11T11:19:50.137Z",
       "source": "scan",
       "symbols": [
         {
@@ -8246,7 +8246,7 @@
       "hash": "77d3617f5a9d1d18",
       "size": 3183,
       "mtimeMs": 1796811128935.4788,
-      "updatedAt": "2026-12-11T11:13:01.776Z",
+      "updatedAt": "2026-12-11T11:19:50.137Z",
       "source": "scan",
       "symbols": [
         {
@@ -8286,7 +8286,7 @@
       "hash": "29f75626d8477e7a",
       "size": 10643,
       "mtimeMs": 1796812404476.3423,
-      "updatedAt": "2026-12-11T11:13:01.777Z",
+      "updatedAt": "2026-12-11T11:19:50.138Z",
       "source": "scan",
       "symbols": [
         {
@@ -8509,7 +8509,7 @@
       "hash": "ec5a973c37e1aad8",
       "size": 10778,
       "mtimeMs": 1796811128962.5603,
-      "updatedAt": "2026-12-11T11:13:01.777Z",
+      "updatedAt": "2026-12-11T11:19:50.138Z",
       "source": "scan",
       "symbols": [
         {
@@ -8732,7 +8732,7 @@
       "hash": "17e49ff32383e248",
       "size": 17709,
       "mtimeMs": 1796828298711.1062,
-      "updatedAt": "2026-12-11T11:13:01.777Z",
+      "updatedAt": "2026-12-11T11:19:50.138Z",
       "source": "scan",
       "symbols": [
         {
@@ -8955,7 +8955,7 @@
       "hash": "ffce82396f1042e6",
       "size": 9980,
       "mtimeMs": 1796832655504.5127,
-      "updatedAt": "2026-12-11T11:13:01.778Z",
+      "updatedAt": "2026-12-11T11:19:50.138Z",
       "source": "scan",
       "symbols": [
         {
@@ -9101,7 +9101,7 @@
       "hash": "f6f0a1c55a45e20d",
       "size": 19942,
       "mtimeMs": 1796833549549.389,
-      "updatedAt": "2026-12-11T11:13:01.778Z",
+      "updatedAt": "2026-12-11T11:19:50.139Z",
       "source": "scan",
       "symbols": [
         {
@@ -9324,7 +9324,7 @@
       "hash": "4aec3369618166c5",
       "size": 25886,
       "mtimeMs": 1796918306351.728,
-      "updatedAt": "2026-12-11T11:13:01.778Z",
+      "updatedAt": "2026-12-11T11:19:50.139Z",
       "source": "scan",
       "symbols": [
         {
@@ -9372,7 +9372,7 @@
       "hash": "dcbd4889bac07d42",
       "size": 9986,
       "mtimeMs": 1796918225580.8884,
-      "updatedAt": "2026-12-11T11:13:01.779Z",
+      "updatedAt": "2026-12-11T11:19:50.139Z",
       "source": "scan",
       "symbols": [
         {
@@ -9441,7 +9441,7 @@
       "hash": "b2f81591eb2817d5",
       "size": 10615,
       "mtimeMs": 1796918165924.8533,
-      "updatedAt": "2026-12-11T11:13:01.779Z",
+      "updatedAt": "2026-12-11T11:19:50.139Z",
       "source": "scan",
       "symbols": [
         {
@@ -9566,7 +9566,7 @@
       "hash": "09852eabcdc69aba",
       "size": 43913,
       "mtimeMs": 1796914349753.4744,
-      "updatedAt": "2026-12-11T11:13:01.779Z",
+      "updatedAt": "2026-12-11T11:19:50.140Z",
       "source": "scan"
     }
   },

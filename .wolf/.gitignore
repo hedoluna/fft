@@ -1,6 +1,11 @@
 # OpenWolf: machine-local state (committed state: cerebrum.md, STATUS.md,
-# memory.md, buglog.json, anatomy.md, anatomy-index.json, config.json, OPENWOLF.md)
-hooks/
+# memory.md, buglog.json, config.json, OPENWOLF.md and the hook runtime)
+/hooks/*
+!/hooks/*.js
+!/hooks/package.json
+!/hooks/runtime.json
+/anatomy.md
+/anatomy-index.json
 backups/
 cache/
 daemon.log

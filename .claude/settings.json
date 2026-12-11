@@ -6,7 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/session-start.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/session-start.js"],
             "timeout": 15
           }
         ]
@@ -18,7 +19,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/pre-read.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/pre-read.js"],
             "timeout": 5
           }
         ]
@@ -28,7 +30,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/pre-write.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/pre-write.js"],
             "timeout": 5
           }
         ]
@@ -38,7 +41,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/pre-bash.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/pre-bash.js"],
             "timeout": 5
           }
         ]
@@ -50,7 +54,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/post-read.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/post-read.js"],
             "timeout": 5
           }
         ]
@@ -60,7 +65,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/post-write.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/post-write.js"],
             "timeout": 10
           }
         ]
@@ -70,7 +76,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/post-bash.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/post-bash.js"],
             "timeout": 10
           }
         ]
@@ -82,7 +89,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/stop.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/stop.js"],
             "timeout": 10
           }
         ]
@@ -94,7 +102,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/user-prompt-submit.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/user-prompt-submit.js"],
             "timeout": 5
           }
         ]
@@ -106,7 +115,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/post-batch.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/post-batch.js"],
             "timeout": 5
           }
         ]
@@ -118,7 +128,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/precompact.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/precompact.js"],
             "timeout": 5
           }
         ]
@@ -130,7 +141,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"C:/dev/fft/.wolf/hooks/session-end.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.wolf/hooks/session-end.js"],
             "timeout": 10
           }
         ]
@@ -139,6 +151,6 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "node \"C:/dev/fft/.wolf/hooks/visibility-statusline.js\""
+    "command": "node \"${CLAUDE_PROJECT_DIR}/.wolf/hooks/visibility-statusline.js\""
   }
 }

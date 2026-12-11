@@ -4,6 +4,12 @@ You are working in an OpenWolf-managed project. These rules apply every turn.
 
 OpenWolf's hooks handle the bookkeeping: they maintain `.wolf/anatomy.md` and `.wolf/memory.md` after writes, track reads, and surface anatomy hints when you read files. Do not update those two files manually unless your agent has no OpenWolf hooks installed (Gemini CLI, Cursor).
 
+## Shared hooks and local state
+
+The project includes the OpenWolf 2.5.3 hooks and their JavaScript dependencies. Claude Code resolves their paths from the project directory, so the checkout can live anywhere. Run Claude Code from the repository root with Node.js on PATH. The scheduled daemon is configured per machine.
+
+OpenWolf regenerates the anatomy index and cron state locally. Git ignores .wolf/anatomy.md, .wolf/anatomy-index.json and .wolf/cron-state.json. Use openwolf find or a direct repository search while the index is being built.
+
 ## STATUS.md: read first, keep fresh
 
 `.wolf/STATUS.md` is the handoff document. Read it FIRST when resuming a session; use it as a starting point, then verify relevant current evidence. Keep it compact (aim for 500 words), replace obsolete state, and link detailed evidence instead of copying logs.
