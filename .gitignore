@@ -80,3 +80,6 @@ jspm_packages/
 # OpenWolf: anatomy rigenerata dai daemon pm2 (locale, non tracciare)
 .wolf/anatomy.md
 .wolf/anatomy-index.json
+
+# OpenWolf daemon (locale)
+.wolf/tests/

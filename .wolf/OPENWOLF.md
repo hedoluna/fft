@@ -8,6 +8,8 @@ OpenWolf's hooks handle the bookkeeping: they maintain `.wolf/anatomy.md` and `.
 
 The project includes the OpenWolf 2.5.3 hooks and their JavaScript dependencies. Claude Code resolves their paths from the project directory, so the checkout can live anywhere. Run Claude Code from the repository root with Node.js on PATH. The scheduled daemon is configured per machine.
 
+Run `node --test .wolf/tests/hooks.test.mjs` from the repository root to check the hook configuration and runtime. The suite copies only Git-tracked runtime files into a temporary directory, invokes the hooks from a nested directory, and checks their heartbeat for internal errors.
+
 OpenWolf regenerates the anatomy index and cron state locally. Git ignores .wolf/anatomy.md, .wolf/anatomy-index.json and .wolf/cron-state.json. Use openwolf find or a direct repository search while the index is being built.
 
 ## STATUS.md: read first, keep fresh
