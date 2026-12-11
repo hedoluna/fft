@@ -1,5 +1,5 @@
 {
-  "last_heartbeat": "2026-12-11T11:12:04.575Z",
+  "last_heartbeat": "2026-12-11T23:00:43.476Z",
   "engine_status": "running",
   "execution_log": [
     {
@@ -7,6 +7,18 @@
       "status": "success",
       "timestamp": "2026-08-31T22:00:00.473Z",
       "duration_ms": 66
+    },
+    {
+      "task_id": "anatomy-rescan",
+      "status": "success",
+      "timestamp": "2026-12-11T17:06:44.683Z",
+      "duration_ms": 525
+    },
+    {
+      "task_id": "anatomy-rescan",
+      "status": "success",
+      "timestamp": "2026-12-11T23:00:43.470Z",
+      "duration_ms": 1319
     }
   ],
   "dead_letter_queue": [],
@@ -14,7 +26,7 @@
   "schedules": {
     "anatomy-rescan": {
       "signature": "[\"0 */6 * * *\",{\"type\":\"scan_project\"}]",
-      "next_due": "2026-12-11T17:00:00.000Z"
+      "next_due": "2026-12-12T05:00:00.000Z"
     },
     "memory-consolidation": {
       "signature": "[\"0 2 * * *\",{\"type\":\"consolidate_memory\",\"params\":{\"older_than_days\":7}}]",
