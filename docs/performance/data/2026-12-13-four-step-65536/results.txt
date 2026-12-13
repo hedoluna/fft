@@ -1,0 +1,25 @@
+# Four-step 65536 prototype: validation and timing (2026-12-13)
+
+## Validation vs FFTBase (max abs error, random complex input)
+forward=true  twSign=+1  maxAbsErr=6,312e-15  (max|X|=5,030)
+forward=true  twSign=-1  maxAbsErr=6,736e+00  (max|X|=5,030)
+forward=false twSign=+1  maxAbsErr=6,761e+00  (max|X|=5,030)
+forward=false twSign=-1  maxAbsErr=6,280e-15  (max|X|=5,030)
+
+## Timing, one JVM, best-of batches (not JMH)
+round 1: FFTBase   5054,7 us | current 65536   1784,1 us | four-step   1954,0 us | four-step vs current 0,91x
+round 2: FFTBase   5270,8 us | current 65536   1828,9 us | four-step   2085,2 us | four-step vs current 0,88x
+round 3: FFTBase   4956,9 us | current 65536   1717,2 us | four-step   1983,2 us | four-step vs current 0,87x
+sink=-180.81194128557897
+
+## Strided vs contiguous leaf probe
+contiguous leaves: 260,9 us/sweep
+strided leaves   : 1598,4 us/sweep
+ratio strided/contiguous = 6,13
+sink=21.774823841057838
+strided leaves (now)        :   1403,3 us
+contiguous leaves           :    111,5 us
+gather blocked (re+im)      :     54,4 us
+gather naive   (re+im)      :     73,2 us
+blocked gather + contig     :    165,9 us  vs strided 1403,3 us
+sink=0.17498089973445682
