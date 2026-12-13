@@ -12,7 +12,8 @@
 
 # Compile test classes and generate JMH metadata
 echo "Compiling test classes and generating JMH metadata..."
-mvn clean test-compile || exit "$?"
+MVN="${MVN:-mvn}"
+"$MVN" clean test-compile || exit "$?"
 
 # Build classpath
 CP="target/test-classes:target/classes"
@@ -23,6 +24,12 @@ CP="$CP:$HOME/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math
 CP="$CP:$HOME/.m2/repository/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar"
 CP="$CP:$HOME/.m2/repository/ch/qos/logback/logback-classic/1.5.19/logback-classic-1.5.19.jar"
 CP="$CP:$HOME/.m2/repository/ch/qos/logback/logback-core/1.5.19/logback-core-1.5.19.jar"
+
+# On Windows (Git Bash / MSYS), Java needs ';' separators and drive paths.
+# cygpath -pw converts the whole colon-separated list in one step.
+if command -v cygpath >/dev/null 2>&1; then
+  CP="$(cygpath -pw "$CP")"
+fi
 
 # Forward each argument as supplied and return Java's exit status.
 exec java -cp "$CP" org.openjdk.jmh.Main "$@"

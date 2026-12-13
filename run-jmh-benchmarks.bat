@@ -9,9 +9,19 @@ REM Usage:
 REM   run-jmh-benchmarks.bat                    # Run all benchmarks
 REM   run-jmh-benchmarks.bat FFTBaseProfiling  # Run specific benchmark
 
+REM Maven: use MVN from the environment if set, else the project's local install,
+REM else mvn on PATH.
+if not defined MVN (
+  if exist "C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd" (
+    set MVN=C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd
+  ) else (
+    set MVN=mvn
+  )
+)
+
 REM Compile test classes and generate JMH metadata
 echo Compiling test classes and generating JMH metadata...
-call mvn clean test-compile
+call "%MVN%" clean test-compile
 if errorlevel 1 exit /b %errorlevel%
 
 REM Build classpath
