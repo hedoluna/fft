@@ -76,3 +76,43 @@
 | 15:52 | Verified documentation contracts for non-finite samples, result ownership, PCM audio and contributor commands. | User guide, contributor guide, demos and Javadoc | Targeted tests, examples, links and archive hashes verified |
 | 17:00 | Removed approximate hybrid pitch caching and made FFT validation fail on missing output, non-finite error and invalid tolerance. | PitchDetectionUtils, FFTValidationFramework, regression tests and validation docs | Four regressions reproduced before fixes. Full verify and Javadoc passed. |
 | 17:08 | Made Windows and Unix JMH runners forward arguments and preserve exit codes. Added a Windows/Ubuntu CI smoke matrix and JSON artifacts. | JMH runners, CI and benchmark guide | Real Windows workflow step and Ubuntu shell status probes passed locally |
+
+## Session: 2026-12-13 12:15
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:01 | Edited run-jmh-benchmarks.bat | expanded (+10 lines) | ~112 |
+| 13:01 | Edited run-jmh-benchmarks.sh | 1→2 lines | ~15 |
+| 13:01 | Created scripts/compare_jmh.py | — | ~967 |
+| 13:06 | Edited run-jmh-benchmarks.sh | expanded (+6 lines) | ~76 |
+<!-- session:NzFlMWMxODktMjVhOC00Mjk4LWIxZDctNTM3OGMwOGUyMGNj -->
+| 2026-12-13T12:07:05.437Z | Rerun JMH suite (4 commands) on Windows; fixed run-jmh-benchmarks.bat (MVN var, default to project Maven) and .sh (MVN override, cygpath classpath on Git Bash, was ClassNotFound); added scripts/compare_jmh.py; warmup 10k-iteration test on FFT8 optimized showed no stability gain (23.0 +/- 21.2 us vs 24.6 +/- 34.6 us). | run-jmh-benchmarks.bat,run-jmh-benchmarks.sh,scripts/compare_jmh.py | bat and sh both list 36 benchmarks; compare script validated on archived data; changes uncommitted |
+<!-- session:NzFlMWMxODktMjVhOC00Mjk4LWIxZDctNTM3OGMwOGUyMGNj -->
+| 2026-12-13T12:21:43.447Z | Improved Claude Code status line: new combined script in C:\dev\tools\statusline (canonical claude-active-node base + repo dirty/ahead/behind + session cost + OpenWolf segment). Registered in global ~/.claude/settings.json with Git Bash absolute path. Project settings.json still overrides with OpenWolf-only segment (not changed). | C:/dev/tools/statusline/statusline-combined.sh,C:/Users/Lenovo/.claude/settings.json | exact registered command tested from C:\ with sample JSON: exit 0, full line rendered; OpenWolf segment wired but silent (no queued activity) |
+| 20:22 | Created docs/performance/FOUR_STEP_65536_EXPERIMENT_DEC2026.md | — | ~560 |
+| 23:47 | Created docs/performance/SESSION_NOTES_2026-12-13.md | — | ~2602 |
+| 23:47 | Edited docs/performance/SESSION_NOTES_2026-12-13.md | inline fix | ~62 |
+| 23:47 | Edited docs/performance/SESSION_NOTES_2026-12-13.md | inline fix | ~44 |
+| 23:47 | Edited docs/performance/SESSION_NOTES_2026-12-13.md | inline fix | ~56 |
+| 23:47 | Edited DOCUMENTATION_INDEX.md | 1→3 lines | ~104 |
+<!-- session:NzFlMWMxODktMjVhOC00Mjk4LWIxZDctNTM3OGMwOGUyMGNj -->
+| 2026-12-13T22:48:16.225Z | Documented December 13 session: docs/performance/SESSION_NOTES_2026-12-13.md, DOCUMENTATION_INDEX links, .wolf/STATUS.md rewritten, cerebrum learnings appended, buglog bug-037..040 added (next_id 41), local memory files written under .claude/projects/C--dev-fft/memory. Nothing committed. | docs/performance/SESSION_NOTES_2026-12-13.md,DOCUMENTATION_INDEX.md,.wolf/STATUS.md,.wolf/cerebrum.md,.wolf/buglog.json | Documentation updated; uncommitted, awaiting user decision |
+| 09:24 | Created docs/performance/SESSION_NOTES_2026-12-14.md | — | ~1294 |
+| 09:24 | Edited DOCUMENTATION_INDEX.md | 1→2 lines | ~80 |
+| 09:40 | Session end: 12 writes across 7 files (run-jmh-benchmarks.bat, run-jmh-benchmarks.sh, compare_jmh.py, FOUR_STEP_65536_EXPERIMENT_DEC2026.md, SESSION_NOTES_2026-12-13.md) | 1 reads | ~6331 tok |
+
+## Session: 2026-12-14 09:40
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-14 09:45
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-12-14 09:58
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 09:59 | Edited .claude/settings.json | removed 7 lines | ~4 |
