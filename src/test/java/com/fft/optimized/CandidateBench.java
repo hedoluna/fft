@@ -16,7 +16,7 @@ public final class CandidateBench {
 
     private static final int WARMUP = 10_000;
     private static final int ROUNDS = 12;
-    private static final int REPEATS = 3;
+    private static final int REPEATS = Integer.getInteger("repeats", 3);
 
     public static void main(String[] args) {
         String candidate = args[0];
