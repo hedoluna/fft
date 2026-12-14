@@ -308,7 +308,7 @@
    "timestamp": "2026-12-09T15:50:00Z",
    "error_message": "mvn verify fails on main: JaCoCo check rule violated (lines 0.79 < 0.90, branches 0.67 < 0.85). The executions-excludes in rule/agent form do not filter report/check class analysis.",
    "file": "pom.xml",
-   "root_cause": "Gate thresholds never met historically (demos = 84% of uncovered lines); also bug-015 docs wrongly claimed '(no check gate)'. Rule-level and agent-level excludes do not exclude classes from report/check analysis \u2014 classes stay listed at 0%. Correct mechanism: plugin-level <configuration><excludes> shared by report+check, class-file path pattern.",
+   "root_cause": "Gate thresholds never met historically (demos = 84% of uncovered lines); also bug-015 docs wrongly claimed '(no check gate)'. Rule-level and agent-level excludes do not exclude classes from report/check analysis — classes stay listed at 0%. Correct mechanism: plugin-level <configuration><excludes> shared by report+check, class-file path pattern.",
    "fix": "pom.xml: plugin-level excludes com/fft/demo/**; BRANCH minimum recalibrated 0.85->0.80 (measured 82.4% on library code excl. demos, LINE 92.0%); reverted bug-015 docs wording in CLAUDE.md/README.md to enforced-gate facts; stale forkCount=0 claim corrected to 1. Verified: mvn verify BUILD SUCCESS (667 unit + 8 integration, jacoco check green, 0 demo classes in report).",
    "tags": [
     "jacoco",
@@ -613,6 +613,102 @@
    "related_bugs": [],
    "occurrences": 1,
    "last_seen": "2026-12-10"
+  },
+  {
+   "error_message": "Incorrect value in code",
+   "file": "run-jmh-benchmarks.sh",
+   "root_cause": "Had \"$?\"",
+   "fix": "Changed to \"${MVN:-mvn}\"",
+   "tags": [
+    "auto-detected",
+    "wrong-value",
+    "sh"
+   ],
+   "status": "candidate",
+   "observed_worktree": "C:\\dev\\fft",
+   "id": "bug-036",
+   "timestamp": "2026-12-13T12:01:40.712Z",
+   "last_seen": "2026-12-13T12:01:40.712Z",
+   "occurrences": 1,
+   "related_bugs": []
+  },
+  {
+   "id": "bug-037",
+   "timestamp": "2026-12-13T14:00:00Z",
+   "error_message": "run-jmh-benchmarks.sh: 'mvn: command not found' (observed). run-jmh-benchmarks.bat has the same bare 'call mvn' (found by reading the file, not reproduced).",
+   "file": "run-jmh-benchmarks.bat",
+   "root_cause": "Both launchers called bare 'mvn' and assumed Maven is on PATH. On this machine it is not; Maven is at C:\\dev\\tools\\apache-maven-3.9.16\\bin\\mvn.cmd.",
+   "fix": "Use %MVN% with a default to the project's local Maven, else mvn on PATH (commit cec136f, PR #68).",
+   "tags": [
+    "windows",
+    "maven",
+    "path",
+    "jmh"
+   ],
+   "status": "fixed",
+   "observed_worktree": "C:\\dev\\fft",
+   "last_seen": "2026-12-13T14:00:00Z",
+   "occurrences": 1,
+   "related_bugs": [
+    "bug-038"
+   ]
+  },
+  {
+   "id": "bug-038",
+   "timestamp": "2026-12-13T14:00:00Z",
+   "error_message": "Errore: impossibile trovare o caricare la classe principale org.openjdk.jmh.Main / ClassNotFoundException: org.openjdk.jmh.Main (run-jmh-benchmarks.sh on Git Bash)",
+   "file": "run-jmh-benchmarks.sh",
+   "root_cause": "The script built the classpath with ':' separators and $HOME paths (/c/Users/...). Java on Windows needs ';' separators and drive paths, so the JMH jars were never found.",
+   "fix": "Honour a MVN override and convert the classpath with 'cygpath -pw' when cygpath is available (commit cec136f, PR #68). Verified: both launchers list 36 benchmarks with -l.",
+   "tags": [
+    "windows",
+    "git-bash",
+    "classpath",
+    "jmh"
+   ],
+   "status": "fixed",
+   "observed_worktree": "C:\\dev\\fft",
+   "last_seen": "2026-12-13T14:00:00Z",
+   "occurrences": 2,
+   "related_bugs": [
+    "bug-037"
+   ]
+  },
+  {
+   "id": "bug-039",
+   "timestamp": "2026-12-13T14:00:00Z",
+   "error_message": "JMH benchmark method matched both benchmarkFFT8_Optimized and benchmarkFFT8_Optimized_WithInputClone",
+   "file": "(JMH command line)",
+   "root_cause": "The regex 'com.fft.*FFTPerformanceBenchmark.benchmarkFFT8_Optimized' has no end anchor, so JMH also selects the _WithInputClone variant. The first warmup comparison therefore reported the wrong case.",
+   "fix": "Anchor the pattern with '$' (e.g. 'com.fft.performance.FFTPerformanceBenchmark.benchmarkFFT8_Optimized$').",
+   "tags": [
+    "jmh",
+    "regex",
+    "measurement"
+   ],
+   "status": "fixed",
+   "observed_worktree": "C:\\dev\\fft",
+   "last_seen": "2026-12-13T14:00:00Z",
+   "occurrences": 1,
+   "related_bugs": []
+  },
+  {
+   "id": "bug-040",
+   "timestamp": "2026-12-13T14:00:00Z",
+   "error_message": "fatal: unable to auto-detect email address / Author identity unknown (commit in C:\\dev\\tools)",
+   "file": "C:\\dev\\tools (git repository)",
+   "root_cause": "No user.name or user.email is configured for that repository. The first 'git push -u' of the new branch ran after the failed commit and published the old commit (c63684b) as the branch head.",
+   "fix": "Commit with '-c user.name=... -c user.email=...' for that commit only, then push the new commit (8618a76). Check the remote head after any push that follows a failed commit.",
+   "tags": [
+    "git",
+    "identity",
+    "push"
+   ],
+   "status": "fixed",
+   "observed_worktree": "C:\\dev\\tools",
+   "last_seen": "2026-12-13T14:00:00Z",
+   "occurrences": 1,
+   "related_bugs": []
   }
  ]
 }

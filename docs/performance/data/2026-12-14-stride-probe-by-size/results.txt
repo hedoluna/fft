@@ -1,0 +1,6 @@
+# Leaf stride probe by size (2026-12-14)
+# One JVM per size. Strided = leaf stride N/8, as used by the recursion.
+# Full transform timed without copying the result. Not JMH; relative shares are the reliable part.
+N=  8192  leaves strided     37,6 us  contiguous    35,3 us  full transform    235,8 us  strided share 15,9%
+N= 16384  leaves strided     75,2 us  contiguous    27,6 us  full transform    500,0 us  strided share 15,0%
+N= 65536  leaves strided   1413,0 us  contiguous   109,2 us  full transform   3620,4 us  strided share 39,0%
