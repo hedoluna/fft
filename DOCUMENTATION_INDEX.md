@@ -13,6 +13,7 @@
 | Validate a changed FFT implementation | [Validation framework](docs/testing/VALIDATION_FRAMEWORK.md) |
 | Review the December 13 benchmark, launcher and profiling session | [Session notes](docs/performance/SESSION_NOTES_2026-12-13.md) |
 | See why the four-step decomposition for size 65536 was not adopted | [Four-step experiment](docs/performance/FOUR_STEP_65536_EXPERIMENT_DEC2026.md) |
+| Review the December 14 decisions and the leaf-stride probe by size | [Session notes, December 14](docs/performance/SESSION_NOTES_2026-12-14.md) |
 | Run pitch, song and chord examples | [Demo guide](docs/demos/DEMO_DOCUMENTATION.md) |
 | Recognize a song from microphone input | [Song recognition how-to](docs/demos/HOWTO_SONG_RECOGNITION.md) |
 | Add a song to the demo database | [Song database guide](docs/demos/SONG_DATABASE_GUIDE.md) |

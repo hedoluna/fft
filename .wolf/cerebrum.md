@@ -86,3 +86,10 @@ For the current FFT size and sign conventions, see [FFT.java](../src/main/java/c
 - Git identity on `C:\dev\tools` is not configured. Use `-c user.name=... -c user.email=...` for one commit; do not change the config. Check the remote head after every push that follows a failed commit.
 - Status line: `.claude/settings.json` in this repository overrides the global `statusLine`. The OpenWolf segment prints only when activity is queued, so an empty segment is not a fault.
 - Warmup: a single-benchmark 10,000-warmup comparison was inconclusive (22.995 ± 21.207 µs against 24.581 ± 34.554 µs). Do not change the warmup policy on that evidence.
+
+## Learnings from December 14 (leaf-stride probe by size)
+
+- Run one JVM per size for transform probes. Running 8192, 16384 and 65536 in one process gave inconsistent totals (16384 at 814 µs against 290 µs in JMH).
+- Keep result copies out of the timed region. Calling `getRealParts()` inside the loop inflated the totals. Use `size()` or keep the result object only.
+- Absolute times from a non-JMH probe are above JMH for small sizes. Use ratios and shares, and say so in the notes.
+- The leaf stride penalty is about 13× at 65536, about 2.7× at 16384 (about 15% of its time) and about 1.07× at 8192. A layout change for 8192 cannot gain much; do not repeat that hypothesis without new evidence.

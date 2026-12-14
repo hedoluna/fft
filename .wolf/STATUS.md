@@ -1,6 +1,11 @@
 # Status — fft
 
-Maintenance state as of December 13, 2026. Start with the [documentation index](../DOCUMENTATION_INDEX.md) for user and contributor guides.
+Maintenance state as of December 14, 2026. Start with the [documentation index](../DOCUMENTATION_INDEX.md) for user and contributor guides.
+
+## Done on December 14
+
+- Documentation of the December 13 session committed (`29294a6`) on branch `docs/session-notes-2026-12-13`, pushed. No PR.
+- Leaf-stride probe by size: the stride penalty does not explain the 8192 kernel (ratio 1.07×, leaves about 16% of the transform). At 16384 it is small (2.7× on leaves, about 15% of the time). It is large only at 65536 (about 13×), where the four-step attempt did not recover it. Evidence in `docs/performance/data/2026-12-14-stride-probe-by-size/`, not committed. Details: [session notes, December 14](../docs/performance/SESSION_NOTES_2026-12-14.md).
 
 ## Done in the December 13 session
 
@@ -14,7 +19,8 @@ Full record, with who asked what and what did not work: [session notes](../docs/
 ## Open
 
 - Benchmark warmup policy: the report protocol (2 warmup iterations, 200 ms) conflicts with the `CLAUDE.md` rule (10,000 warmup iterations for optimized code). The single-benchmark test on `FFT8` optimized was inconclusive. Needs a decision and a larger test.
-- The 8192 dedicated kernel is the largest remaining cost among the dedicated sizes. No hypothesis is ready.
+- The 8192 dedicated kernel is the largest remaining cost among the dedicated sizes. The leaf-stride hypothesis was not supported on December 14. No other hypothesis is ready.
+- Decisions pending from December 14: commit or keep the probe evidence; fix `run_tests.bat`; warmup policy; PRs for the two open branches.
 - `run_tests.bat` still calls `mvn` directly and checks `where mvn`, the same PATH assumption that the JMH launcher had.
 - PR for `docs/four-step-65536-experiment` is not opened; the note is not linked from the index unless that commit lands.
 - Java CI for PR #68 did not run. Run `mvn clean verify` before relying on the launcher changes.
