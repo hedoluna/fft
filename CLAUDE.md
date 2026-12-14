@@ -91,7 +91,7 @@ Design invariants:
 ## Testing and quality gates
 
 - Unit tests: `src/test/java/**/*Test.java`. Surefire excludes `*IntegrationTest.java`; Failsafe runs them in `mvn verify`.
-- JaCoCo gate at `verify`: at least 90% line and 80% branch coverage. The demo package is excluded. Last measured branch coverage: 82.4% (Dec 2026).
+- JaCoCo gate at `verify`: at least 90% line and 80% branch coverage. The demo package is excluded. Last measured (14 Dec 2026, `mvn clean verify`): line 92.6%, branch 83.5%, on library code.
 - All tests must pass for the build to succeed.
 - Property-based tests check Parseval's theorem and energy conservation.
 - Known skipped test: `PerformanceRegressionTest$TwiddleCachePerformance` (too host-dependent).
