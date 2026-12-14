@@ -12,6 +12,8 @@ A direct DFT using compensated summation checked all bins through N=256 and 15 s
 
 `mvn -B -o verify` passed. Surefire recorded 751 passes and one skip. Failsafe recorded eight passes. JaCoCo met the coverage gates.
 
+Re-run on 14 December 2026 with `mvn clean verify` (Windows 11, Maven 3.9.16): Surefire recorded 755 unit tests, 754 passed and one skipped (the known skip in `PerformanceRegressionTest$TwiddleCachePerformance`). Failsafe recorded eight integration tests, all passed. JaCoCo on library code, excluding demos: line 92.6%, branch 83.5%, instruction 94.7%. The gates are 90% line and 80% branch. The benchmark tables above were not re-run on 14 December.
+
 ## JMH results
 
 Windows 11 Pro, AMD Ryzen 7 PRO 4750U, Eclipse Temurin 17.0.21.1 and JMH 1.37. The suite ran 131 parameterized cases across 34 benchmark methods. The general run used one fork, two 200 ms warmup iterations and three 200 ms measurement iterations. The comparison below times complex forward transforms.
