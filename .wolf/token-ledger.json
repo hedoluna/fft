@@ -15,11 +15,11 @@
     "bash_governed_original_tokens": 3224,
     "bash_governed_entered_tokens": 3224,
     "wolf_internal_tokens": 1694,
-    "real_input_tokens": 444,
-    "real_output_tokens": 179555,
-    "real_cache_read_tokens": 37606615,
-    "real_cache_creation_tokens": 1004003,
-    "real_api_calls": 215,
+    "real_input_tokens": 454,
+    "real_output_tokens": 182793,
+    "real_cache_read_tokens": 38044233,
+    "real_cache_creation_tokens": 1010367,
+    "real_api_calls": 220,
     "total_sessions": 4
   },
   "sessions": [
@@ -182,7 +182,7 @@
       "id": "b986f5a1-c5a1-4ca7-8fd5-6b50d62f5b6a",
       "agent": "claude",
       "started": "2026-12-14T08:58:23.432Z",
-      "ended": "2026-12-14T09:00:29.599Z",
+      "ended": "2026-12-14T09:01:12.276Z",
       "reads": [],
       "writes": [
         {
@@ -207,18 +207,18 @@
         "digest": 146
       },
       "real_usage": {
-        "input_tokens": 24,
-        "output_tokens": 5537,
-        "cache_read_input_tokens": 915738,
-        "cache_creation_input_tokens": 59278,
-        "api_calls": 12,
+        "input_tokens": 34,
+        "output_tokens": 8775,
+        "cache_read_input_tokens": 1353356,
+        "cache_creation_input_tokens": 65642,
+        "api_calls": 17,
         "per_model": {
           "claude-haiku-5-5": {
-            "input_tokens": 24,
-            "output_tokens": 5537,
-            "cache_read_input_tokens": 915738,
-            "cache_creation_input_tokens": 59278,
-            "api_calls": 12
+            "input_tokens": 34,
+            "output_tokens": 8775,
+            "cache_read_input_tokens": 1353356,
+            "cache_creation_input_tokens": 65642,
+            "api_calls": 17
           }
         }
       },
@@ -258,11 +258,11 @@
     },
     "real_by_model": {
       "claude-haiku-5-5": {
-        "input_tokens": 444,
-        "output_tokens": 179555,
-        "cache_read_input_tokens": 37606615,
-        "cache_creation_input_tokens": 1004003,
-        "api_calls": 215
+        "input_tokens": 454,
+        "output_tokens": 182793,
+        "cache_read_input_tokens": 38044233,
+        "cache_creation_input_tokens": 1010367,
+        "api_calls": 220
       }
     }
   },
