@@ -87,3 +87,7 @@ jspm_packages/
 
 # OpenWolf runtime token counter, regenerated every session (not shared)
 .wolf/token-ledger.json
+
+# OpenWolf local logs, not shared (kept on disk only)
+.wolf/buglog.json
+.wolf/memory.md
