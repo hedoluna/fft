@@ -20,7 +20,7 @@ Full record, with who asked what and what did not work: [session notes, December
 
 ## Open
 
-- Benchmark warmup policy: the report protocol (2 warmup iterations, 200 ms) conflicts with the `CLAUDE.md` rule (10,000 warmup iterations for optimized code). The single-benchmark test on `FFT8` optimized was inconclusive. Needs a decision and a larger test.
+- Benchmark warmup policy, decided 14 Dec 2026: every new measurement of optimized code uses at least 10,000 warmup iterations, as `CLAUDE.md` requires. The 10 Dec report keeps its original protocol (2 warmup, 200 ms) as a historical record and is not re-run. Any comparison that uses the old protocol must say so.
 - The 8192 dedicated kernel is the largest remaining cost among the dedicated sizes. The leaf-stride hypothesis was not supported on December 14. No other hypothesis is ready.
 - `run_tests.bat` still calls `mvn` directly and checks `where mvn`, the same PATH assumption that the JMH launcher had.
 - Java CI did not run on PR #68 or PR #69. Run `mvn clean verify` before relying on the launcher changes.
