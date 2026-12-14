@@ -72,3 +72,17 @@ For the current FFT size and sign conventions, see [FFT.java](../src/main/java/c
 - Public bit-reversal lookups return independent copies. Keep the package-private cached array read-only in the FFT path to preserve transform correctness and avoid per-transform allocations.
 - Use call when invoking mvn.cmd from a Windows batch file. Check if errorlevel 1 at runtime inside parenthesized blocks, assign classpath variables before percent expansion of those blocks, and escape literal CMD redirection characters in messages.
 - This Windows session ran Maven directly from C:/dev/tools/apache-maven-3.9.16/bin/mvn.cmd in PowerShell. Offline clean verification on Java 17 passed, including JaCoCo.
+
+## Learnings from the December 13 session (benchmarks, launchers, profiling)
+
+- Anchor JMH regexes with `$`. An unanchored `benchmarkFFT8_Optimized` also selects `benchmarkFFT8_Optimized_WithInputClone`, which gave a wrong first warmup comparison. Details: buglog bug-039.
+- JMH allows one run at a time: a lock file `jmh.lock` in the temp folder blocks a second run. Wait for the running `jmh.Main` PID to exit; do not kill it blindly.
+- Do not run `mvn clean` while JMH forks use `target/`. Wait for the forks to exit first.
+- Hypotheses about allocations need a JFR allocation profile before any code change. The leaf `new double[8]` hypothesis was falsified: 2283 of 2414 allocation samples for 65536 come from the output array at `FFTOptimized65536.java:53`.
+- Strided leaf access is expensive: about 1.4–1.9 ms per sweep for the 8-point leaves at stride 8192, against 0.1–0.26 ms contiguous. This explains about half the 65536 transform, but a four-step rewrite did not beat the current code (0.87–0.97×). Do not retry the leaf-gather idea for 65536 unless the sub-transform cost (8 × 8192) changes first.
+- Never call `Math.cos`/`Math.sin` inside a transform loop. A per-element version of the prototype was about 1.8× slower. Precompute tables outside the timed path.
+- Reported numbers must come from the saved JSON or log files. Record the file name with each number.
+- Git Bash: Java needs `;` separators and drive paths on the classpath. `cygpath -pw` handles that. Use an absolute path when calling `cmd.exe //c` from Git Bash.
+- Git identity on `C:\dev\tools` is not configured. Use `-c user.name=... -c user.email=...` for one commit; do not change the config. Check the remote head after every push that follows a failed commit.
+- Status line: `.claude/settings.json` in this repository overrides the global `statusLine`. The OpenWolf segment prints only when activity is queued, so an empty segment is not a fault.
+- Warmup: a single-benchmark 10,000-warmup comparison was inconclusive (22.995 ± 21.207 µs against 24.581 ± 34.554 µs). Do not change the warmup policy on that evidence.
