@@ -84,3 +84,6 @@ jspm_packages/
 # OpenWolf daemon output stays local. Keep the regression suite in Git.
 /.wolf/tests/*
 !/.wolf/tests/hooks.test.mjs
+
+# OpenWolf runtime token counter, regenerated every session (not shared)
+.wolf/token-ledger.json
