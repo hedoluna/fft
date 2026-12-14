@@ -14,7 +14,7 @@ Maintenance state as of December 14, 2026. Start with the [documentation index](
 - Status line in this repo: the project `.claude/settings.json` `statusLine` was removed, so the global combined bar (with the OpenWolf segment) shows inside `C:\dev\fft` too. Merged into `main` directly.
 - Session files no longer tracked: `.wolf/token-ledger.json` and `.wolf/cron-state.json` (runtime state, now ignored).
 - Validation numbers updated from a `mvn clean verify` run on 14 December: 755 unit tests (754 passed, 1 skipped), 8 integration tests passed, line coverage 92.6%, branch 83.5%. The 10 December report keeps its record and gets a dated note.
-- Performance experiments closed (test-scope records, `src/main` unchanged): radix-4 (slower at most sizes), buffers passed down instead of `ThreadLocal` per node (no gain), A/A noise floor about 4%. Numbers are in the commit messages of `exp/radix4-8192`, `exp/threadlocal-workspace` and `exp/measurement-aa`.
+- Performance experiments closed (test-scope records, `src/main` unchanged): radix-4 (slower at most sizes), buffers passed down instead of `ThreadLocal` per node (no gain), A/A noise floor about 4%. Register with numbers: [performance experiments, December 2026](../docs/performance/EXPERIMENTS_DEC2026.md).
 - Priorities by use case: audio and music 1024–4096 (demos use 4096 at 44.1 kHz), finance 128–1024, 16384 and above mostly specialised.
 
 ## Done in the December 13 session
