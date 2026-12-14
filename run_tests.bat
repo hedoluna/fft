@@ -7,11 +7,18 @@ echo Fast Fourier Transform Library Test Runner
 echo ===============================================
 echo.
 
-REM Check if Maven is available
-where mvn >nul 2>&1
+REM Maven: use MVN from the environment if set, else the project's local install,
+REM else mvn on PATH (same rule as run-jmh-benchmarks.bat).
+if not defined MVN (
+    if exist "C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd" (
+        set MVN=C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd
+    ) else (
+        set MVN=mvn
+    )
+)
+call "%MVN%" -version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo ERROR: Maven is not installed or not in PATH
-    echo Please install Maven and add it to your PATH
+    echo ERROR: Maven was not found. Set MVN or add mvn to your PATH.
     pause
     exit /b 1
 )
@@ -30,7 +37,7 @@ java -version
 echo.
 
 echo Maven version:
-call mvn -version
+call "%MVN%" -version
 echo.
 
 echo ===============================================
@@ -39,7 +46,7 @@ echo ===============================================
 echo Running all unit tests to verify FFT implementations...
 echo.
 
-call mvn -q test
+call "%MVN%"-q test
 if errorlevel 1 (
     echo.
     echo ERROR: Some tests failed!
@@ -69,7 +76,7 @@ if not exist "src\test\java\com\fft\performance\*.java" (
     echo.
     
     echo Running performance comparison tests...
-    call mvn -q test -Dtest="*PerformanceTest,*PerformanceBenchmarkTest,*ComparisonTest"
+    call "%MVN%"-q test -Dtest="*PerformanceTest,*PerformanceBenchmarkTest,*ComparisonTest"
     
     if errorlevel 1 (
         echo.
@@ -84,14 +91,14 @@ if not exist "src\test\java\com\fft\performance\*.java" (
 ) else (
     echo Running JMH performance benchmarks...
     REM Run JMH directly so it can locate META-INF/BenchmarkList.
-    call mvn -q test-compile
+    call "%MVN%"-q test-compile
     if errorlevel 1 exit /b 1
     java -cp "%JMH_CP%" org.openjdk.jmh.Main -rf json -rff benchmark-results.json
     
     if errorlevel 1 (
         echo.
         echo JMH benchmarks encountered issues. Running alternative performance tests...
-        call mvn -q test -Dtest="*PerformanceTest,*PerformanceBenchmarkTest"
+        call "%MVN%"-q test -Dtest="*PerformanceTest,*PerformanceBenchmarkTest"
         if errorlevel 1 exit /b 1
         echo.
     ) else (
