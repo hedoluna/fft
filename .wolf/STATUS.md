@@ -26,15 +26,23 @@ Maintenance state as of December 14, 2026. Start with the [documentation index](
 
 Full record, with who asked what and what did not work: [session notes, December 13](../docs/performance/SESSION_NOTES_2026-12-13.md).
 
+## Verified on December 15
+
+- On Windows with Maven 3.9.9 and JDK 24, `mvn -B clean verify` reported 766 unit tests (765 passed, 1 skipped) and 8 integration tests passed. JaCoCo gates passed.
+- `run_tests.bat` completed the full unit suite and produced a positive JMH JSON result for `benchmarkFFT8_Optimized`. `run-jmh-benchmarks.bat -l FFTOptimizedSizes` listed all four selected benchmarks. Both launchers use the resolved `mvn.cmd` path when falling back to PATH.
+- An A/A repeat with 10,000 warm-up calls per instance gave median A/B ratios of 0.809–1.010 at 1024, 0.982–1.155 at 2048, 0.876–1.260 at 4096, and 0.981–1.008 at 8192. These are three repeats per size on this Windows machine.
+- A separate JFR recording at 8192 had 1,219 main-thread execution samples. The leading FFT frames were 8-point (244), 64-point (223) and 16-point (209). The 8192-point frame had 89 samples. JFR sampled Java execution. Hardware counter measurements for the combine passes are still open.
+- A follow-up A/A run used three separate JVMs, three repeats per size per JVM, and a different size order in each JVM. The ranges of median A/B ratios were 0.886–1.111 at 1024, 0.784–1.129 at 2048, 0.911–1.154 at 4096, and 0.934–1.008 at 8192. Separate JVMs did not eliminate the spread. Raw logs are in `C:\temp\fft-aa-forks-20261215-235515`.
+- WPR listed cache-miss counters. In the non-elevated session, Xperf failed to configure `CacheMisses`, and WPR reported no active PMC sources. No hardware-counter data was collected.
+
 ## Open
 
 - Benchmark warmup policy, decided 14 Dec 2026: every new measurement of optimized code uses at least 10,000 warmup iterations, as `CLAUDE.md` requires. The 10 Dec report keeps its original protocol (2 warmup, 200 ms) as a historical record and is not re-run. Any comparison that uses the old protocol must say so.
-- The 8192 dedicated kernel is the largest remaining cost among the dedicated sizes. The leaf-stride, radix-4 and buffer-passing hypotheses were not supported. The next step needs a new hypothesis from a finer profile, measured with the noise floor above in mind.
-- `run_tests.bat` still calls `mvn` directly and checks `where mvn`, the same PATH assumption that the JMH launcher had.
-- Java CI did not run on PR #68 or PR #69. Run `mvn clean verify` before relying on the launcher changes.
+- The 8192 dedicated kernel is the largest remaining cost among the dedicated sizes. The leaf-stride, radix-4 and buffer-passing hypotheses were not supported. A hardware-counter profile can test whether the combine passes are memory-bound. Use the local A/A spread when evaluating candidate gains.
+- GitHub reported `CI Build and Test` as `disabled_manually` on 15 Dec 2026. `Dependency Security Check` is active. The Java workflow needs an owner decision before it is re-enabled.
 
 ## Tooling
 
 - Launch JMH from the repository root with `.\run-jmh-benchmarks.bat` on Windows, or `./run-jmh-benchmarks.sh` elsewhere.
 - Compare results with `python scripts/compare_jmh.py BASELINE.json NEW.json --filter "..."`.
-- Maven is at `C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd` on this machine.
+- On the Windows checkout at `D:\repos\fft`, PATH resolves Maven 3.9.9 at `D:\apache-maven-3.9.9\bin\mvn.cmd`.
