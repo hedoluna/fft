@@ -1,6 +1,8 @@
 @echo off
+setlocal
 REM Fast Fourier Transform Library - Test Runner for Windows 11
 REM This batch file runs both correctness tests and performance benchmarks
+REM Optional arguments are passed to JMH to select or configure benchmarks.
 
 echo ===============================================
 echo Fast Fourier Transform Library Test Runner
@@ -11,10 +13,15 @@ REM Maven: use MVN from the environment if set, else the project's local install
 REM else mvn on PATH (same rule as run-jmh-benchmarks.bat).
 if not defined MVN (
     if exist "C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd" (
-        set MVN=C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd
+        set "MVN=C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd"
     ) else (
-        set MVN=mvn
+        for %%I in (mvn.cmd) do set "MVN=%%~$PATH:I"
     )
+)
+if not defined MVN (
+    echo ERROR: Maven was not found. Set MVN or add mvn.cmd to your PATH.
+    pause
+    exit /b 1
 )
 call "%MVN%" -version >nul 2>&1
 if %errorlevel% neq 0 (
@@ -46,7 +53,7 @@ echo ===============================================
 echo Running all unit tests to verify FFT implementations...
 echo.
 
-call "%MVN%"-q test
+call "%MVN%" -q test
 if errorlevel 1 (
     echo.
     echo ERROR: Some tests failed!
@@ -76,7 +83,7 @@ if not exist "src\test\java\com\fft\performance\*.java" (
     echo.
     
     echo Running performance comparison tests...
-    call "%MVN%"-q test -Dtest="*PerformanceTest,*PerformanceBenchmarkTest,*ComparisonTest"
+    call "%MVN%" -q test -Dtest="*PerformanceTest,*PerformanceBenchmarkTest,*ComparisonTest"
     
     if errorlevel 1 (
         echo.
@@ -91,14 +98,14 @@ if not exist "src\test\java\com\fft\performance\*.java" (
 ) else (
     echo Running JMH performance benchmarks...
     REM Run JMH directly so it can locate META-INF/BenchmarkList.
-    call "%MVN%"-q test-compile
+    call "%MVN%" -q test-compile
     if errorlevel 1 exit /b 1
-    java -cp "%JMH_CP%" org.openjdk.jmh.Main -rf json -rff benchmark-results.json
+    java -cp "%JMH_CP%" org.openjdk.jmh.Main -rf json -rff benchmark-results.json %*
     
     if errorlevel 1 (
         echo.
         echo JMH benchmarks encountered issues. Running alternative performance tests...
-        call "%MVN%"-q test -Dtest="*PerformanceTest,*PerformanceBenchmarkTest"
+        call "%MVN%" -q test -Dtest="*PerformanceTest,*PerformanceBenchmarkTest"
         if errorlevel 1 exit /b 1
         echo.
     ) else (

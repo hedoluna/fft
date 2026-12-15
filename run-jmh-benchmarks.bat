@@ -13,10 +13,14 @@ REM Maven: use MVN from the environment if set, else the project's local install
 REM else mvn on PATH.
 if not defined MVN (
   if exist "C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd" (
-    set MVN=C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd
+    set "MVN=C:\dev\tools\apache-maven-3.9.16\bin\mvn.cmd"
   ) else (
-    set MVN=mvn
+    for %%I in (mvn.cmd) do set "MVN=%%~$PATH:I"
   )
+)
+if not defined MVN (
+  echo ERROR: Maven was not found. Set MVN or add mvn.cmd to your PATH.
+  exit /b 1
 )
 
 REM Compile test classes and generate JMH metadata
