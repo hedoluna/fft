@@ -93,3 +93,17 @@ For the current FFT size and sign conventions, see [FFT.java](../src/main/java/c
 - Keep result copies out of the timed region. Calling `getRealParts()` inside the loop inflated the totals. Use `size()` or keep the result object only.
 - Absolute times from a non-JMH probe are above JMH for small sizes. Use ratios and shares, and say so in the notes.
 - The leaf stride penalty is about 13× at 65536, about 2.7× at 16384 (about 15% of its time) and about 1.07× at 8192. A layout change for 8192 cannot gain much; do not repeat that hypothesis without new evidence.
+
+<!-- openwolf:native-memory-index:begin -->
+## Native memory index (Claude Code, this machine)
+
+Topics Claude Code recorded in its own memory. The files live in the
+machine-local auto-memory directory, not in this repo; ask the person who
+owns this machine, or re-derive, if you need the detail.
+
+- [Evidence and no invention](feedback_evidence_and_no_invention.md) — decide from measured data; report only numbers from saved files
+- [Git workflow](feedback_git_workflow.md) — branch, merge into main directly (no PRs), keep .wolf logs untracked, inventory before deleting branches
+- [FFT performance state, Dec 2026](project_fft_perf_dec2026.md) — experiments closed, noise floor about 4%, priorities by size; register in docs/performance/EXPERIMENTS_DEC2026.md
+- [Status line, Dec 2026](project_statusline_combined.md) — combined status line now shows in the project; project statusLine removed; check .claude/settings.json if it disappears
+- [JMH runbook](reference_jmh_runbook.md) — launchers, compare script, JFR command, Maven path on this machine
+<!-- openwolf:native-memory-index:end -->

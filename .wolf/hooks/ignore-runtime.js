@@ -545,7 +545,7 @@ const REPLACERS = [
         //   distinct, before the unescape steps below collapse the literal onto
         //   the very `\*` a wildcard leaves behind.
         /(^|[^\\])((?:\\\\)*)\\\*$/,
-        (match, p1, p2) =>
+        (match, p1, p2) => 
         // `p2` holds the doubled user backslashes; half of them is `N`.
         (p2.length / 2) % 2 === 0
             // A real wildcard: carry it to `_make` as the marker, so the unescape
@@ -884,7 +884,7 @@ class IgnoreRule {
         return this._make(MODE_CHECK_IGNORE, key);
     }
     _make(mode, key) {
-        const str = pinWildcards(this.regexPrefix.replace(REGEX_REPLACE_TRAILING_WILDCARD,
+        const str = pinWildcards(this.regexPrefix.replace(REGEX_REPLACE_TRAILING_WILDCARD, 
         // It does not need to bind pattern
         TRAILING_WILD_CARD_REPLACERS[mode]));
         const regex = this.ignoreCase
@@ -1129,9 +1129,9 @@ class Ignore {
     }
     _t(
     // The path to be tested
-    path,
+    path, 
     // The cache for the result of a certain checking
-    cache,
+    cache, 
     // Whether should check if the path is unignored
     checkUnignored) {
         if (path in cache) {

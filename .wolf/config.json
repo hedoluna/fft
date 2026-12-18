@@ -26,7 +26,21 @@
         ".netlify",
         ".output",
         "*.min.js",
-        "*.min.css"
+        "*.min.css",
+        ".venv",
+        "venv",
+        "site-packages",
+        ".gradle",
+        ".DS_Store",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
+        ".tox",
+        "*.pyc",
+        ".m2",
+        ".cargo",
+        "Thumbs.db",
+        "*.map"
       ],
       "respect_gitignore": true
     },
