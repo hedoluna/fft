@@ -9,6 +9,7 @@ This catalog locates measured documents and data under `docs/performance/data`. 
 | `2026-12-20-fft256` | Alternating baseline/candidate measurements for the FFT-256 real-input optimization | [Collection README](2026-12-20-fft256/README.md) |
 | `2026-12-20-fft-memory` | Base versus optimized FFT-256 allocations | [Collection README](2026-12-20-fft-memory/README.md) |
 | `2026-12-20-fft-memory-all` | Allocations and retained arrays across dedicated sizes and fallback examples | [Collection README](2026-12-20-fft-memory-all/README.md) |
+| `2026-12-20-all-sizes` | Uniform JMH CPU and allocation comparison for all dedicated sizes, real/complex input, one/four threads | [Collection README](2026-12-20-all-sizes/README.md) |
 
 ## Search by SHA-256
 
