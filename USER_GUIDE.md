@@ -52,6 +52,10 @@ Use this library when you need to:
 
 Install the local Maven snapshot using the [README quick start](README.md).
 
+Run the installation on the machine that builds the consuming application, then add the dependency shown in the README to that application's `pom.xml`. The snapshot is installed in the local Maven repository; another machine needs its own installation or access to a repository where the artifact has been published.
+
+Maven resolves the library's SLF4J API and Gson dependencies transitively. The library does not include an SLF4J provider at runtime: without one, SLF4J reports a warning and logging uses a no-operation provider. An application can add a compatible provider if it needs logs. If using the JAR without Maven, supply the required dependencies on the classpath as well.
+
 ### Verify Installation
 
 Create a simple test program:
@@ -104,11 +108,18 @@ public class SimplestExample {
 
 **Output:**
 ```
-Frequency bin 0: magnitude = 36.00
-Frequency bin 1: magnitude = 8.00
-Frequency bin 2: magnitude = 8.00
-Frequency bin 3: magnitude = 8.00
+Frequency bin 0: magnitude = 12.73
+Frequency bin 1: magnitude = 3.70
+Frequency bin 2: magnitude = 2.00
+Frequency bin 3: magnitude = 1.53
 ...
+```
+
+The forward and inverse transforms both use a `1/sqrt(N)` normalization. In particular, the first magnitude above is `36/sqrt(8)`, not 36. The forward transform uses a positive exponent; see [FFT conventions](src/main/java/com/fft/core/FFT.java) when comparing complex results with other libraries. Apply the inverse to both result components to reconstruct the input:
+
+```java
+FFTResult restored = FFTUtils.fft(result.getRealParts(), result.getImaginaryParts(), false);
+double[] original = restored.getRealParts(); // within floating-point precision
 ```
 
 ---
@@ -631,11 +642,23 @@ System.out.printf("At FFT size %d: %.2f Hz bin spacing\n",
 
 | Input length | Default implementation |
 |---|---|
-| 8 through 65536, powers of two | `FFTOptimizedN` for that size |
+| 8 through 65536, powers of two | `FFTOptimizedN` when discovered; otherwise `FFTBase` (8 and 16 are explicitly registered) |
 | 1, 2, 4 and powers of two above 65536 | `FFTBase`, subject to available memory |
 | Other lengths | Pad with `FFTUtils.zeroPadToPowerOfTwo(...)` before transforming |
 
-`DefaultFFTFactory.getSupportedSizes()` enumerates powers of two from 2 through 65536 plus registered sizes. To check a specific length, use `supportsSize(n)`. Inspect the selected implementation with `FFTUtils.getImplementationInfo(n)`. The dedicated implementations use an unrolled FFT at N=8 and a radix-2 decomposition at larger sizes.
+The factory selects the highest-priority registered implementation for the requested size. Automatic discovery can depend on the class loader and packaging environment; the generic implementation remains the fallback. Inspect the selection in your application with `FFTUtils.getImplementationInfo(n)` or `new DefaultFFTFactory().createFFT(n).getClass().getName()`. `DefaultFFTFactory.getSupportedSizes()` enumerates powers of two from 2 through 65536 plus registered sizes; use `supportsSize(n)` to check a specific length. The dedicated implementations use an unrolled FFT at N=8 and a radix-2 decomposition at larger sizes.
+
+To select an implementation directly:
+
+```java
+import com.fft.core.FFT;
+import com.fft.core.FFTResult;
+import com.fft.optimized.FFTOptimized8;
+
+double[] samples = {1, 2, 3, 4, 5, 6, 7, 8};
+FFT fft = new FFTOptimized8();
+FFTResult result = fft.transform(samples); // exactly eight samples
+```
 
 See the per-size results for measured speed and numerical error. [FFT validation and benchmarks](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md)
 

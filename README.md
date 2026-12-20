@@ -18,7 +18,7 @@ The library provides an immutable `FFTResult`, automatic selection for every pos
 ## 🚀 Quick Start
 
 ### Maven Dependency
-Build and install the snapshot locally, then add the dependency to your project's `pom.xml`.
+With JDK 17+ and Maven, build and install the snapshot locally, then add the dependency to your project's `pom.xml`. The installation is local to that Maven repository; other machines need to install the snapshot themselves or obtain it from a repository where it has been published.
 
 ```bash
 git clone https://github.com/hedoluna/fft.git
@@ -53,6 +53,8 @@ double[] powerSpectrum = result.getPowerSpectrum();
 double firstMagnitude = result.getMagnitudeAt(0);
 double firstPhase = result.getPhaseAt(0);
 ```
+
+Input length must be a positive power of two; use `FFTUtils.zeroPadToPowerOfTwo` for a nonempty input of another length. The factory selects a registered implementation for the size and falls back to `FFTBase` when needed. See the [user guide](USER_GUIDE.md#optimal-sizes-for-this-library) for checking the selection or choosing a class directly. Transforms use `1/sqrt(N)` normalization and a positive exponent for the forward transform; see the [FFT interface](src/main/java/com/fft/core/FFT.java) for the convention.
 
 ## Build and verification
 
