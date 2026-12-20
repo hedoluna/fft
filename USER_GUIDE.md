@@ -1374,6 +1374,8 @@ See the [inverse FFT example](#inverse-fft) for a band-pass filter that preserve
 
 Each result stores two doubles per bin, or `16 × N` bytes of array payload. The total also includes input arrays, work buffers, cached tables, array overhead and copies returned by bulk getters. For individual bins, use methods such as `getMagnitudeAt(k)`.
 
+Allocation per transform and memory retained by worker threads are different measurements. The [FFT memory guide](docs/performance/FFT_MEMORY_USAGE.md) gives measured `FFTBase` and optimized values for each dedicated size, real and complex inputs, and one or four workers.
+
 ### Q: Can I process stereo audio?
 
 **A:** Process each channel separately:

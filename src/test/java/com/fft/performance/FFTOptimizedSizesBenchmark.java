@@ -4,6 +4,8 @@ import com.fft.core.FFT;
 import com.fft.core.FFTBase;
 import com.fft.core.FFTResult;
 import com.fft.optimized.FFTOptimized32;
+import com.fft.optimized.FFTOptimized8;
+import com.fft.optimized.FFTOptimized16;
 import com.fft.optimized.FFTOptimized64;
 import com.fft.optimized.FFTOptimized128;
 import com.fft.optimized.FFTOptimized256;
@@ -32,7 +34,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * JMH benchmark: FFTBase vs dedicated optimized implementation for the
- * generalized radix-2 chain sizes (32..65536), using the real and complex
+ * dedicated sizes (8..65536), using the real and complex
  * transform entry points with inputs prepared outside the measurement.
  *
  * <pre>
@@ -47,7 +49,7 @@ import java.util.concurrent.TimeUnit;
 @Fork(value = 3, jvmArgs = {"-Xms2G", "-Xmx2G"})
 public class FFTOptimizedSizesBenchmark {
 
-    @Param({"32", "64", "128", "256", "512", "1024", "2048", "4096", "8192", "16384", "32768", "65536"})
+    @Param({"8", "16", "32", "64", "128", "256", "512", "1024", "2048", "4096", "8192", "16384", "32768", "65536"})
     private int size;
 
     private FFTBase fftBase;
@@ -59,6 +61,11 @@ public class FFTOptimizedSizesBenchmark {
     public void setup() {
         fftBase = new FFTBase();
         optimized = switch (size) {
+            // These fallback sizes allow benchmarkBase* to be measured with the
+            // same harness. Do not compare benchmarkOptimized* for these sizes.
+            case 1, 2, 4, 131072 -> new FFTBase();
+            case 8 -> new FFTOptimized8();
+            case 16 -> new FFTOptimized16();
             case 32 -> new FFTOptimized32();
             case 64 -> new FFTOptimized64();
             case 128 -> new FFTOptimized128();

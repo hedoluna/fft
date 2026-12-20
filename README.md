@@ -64,6 +64,10 @@ The December 2026 report records the numerical checks, timings by size and the J
 
 A later FFT-256 experiment measures the real-input allocation reduction and compares single- and four-thread timings. [FFT-256 experiment](docs/performance/FFT256_EXPERIMENT_2026-12-20.md)
 
+For measured allocations and retained buffers across every dedicated size, with one and four workers, see [FFT memory usage](docs/performance/FFT_MEMORY_USAGE.md).
+
+Browse archived performance datasets by date, topic or SHA-256 in the [performance evidence catalog](docs/performance/data/CATALOG.md). The catalog also reports byte-identical duplicates across collections.
+
 ## Documentation
 
 - Use the library, choose a transform size and migrate from the interleaved API. [User guide](USER_GUIDE.md)

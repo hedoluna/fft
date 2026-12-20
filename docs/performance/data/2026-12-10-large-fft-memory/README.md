@@ -1,5 +1,7 @@
 # Large FFT memory profile, December 10, 2026
 
+For a cross-size explanation of allocated versus retained memory, see [FFT memory usage](../../FFT_MEMORY_USAGE.md).
+
 The completed baseline covers FFTBase and the dedicated implementations at 8192, 32768 and 65536 points, with real and complex input and one or four workers. No production kernel changed. The benchmark now exercises both input overloads. [Benchmark source](../../../../src/test/java/com/fft/performance/FFTOptimizedSizesBenchmark.java)
 
 - [Single-worker JMH data](jmh-1-thread.json) and [four-worker JMH data](jmh-4-threads.json) contain all 24 cases, with two forks per case and GC allocation counters.

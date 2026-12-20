@@ -43,7 +43,7 @@ On Linux and macOS, use `:` as the classpath separator and paths under `$HOME/.m
 | Benchmark | Workload |
 |---|---|
 | `FFTPerformanceBenchmark` | `FFTBase` vs dedicated at 8 and 16, with and without explicit input clones |
-| `FFTOptimizedSizesBenchmark` | `FFTBase` vs dedicated for powers of two from 32 to 65536, without explicit input clones |
+| `FFTOptimizedSizesBenchmark` | `FFTBase` vs dedicated for powers of two from 8 to 65536, without explicit input clones; sizes 1, 2, 4 and 131072 may be selected for `benchmarkBase*` fallback measurements |
 | `FFTLargeSizeBenchmark` | `FFTBase` at 512, 1024, 2048 and 4096 by default, with input clones. Override with `-p size=...` |
 | `FFTBaseProfilingBenchmark` | Full transform with input cloning and isolated kernels at 32, 64, 128 and 256 |
 | `BitReversalBenchmark`, `ButterflyBenchmark`, `FFTBaseArrayCopyBenchmark` and `ArrayAllocationBenchmark` | Component-level experiments |
@@ -56,6 +56,8 @@ Keep the JDK, heap, machine load, sizes and input-cloning behavior consistent ac
 Common JMH options include `-f` for forks, `-wf` for warmup forks, `-wi` and `-w` for warmup count and duration, `-i` and `-r` for measurement count and duration, and `-foe true` to stop on errors. Use `-rf json -rff <path>` to retain results and `-h` to list options. Check the full FFT before applying a change suggested by an isolated component benchmark.
 
 For an example using alternating baseline/candidate runs, GC allocation profiling and a complex-input control, see the [FFT-256 comparison and reproduction script](../performance/FFT256_EXPERIMENT_2026-12-20.md#extended-comparison). Its measurements are specific to the recorded machine and JVM.
+
+For allocation and retained-array measurements across all dedicated sizes, including one and four workers, see [FFT memory usage](../performance/FFT_MEMORY_USAGE.md) and its [full evidence archive](../performance/data/2026-12-20-fft-memory-all/README.md).
 
 ## CI smoke check
 

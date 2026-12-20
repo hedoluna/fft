@@ -10,7 +10,9 @@
 | Check numerical accuracy and timings by transform size | [December 2026 verification](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md) |
 | Review FFT-256 real-input allocation and timing measurements | [FFT-256 experiment, December 20](docs/performance/FFT256_EXPERIMENT_2026-12-20.md) |
 | Find the raw data, audit source, logs and URL catalogue | [December 2026 evidence archive](docs/performance/data/2026-12-10-fft-validation/README.md) |
-| Compare FFT memory and latency with one or four workers | [Large FFT memory profile](docs/performance/data/2026-12-10-large-fft-memory/README.md) |
+| Search all performance evidence by path or SHA-256 and find byte-identical duplicates | [Performance data catalog](docs/performance/data/CATALOG.md) |
+| Compare allocations and retained buffers for every dedicated FFT size, with one or four workers | [FFT memory usage](docs/performance/FFT_MEMORY_USAGE.md) |
+| Inspect the original large FFT memory profile | [Large FFT memory profile, December 10](docs/performance/data/2026-12-10-large-fft-memory/README.md) |
 | Validate a changed FFT implementation | [Validation framework](docs/testing/VALIDATION_FRAMEWORK.md) |
 | Review the December 13 benchmark, launcher and profiling session | [Session notes](docs/performance/SESSION_NOTES_2026-12-13.md) |
 | See why the four-step decomposition for size 65536 was not adopted | [Four-step experiment](docs/performance/FOUR_STEP_65536_EXPERIMENT_DEC2026.md) |
