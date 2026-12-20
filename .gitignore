@@ -47,6 +47,7 @@ Thumbs.db
 
 # Logs and temp files
 *.log
+!docs/performance/data/2026-12-20-fft256/*.log
 *.tmp
 *.bak
 *.backup

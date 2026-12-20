@@ -4,6 +4,8 @@ The run covered every power of two from 1 through 131072. The factory selected a
 
 The dated evidence archive contains the raw JMH JSON, numerical audit source and output, Maven reports, console logs and referenced URLs. [Evidence inventory and SHA-256 verification](data/2026-12-10-fft-validation/README.md)
 
+These are historical December 10 measurements. The later [FFT-256 experiment](FFT256_EXPERIMENT_2026-12-20.md) evaluates a real-input allocation change separately; its timings and workload should not be substituted into the complex-transform table below.
+
 ## Numerical validation
 
 The audit compared both directions and all complex output bins with Apache Commons Math 3.6.1 using unitary normalization. The library's positive-exponent forward transform corresponds to Commons Math's inverse direction. Inputs included a shifted impulse, DC, a tone with Nyquist content, seeded random real data and seeded random complex data. The audit checked output length, input preservation, the real-input overloads and reconstruction in both orders.

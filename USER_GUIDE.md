@@ -662,6 +662,8 @@ FFTResult result = fft.transform(samples); // exactly eight samples
 
 See the per-size results for measured speed and numerical error. [FFT validation and benchmarks](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md)
 
+For a real-valued 256-sample transform, the exact `FFTOptimized256` implementation reuses its zero-imaginary input buffer; it still allocates the returned result. Subclasses retain the original fresh-array behavior. The [December 20 experiment](docs/performance/FFT256_EXPERIMENT_2026-12-20.md) reports allocation and timing measurements, including their limitations.
+
 ### Reuse Objects
 
 ```java

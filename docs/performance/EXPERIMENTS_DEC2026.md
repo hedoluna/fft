@@ -2,7 +2,7 @@
 
 Register of every performance hypothesis tested in December 2026, with the method, the result and where the code or evidence is. Read this before proposing an optimization, so that a tested idea is not repeated without a reason.
 
-Status of all the code below: test-scope only. Nothing in `src/main` changed. The prototypes are in `src/test/java/com/fft/optimized/` and are not registered with the factory.
+Experiments E1–E6 below were test-scope prototypes and did not change `src/main`. The later FFT-256 real-input optimization is described separately in [the December 20 report](FFT256_EXPERIMENT_2026-12-20.md).
 
 ## Method rules that came out of the work
 
@@ -23,6 +23,7 @@ Status of all the code below: test-scope only. Nothing in `src/main` changed. Th
 | E4 | Radix-4 for every size from 32 to 65536 | `Radix4Generic`, `CandidateBench`; A/B, then replicated | Single run 0.96–1.04. Replicated, three repeats (commit `228fe3e`): 2048 +3–4%, 8192 −1.5%. Six repeats at 1024–8192 (commit `50a20a7`): 2048 +3% in 6 of 6, 8192 −3% in 6 of 6. **All sizes, three repeats (commit `e3b58d9`)**: 2048 median 0.987 (the +3% did not reproduce), 128 +1.7%, 65536 +2.2%, 8192 median 0.912, most other sizes slower. | branch `exp/measurement-aa`, merged as a record |
 | E5 | Two `ThreadLocal.get()` calls per recursion node cost 13–16% (JFR); pass the buffers down instead | `WorkspaceRadix2` (one workspace per call), tests and A/B | Single run 0.946–1.052 across 1024–16384. Replicated, three repeats: 0.977–1.042, no consistent effect. Removing the lookups does not recover the time the profile attributed to them. | `exp/threadlocal-workspace`, commit `dcef50e`, merged as a record |
 | E6 | (Method) noise floor of the harness | A/A, same implementation against itself | Best 0.973–1.018, median 0.960–1.016 (1024–8192, three repeats) | commit `228fe3e` on `exp/measurement-aa` |
+| E7 | Reuse the zero-imaginary buffer for exact FFT-256 instances | JMH alternating baseline/candidate, real and complex, one and four threads | Real input: 6200 → 4136 B/op on the tested JVM. Timing improved in these runs, with substantial noise in the complex control. Subclasses retain fresh arrays. | [FFT-256 experiment](FFT256_EXPERIMENT_2026-12-20.md), including data and limitations |
 
 ### Profile used for E5 (not committed)
 

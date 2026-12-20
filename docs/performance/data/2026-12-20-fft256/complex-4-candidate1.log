@@ -1,0 +1,148 @@
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: -Xms2G -Xmx2G
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 500 ms each
+# Measurement: 6 iterations, 500 ms each
+# Timeout: 10 min per iteration
+# Threads: 4 threads, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.fft.performance.FFTOptimizedSizesBenchmark.benchmarkOptimized
+# Parameters: (size = 256)
+
+# Run progress: 0,00% complete, ETA 00:00:10
+# Fork: 1 of 2
+# Warmup Iteration   1: 3524,026 �(99.9%) 425,973 ns/op
+# Warmup Iteration   2: 3559,531 �(99.9%) 2335,099 ns/op
+# Warmup Iteration   3: 2780,380 �(99.9%) 593,335 ns/op
+# Warmup Iteration   4: 2989,688 �(99.9%) 991,119 ns/op
+Iteration   1: 2722,244 �(99.9%) 699,734 ns/op
+                 gc.alloc.rate:      5793,761 MB/sec
+                 gc.alloc.rate.norm: 4136,025 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            5,000 ms
+
+Iteration   2: 2845,364 �(99.9%) 526,111 ns/op
+                 gc.alloc.rate:      5542,997 MB/sec
+                 gc.alloc.rate.norm: 4136,012 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            6,000 ms
+
+Iteration   3: 3060,271 �(99.9%) 1408,730 ns/op
+                 gc.alloc.rate:      5168,317 MB/sec
+                 gc.alloc.rate.norm: 4136,012 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            7,000 ms
+
+Iteration   4: 3371,263 �(99.9%) 3703,366 ns/op
+                 gc.alloc.rate:      4770,737 MB/sec
+                 gc.alloc.rate.norm: 4136,014 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            3,000 ms
+
+Iteration   5: 3071,891 �(99.9%) 1795,450 ns/op
+                 gc.alloc.rate:      5160,982 MB/sec
+                 gc.alloc.rate.norm: 4136,012 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            3,000 ms
+
+Iteration   6: 3072,375 �(99.9%) 1820,185 ns/op
+                 gc.alloc.rate:      5148,623 MB/sec
+                 gc.alloc.rate.norm: 4136,012 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            3,000 ms
+
+
+# Run progress: 50,00% complete, ETA 00:00:05
+# Fork: 2 of 2
+# Warmup Iteration   1: 4237,919 �(99.9%) 1925,809 ns/op
+# Warmup Iteration   2: 2874,057 �(99.9%) 261,057 ns/op
+# Warmup Iteration   3: 3234,001 �(99.9%) 494,218 ns/op
+# Warmup Iteration   4: 2997,466 �(99.9%) 660,089 ns/op
+Iteration   1: 2927,231 �(99.9%) 1863,770 ns/op
+                 gc.alloc.rate:      5416,888 MB/sec
+                 gc.alloc.rate.norm: 4136,028 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            8,000 ms
+
+Iteration   2: 2718,495 �(99.9%) 562,847 ns/op
+                 gc.alloc.rate:      5800,280 MB/sec
+                 gc.alloc.rate.norm: 4136,011 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            5,000 ms
+
+Iteration   3: 3374,783 �(99.9%) 1476,209 ns/op
+                 gc.alloc.rate:      4685,599 MB/sec
+                 gc.alloc.rate.norm: 4136,014 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            6,000 ms
+
+Iteration   4: 4332,445 �(99.9%) 7903,335 ns/op
+                 gc.alloc.rate:      3840,577 MB/sec
+                 gc.alloc.rate.norm: 4136,017 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            3,000 ms
+
+Iteration   5: 4367,211 �(99.9%) 9277,137 ns/op
+                 gc.alloc.rate:      3867,283 MB/sec
+                 gc.alloc.rate.norm: 4136,017 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            1,000 ms
+
+Iteration   6: 4380,371 �(99.9%) 9008,607 ns/op
+                 gc.alloc.rate:      3826,335 MB/sec
+                 gc.alloc.rate.norm: 4136,017 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            3,000 ms
+
+
+
+Result "com.fft.performance.FFTOptimizedSizesBenchmark.benchmarkOptimized":
+  3353,662 �(99.9%) 821,696 ns/op [Average]
+  (min, avg, max) = (2718,495, 3353,662, 4380,371), stdev = 641,526
+  CI (99.9%): [2531,966, 4175,358] (assumes normal distribution)
+
+Secondary result "com.fft.performance.FFTOptimizedSizesBenchmark.benchmarkOptimized:gc.alloc.rate":
+  4918,531 �(99.9%) 937,418 MB/sec [Average]
+  (min, avg, max) = (3826,335, 4918,531, 5800,280), stdev = 731,875
+  CI (99.9%): [3981,113, 5855,950] (assumes normal distribution)
+
+Secondary result "com.fft.performance.FFTOptimizedSizesBenchmark.benchmarkOptimized:gc.alloc.rate.norm":
+  4136,016 �(99.9%) 0,007 B/op [Average]
+  (min, avg, max) = (4136,011, 4136,016, 4136,028), stdev = 0,005
+  CI (99.9%): [4136,009, 4136,023] (assumes normal distribution)
+
+Secondary result "com.fft.performance.FFTOptimizedSizesBenchmark.benchmarkOptimized:gc.count":
+  25,000 �(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (1,000, 2,083, 3,000), stdev = 0,515
+  CI (99.9%): [25,000, 25,000] (assumes normal distribution)
+
+Secondary result "com.fft.performance.FFTOptimizedSizesBenchmark.benchmarkOptimized:gc.time":
+  53,000 �(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (1,000, 4,417, 8,000), stdev = 2,065
+  CI (99.9%): [53,000, 53,000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:11
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                         (size)  Mode  Cnt     Score     Error   Units
+FFTOptimizedSizesBenchmark.benchmarkOptimized                        256  avgt   12  3353,662 � 821,696   ns/op
+FFTOptimizedSizesBenchmark.benchmarkOptimized:gc.alloc.rate          256  avgt   12  4918,531 � 937,418  MB/sec
+FFTOptimizedSizesBenchmark.benchmarkOptimized:gc.alloc.rate.norm     256  avgt   12  4136,016 �   0,007    B/op
+FFTOptimizedSizesBenchmark.benchmarkOptimized:gc.count               256  avgt   12    25,000            counts
+FFTOptimizedSizesBenchmark.benchmarkOptimized:gc.time                256  avgt   12    53,000                ms
+
+Benchmark result is saved to C:\dev\fft\docs\performance\data\2026-12-20-fft256\complex-4-candidate1.json

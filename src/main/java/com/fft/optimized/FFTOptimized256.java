@@ -7,10 +7,10 @@ import com.fft.factory.FFTImplementation;
 /**
  * Optimized FFT implementation for 256-element arrays.
  *
- * <p>This implementation decomposes the 256-point transform into two 256-point
+ * <p>This implementation decomposes the 256-point transform into two 128-point
  * transforms, reusing the optimized FFTOptimized128 path and combining the sub-results
  * with precomputed FFT256 twiddle factors. Each sub-transform applies a
- * 1/sqrt(256) scale, so the combine step applies the remaining 1/sqrt(2)
+ * 1/sqrt(128) scale, so the combine step applies the remaining 1/sqrt(2)
  * to reach the library-wide 1/sqrt(256) normalization.</p>
  */
 @FFTImplementation(
@@ -24,6 +24,8 @@ public class FFTOptimized256 implements FFT {
     private static final int SIZE = 256;
     private static final int HALF_SIZE = 128;
     private static final double COMBINE_SCALE = 1.0 / Math.sqrt(2.0);
+    // Used only by exact instances: subclasses may override transform and mutate its input.
+    private static final double[] ZERO_IMAGINARY = new double[SIZE];
 
     private static final double[] W256_COS = new double[HALF_SIZE];
     private static final double[] W256_SIN = new double[HALF_SIZE];
@@ -94,7 +96,7 @@ public class FFTOptimized256 implements FFT {
 
     @Override
     public FFTResult transform(double[] real, boolean forward) {
-        return transform(real, new double[SIZE], forward);
+        return transform(real, getClass() == FFTOptimized256.class ? ZERO_IMAGINARY : new double[SIZE], forward);
     }
 
     @Override

@@ -8,6 +8,7 @@
 | Build, test and submit a change | [Contributing](CONTRIBUTING.md) |
 | Reproduce performance measurements | [JMH guide](docs/testing/JMH_BENCHMARKING_GUIDE.md) |
 | Check numerical accuracy and timings by transform size | [December 2026 verification](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md) |
+| Review FFT-256 real-input allocation and timing measurements | [FFT-256 experiment, December 20](docs/performance/FFT256_EXPERIMENT_2026-12-20.md) |
 | Find the raw data, audit source, logs and URL catalogue | [December 2026 evidence archive](docs/performance/data/2026-12-10-fft-validation/README.md) |
 | Compare FFT memory and latency with one or four workers | [Large FFT memory profile](docs/performance/data/2026-12-10-large-fft-memory/README.md) |
 | Validate a changed FFT implementation | [Validation framework](docs/testing/VALIDATION_FRAMEWORK.md) |

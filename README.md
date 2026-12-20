@@ -62,6 +62,8 @@ With JDK 17 or later and Maven, run `mvn clean verify` for the build and quality
 
 The December 2026 report records the numerical checks, timings by size and the JMH configuration. [FFT validation and benchmarks](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md)
 
+A later FFT-256 experiment measures the real-input allocation reduction and compares single- and four-thread timings. [FFT-256 experiment](docs/performance/FFT256_EXPERIMENT_2026-12-20.md)
+
 ## Documentation
 
 - Use the library, choose a transform size and migrate from the interleaved API. [User guide](USER_GUIDE.md)

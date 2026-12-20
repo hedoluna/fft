@@ -55,6 +55,8 @@ Keep the JDK, heap, machine load, sizes and input-cloning behavior consistent ac
 
 Common JMH options include `-f` for forks, `-wf` for warmup forks, `-wi` and `-w` for warmup count and duration, `-i` and `-r` for measurement count and duration, and `-foe true` to stop on errors. Use `-rf json -rff <path>` to retain results and `-h` to list options. Check the full FFT before applying a change suggested by an isolated component benchmark.
 
+For an example using alternating baseline/candidate runs, GC allocation profiling and a complex-input control, see the [FFT-256 comparison and reproduction script](../performance/FFT256_EXPERIMENT_2026-12-20.md#extended-comparison). Its measurements are specific to the recorded machine and JVM.
+
 ## CI smoke check
 
 On Windows and Linux with Java 17, CI checks that an invalid JMH option returns a nonzero exit status. It then runs one 100 ms measurement of the 8-point optimized transform in a single fork and checks that the JSON contains the selected benchmark and a positive score. The result is uploaded as a per-platform artifact. Compare performance using a separate run with warmup and multiple measurements. [CI workflow](../../.github/workflows/ci.yml)

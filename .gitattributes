@@ -3,3 +3,7 @@
 * text=auto
 *.sh text eol=lf
 *.bat text eol=crlf
+# Preserve archived benchmark evidence byte-for-byte for SHA-256 verification.
+docs/performance/data/2026-12-20-fft256/*.json -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+docs/performance/data/2026-12-20-fft256/*.log -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+docs/performance/data/2026-12-20-fft256/*.ps1 -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

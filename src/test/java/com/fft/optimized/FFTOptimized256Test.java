@@ -80,10 +80,56 @@ class FFTOptimized256Test {
     @DisplayName("Two-arg overload should match three-arg with zero imaginary")
     void testTwoArgOverload() {
         double[][] signal = deterministicSignal();
-        FFTResult twoArg = fft.transform(signal[0], true);
-        FFTResult threeArg = fft.transform(signal[0], new double[256], true);
-        for (int i = 0; i < 256; i++) {
-            assertThat(twoArg.getRealAt(i)).isCloseTo(threeArg.getRealAt(i), within(EPSILON));
+        for (boolean forward : new boolean[]{true, false}) {
+            FFTResult twoArg = fft.transform(signal[0], forward);
+            FFTResult threeArg = fft.transform(signal[0], new double[256], forward);
+            for (int i = 0; i < 256; i++) {
+                assertThat(twoArg.getRealAt(i)).isCloseTo(threeArg.getRealAt(i), within(EPSILON));
+                assertThat(twoArg.getImaginaryAt(i)).isCloseTo(threeArg.getImaginaryAt(i), within(EPSILON));
+            }
+        }
+    }
+
+    @Test
+    void realOverloadPreservesSubclassDispatchAndFreshImaginaryInput() {
+        class MutatingSubclass extends FFTOptimized256 {
+            int calls;
+            @Override
+            public FFTResult transform(double[] real, double[] imaginary, boolean forward) {
+                assertThat(imaginary).containsOnly(0.0);
+                imaginary[0] = 123;
+                calls++;
+                return super.transform(real, imaginary, forward);
+            }
+        }
+        MutatingSubclass subclass = new MutatingSubclass();
+        subclass.transform(new double[256], true);
+        subclass.transform(new double[256], false);
+        assertThat(subclass.calls).isEqualTo(2);
+        assertThat(fft.transform(new double[256], true).getMagnitudes()).containsOnly(0.0);
+    }
+
+    @Test
+    void realOverloadIsSafeAcrossThreads() throws Exception {
+        double[] input = deterministicSignal()[0];
+        FFTResult expected = referenceFft.transform(input, true);
+        ExecutorService executor = Executors.newFixedThreadPool(4);
+        try {
+            List<Future<?>> futures = new ArrayList<>();
+            for (int t = 0; t < 4; t++) {
+                futures.add(executor.submit(() -> {
+                    for (int iteration = 0; iteration < 50; iteration++) {
+                        FFTResult result = fft.transform(input, true);
+                        for (int i = 0; i < 256; i++) {
+                            assertThat(result.getRealAt(i)).isCloseTo(expected.getRealAt(i), within(EPSILON));
+                            assertThat(result.getImaginaryAt(i)).isCloseTo(expected.getImaginaryAt(i), within(EPSILON));
+                        }
+                    }
+                }));
+            }
+            for (Future<?> future : futures) future.get();
+        } finally {
+            executor.shutdownNow();
         }
     }
 
