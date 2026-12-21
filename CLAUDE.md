@@ -28,7 +28,7 @@ mvn clean compile test                       # full build + unit tests (run befo
 mvn test -Dtest=FFTBaseTest                  # one class
 mvn test -Dtest=FFTBaseTest#testForwardInverseCycle   # one method
 mvn test -Dtest="*Optimized*Test"            # pattern
-mvn verify                                   # unit + integration tests + JaCoCo gate
+mvn verify                                   # unit + integration tests + JaCoCo + SpotBugs gates
 mvn clean test                               # coverage report: target/site/jacoco/index.html
 mvn package
 ```
@@ -81,7 +81,7 @@ Packages:
 Factory selection:
 1. Implementations are annotated `@FFTImplementation(size=X, priority=Y, characteristics={...})`.
 2. `FFTImplementationDiscovery` scans `com.fft.optimized`, `com.fft.experimental`, `com.fft.custom` at startup.
-3. `DefaultFFTFactory` picks the highest-priority implementation for the size. For positive powers of two without a registered implementation it falls back to `FFTBase`.
+3. `DefaultFFTFactory` caches the highest-priority supplier per size in `bestSuppliers` for O(1) lookup (invalidated on register/unregister). For positive powers of two without a registered implementation it falls back to `FFTBase`.
 
 Design invariants:
 - `FFTResult` is immutable and thread-safe.
@@ -90,13 +90,15 @@ Design invariants:
 
 ## Testing and quality gates
 
-- Unit tests: `src/test/java/**/*Test.java`. Surefire excludes `*IntegrationTest.java`; Failsafe runs them in `mvn verify`.
+- Test suite is 100% JUnit 5 (`junit:4.13.2` and `junit-vintage-engine` removed).
+- Unit tests: `src/test/java/**/*Test.java`. Surefire excludes `*IntegrationTest.java`; Failsafe runs them in `mvn verify` (`FFTFactoryIntegrationTest`, `FFTPipelineIntegrationTest`).
+- E2E tests: `EndToEndAudioProcessingTest`, `EndToEndSignalFilteringTest`. Resilience tests: `FFTResilienceTest`.
 - JaCoCo gate at `verify`: at least 90% line and 80% branch coverage. The demo package is excluded. Last measured (14 Dec 2026, `mvn clean verify`): line 92.6%, branch 83.5%, on library code.
 - All tests must pass for the build to succeed.
 - Property-based tests check Parseval's theorem and energy conservation.
 - Known skipped test: `PerformanceRegressionTest$TwiddleCachePerformance` (too host-dependent).
-- Timing tests use best-of-batches (`bestNanosPerOp`) to stay stable under host load.
-- SpotBugs is disabled in `pom.xml` (`<skip>true</skip>`, Java 17 bytecode incompatibility). Run it by hand with `mvn spotbugs:spotbugs`, not `spotbugs:check`.
+- Timing tests use best-of-batches (`bestNanosPerOp`) to stay stable under host load (`PerformanceRegressionTest`, `FactoryAndRealPathPerformanceTest`).
+- SpotBugs `4.8.6.1` runs automatically in `mvn verify` (`spotbugs:check`, configured with `spotbugs-exclude.xml`, 0 bugs / 0 errors).
 - CI (`.github/workflows/ci.yml`) runs `mvn -B clean verify` on a Java 17 and 21 matrix, plus Codecov upload. `dependency-check.yml` runs weekly. `javadoc.yml` publishes on `main`.
 
 Diagnosing failures:

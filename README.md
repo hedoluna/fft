@@ -58,15 +58,9 @@ Input length must be a positive power of two; use `FFTUtils.zeroPadToPowerOfTwo`
 
 ## Build and verification
 
-With JDK 17 or later and Maven, run `mvn clean verify` for the build and quality checks.
+With JDK 17 or later and Maven, run `mvn clean verify` to run unit tests (JUnit 5), Failsafe integration tests, JaCoCo coverage checks, and SpotBugs static analysis. `com.google.code.gson` is marked `<optional>true</optional>` and is only required when running the demos in `com.fft.demo`.
 
-The December 2026 report records the numerical checks, timings by size and the JMH configuration. [FFT validation and benchmarks](docs/performance/FFT_VALIDATION_AND_BENCHMARKS_DEC2026.md)
-
-A later FFT-256 experiment measures the real-input allocation reduction and compares single- and four-thread timings. [FFT-256 experiment](docs/performance/FFT256_EXPERIMENT_2026-12-20.md)
-
-For measured allocations and retained buffers across every dedicated size, with one and four workers, see [FFT memory usage](docs/performance/FFT_MEMORY_USAGE.md).
-
-Browse archived performance datasets by date, topic or SHA-256 in the [performance evidence catalog](docs/performance/data/CATALOG.md). The catalog also reports byte-identical duplicates across collections.
+All 14 dedicated sizes (`8`–`65536`) reuse a private `ZERO_IMAGINARY` buffer for exact-class real-input transforms, reducing allocation by ~33% (up to −524 KB/op at size 65536). See the [performance experiments register](docs/performance/EXPERIMENTS_DEC2026.md), [FFT memory usage](docs/performance/FFT_MEMORY_USAGE.md), and the [performance evidence catalog](docs/performance/data/CATALOG.md).
 
 ## Documentation
 
