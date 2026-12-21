@@ -1,5 +1,7 @@
 package com.fft.utils;
 
+import java.util.Locale;
+
 /**
  * Frequency and pitch conversion utilities for audio processing.
  * Centralizes all frequency-related conversions:
@@ -173,7 +175,7 @@ public final class FrequencyUtils {
         try {
             // Parse note name: extract note and octave
             // Format: "[Note][Accidental][Octave]" where Note is 1 char, Accidental is 0-1 chars
-            noteName = noteName.toUpperCase();
+            noteName = noteName.toUpperCase(Locale.ROOT);
 
             // Extract note character (first char)
             char noteChar = noteName.charAt(0);

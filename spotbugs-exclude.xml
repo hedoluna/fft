@@ -3,4 +3,26 @@
     <Match>
         <Package name="com.fft.demo" />
     </Match>
+    <!-- Defensive constructor validation throws IllegalArgumentException; making these
+         classes final would be a breaking public API change. -->
+    <Match>
+        <Class name="com.fft.core.FFTResult" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <Match>
+        <Class name="com.fft.factory.DefaultFFTFactory" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+    <!-- Public constant array kept for backwards compatibility with existing callers. -->
+    <Match>
+        <Class name="com.fft.utils.AudioConstants" />
+        <Field name="NOTE_NAMES" />
+        <Bug pattern="MS_MUTABLE_ARRAY" />
+    </Match>
+    <!-- Defensive catch-all around reflective URL/filesystem package scanning. -->
+    <Match>
+        <Class name="com.fft.factory.FFTImplementationDiscovery" />
+        <Method name="scanFileSystemPackage" />
+        <Bug pattern="REC_CATCH_EXCEPTION" />
+    </Match>
 </FindBugsFilter>

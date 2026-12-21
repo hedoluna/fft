@@ -54,11 +54,12 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- JSON Processing -->
+        <!-- JSON Processing (used only by com.fft.demo) -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.10.1</version>
+            <optional>true</optional>
         </dependency>
 
         <!-- Test Dependencies -->
@@ -252,8 +253,6 @@
             </plugin>
             
             <!-- SpotBugs Plugin for Static Analysis -->
-            <!-- Note: Disabled automatic execution due to Java 17 bytecode incompatibility -->
-            <!-- Run manually with: mvn spotbugs:spotbugs -->
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
@@ -263,10 +262,7 @@
                     <threshold>Low</threshold>
                     <xmlOutput>true</xmlOutput>
                     <excludeFilterFile>spotbugs-exclude.xml</excludeFilterFile>
-                    <skip>true</skip> <!-- Disabled due to Java 17 bytecode incompatibility -->
                 </configuration>
-                <!-- Executions commented out - manual run only -->
-                <!--
                 <executions>
                     <execution>
                         <goals>
@@ -274,7 +270,6 @@
                         </goals>
                     </execution>
                 </executions>
-                -->
             </plugin>
             
             

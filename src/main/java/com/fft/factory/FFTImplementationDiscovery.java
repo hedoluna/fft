@@ -394,7 +394,7 @@ public class FFTImplementationDiscovery {
                 report.append(String.format("%nSize %d:%n", size));
 
                 for (DiscoveredImplementation impl : entry.getValue()) {
-                    report.append(String.format("  - %s (priority: %d, auto-register: %s)\n",
+                    report.append(String.format("  - %s (priority: %d, auto-register: %s)%n",
                             impl.getDescription(),
                             impl.getPriority(),
                             impl.isAutoRegister()));

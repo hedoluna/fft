@@ -4,6 +4,7 @@ import com.fft.core.FFT;
 import com.fft.core.FFTResult;
 import com.fft.factory.DefaultFFTFactory;
 import com.fft.factory.FFTFactory;
+import java.util.Locale;
 
 /**
  * FFT Utility Class - Comprehensive helper methods and automatic implementation selection.
@@ -181,7 +182,7 @@ public class FFTUtils {
         }
         double[] signal = new double[size];
         
-        switch (type.toLowerCase()) {
+        switch (type.toLowerCase(Locale.ROOT)) {
             case "impulse":
                 if (size > 0) signal[0] = 1.0;
                 break;
