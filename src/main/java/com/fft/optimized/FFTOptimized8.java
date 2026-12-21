@@ -32,6 +32,8 @@ import com.fft.factory.FFTImplementation;
 public class FFTOptimized8 implements FFT {
 
     private static final int SIZE = 8;
+    // Used only by exact instances: subclasses may override transform and mutate its input.
+    private static final double[] ZERO_IMAGINARY = new double[SIZE];
 
     // Precomputed constants for normalization
     private static final double NORM_FACTOR = 1.0 / Math.sqrt(8.0);  // 1/√8 ≈ 0.353553
@@ -156,7 +158,7 @@ public class FFTOptimized8 implements FFT {
 
     @Override
     public FFTResult transform(double[] real, boolean forward) {
-        return transform(real, new double[SIZE], forward);
+        return transform(real, getClass() == FFTOptimized8.class ? ZERO_IMAGINARY : new double[SIZE], forward);
     }
 
     @Override

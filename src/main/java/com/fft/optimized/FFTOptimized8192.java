@@ -24,6 +24,8 @@ public class FFTOptimized8192 implements FFT {
     private static final int SIZE = 8192;
     private static final int HALF_SIZE = 4096;
     private static final double COMBINE_SCALE = 1.0 / Math.sqrt(2.0);
+    // Used only by exact instances: subclasses may override transform and mutate its input.
+    private static final double[] ZERO_IMAGINARY = new double[SIZE];
 
     private static final double[] W8192_COS = new double[HALF_SIZE];
     private static final double[] W8192_SIN = new double[HALF_SIZE];
@@ -94,7 +96,7 @@ public class FFTOptimized8192 implements FFT {
 
     @Override
     public FFTResult transform(double[] real, boolean forward) {
-        return transform(real, new double[SIZE], forward);
+        return transform(real, getClass() == FFTOptimized8192.class ? ZERO_IMAGINARY : new double[SIZE], forward);
     }
 
     @Override

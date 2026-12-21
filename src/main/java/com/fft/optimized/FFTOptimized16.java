@@ -22,6 +22,8 @@ public class FFTOptimized16 implements FFT {
     private static final int SIZE = 16;
     private static final int HALF_SIZE = 8;
     private static final double COMBINE_SCALE = 1.0 / Math.sqrt(2.0);
+    // Used only by exact instances: subclasses may override transform and mutate its input.
+    private static final double[] ZERO_IMAGINARY = new double[SIZE];
 
     private static final double[] W16_COS = {
         1.0,
@@ -103,7 +105,7 @@ public FFTResult transform(double[] real, double[] imaginary, boolean forward) {
 
     @Override
     public FFTResult transform(double[] real, boolean forward) {
-        return transform(real, new double[SIZE], forward);
+        return transform(real, getClass() == FFTOptimized16.class ? ZERO_IMAGINARY : new double[SIZE], forward);
     }
 
     @Override

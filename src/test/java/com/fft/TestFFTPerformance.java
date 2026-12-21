@@ -3,7 +3,7 @@ package com.fft;
 import com.fft.core.FFT;
 import com.fft.core.FFTBase;
 import com.fft.factory.DefaultFFTFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays; // Required for Arrays.asList
 import java.util.List;

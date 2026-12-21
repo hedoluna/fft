@@ -60,6 +60,7 @@ public class DefaultFFTFactory implements FFTFactory {
     }
 
     private final Map<Integer, List<ImplementationEntry>> implementations = new ConcurrentHashMap<>();
+    private final Map<Integer, Supplier<FFT>> bestSuppliers = new ConcurrentHashMap<>();
     private final Set<String> registeredKeys = ConcurrentHashMap.newKeySet();
 
     /**
@@ -106,16 +107,9 @@ public class DefaultFFTFactory implements FFTFactory {
             throw new IllegalArgumentException("Array length must be a power of 2, got: " + size);
         }
 
-        List<ImplementationEntry> entries = implementations.get(size);
-        if (entries != null && !entries.isEmpty()) {
-            // Return the highest priority implementation
-            ImplementationEntry best = entries.stream()
-                    .max(Comparator.comparingInt(e -> e.priority))
-                    .orElse(null);
-
-            if (best != null) {
-                return best.supplier.get();
-            }
+        Supplier<FFT> best = bestSuppliers.get(size);
+        if (best != null) {
+            return best.get();
         }
 
         // Fallback to generic implementation
@@ -200,11 +194,12 @@ public class DefaultFFTFactory implements FFTFactory {
     }
 
     private void addEntry(int size, Supplier<FFT> implementation, int priority) {
-        implementations.computeIfAbsent(size, k -> new CopyOnWriteArrayList<>())
-                .add(new ImplementationEntry(implementation, priority));
+        List<ImplementationEntry> entries = implementations.computeIfAbsent(size, k -> new CopyOnWriteArrayList<>());
+        entries.add(new ImplementationEntry(implementation, priority));
 
         // Sort by priority (highest first) - CopyOnWriteArrayList makes a fresh copy on sort
-        implementations.get(size).sort((a, b) -> Integer.compare(b.priority, a.priority));
+        entries.sort((a, b) -> Integer.compare(b.priority, a.priority));
+        bestSuppliers.put(size, entries.get(0).supplier);
     }
 
     @Override
@@ -231,6 +226,7 @@ public class DefaultFFTFactory implements FFTFactory {
     @Override
     public synchronized boolean unregisterImplementations(int size) {
         registeredKeys.removeIf(k -> k.startsWith(size + "::"));
+        bestSuppliers.remove(size);
         return implementations.remove(size) != null;
     }
 

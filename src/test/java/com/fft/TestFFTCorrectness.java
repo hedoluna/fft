@@ -4,15 +4,14 @@ import com.fft.core.FFT;
 import com.fft.core.FFTBase;
 import com.fft.core.FFTResult;
 import com.fft.factory.DefaultFFTFactory;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
-import org.junit.runners.Parameterized.Parameters;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -20,26 +19,13 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 
-@RunWith(Parameterized.class)
 public class TestFFTCorrectness {
 
     private static final double DELTA = 1e-9; // Tolerance for float comparisons
     private static final double LOOSER_DELTA = 1e-6; // Looser tolerance for more complex ops
 
     private static DefaultFFTFactory factory = new DefaultFFTFactory();
-    private final int size;
-    private final FFT fftUnderTest;
-    private final FFT referenceFFT;
-    private final String fftName;
 
-    public TestFFTCorrectness(int size, String fftName, FFT fftUnderTest, FFT referenceFFT) {
-        this.size = size;
-        this.fftName = fftName;
-        this.fftUnderTest = fftUnderTest;
-        this.referenceFFT = referenceFFT;
-    }
-
-    @Parameters(name = "{index}: size={0}, fft={1}")
     public static Collection<Object[]> data() {
         List<Object[]> params = new ArrayList<>();
         int[] optimizedSizes = {8, 16, 32, 64}; // Sizes with specific FFTOptimizedN classes
@@ -108,15 +94,16 @@ public class TestFFTCorrectness {
     }
 
     private void assertFFTResultsClose(String message, FFTResult expected, FFTResult actual, double currentDelta) {
-        assertEquals(message + ": Size mismatch", expected.size(), actual.size());
-        assertArrayEquals(message + ": Real parts differ", expected.getRealParts(), actual.getRealParts(), currentDelta);
-        assertArrayEquals(message + ": Imaginary parts differ", expected.getImaginaryParts(), actual.getImaginaryParts(), currentDelta);
+        assertEquals(expected.size(), actual.size(), message + ": Size mismatch");
+        assertArrayEquals(expected.getRealParts(), actual.getRealParts(), currentDelta, message + ": Real parts differ");
+        assertArrayEquals(expected.getImaginaryParts(), actual.getImaginaryParts(), currentDelta, message + ": Imaginary parts differ");
     }
 
     // --- Parameterized Test Cases ---
 
-    @Test
-    public void testImpulseSignal() {
+    @ParameterizedTest(name = "{index}: size={0}, fft={1}")
+    @MethodSource("data")
+    public void testImpulseSignal(int size, String fftName, FFT fftUnderTest, FFT referenceFFT) {
         if (size == 0) return; // Skip for size 0 if it could occur
         double[] real = generateImpulse(size, size / 4); // Impulse at N/4
         double[] imag = new double[size];
@@ -156,8 +143,9 @@ public class TestFFTCorrectness {
         assertFFTResultsClose(fftName + " Impulse N=" + size, expectedResult, actualResult, LOOSER_DELTA);
     }
 
-    @Test
-    public void testDCSignal() {
+    @ParameterizedTest(name = "{index}: size={0}, fft={1}")
+    @MethodSource("data")
+    public void testDCSignal(int size, String fftName, FFT fftUnderTest, FFT referenceFFT) {
         if (size == 0) return;
         double[] real = generateDCSignal(size, 1.0);
         double[] imag = new double[size];
@@ -167,8 +155,9 @@ public class TestFFTCorrectness {
         assertFFTResultsClose(fftName + " DC N=" + size, expectedResult, actualResult, DELTA);
     }
 
-    @Test
-    public void testSingleSinusoid() {
+    @ParameterizedTest(name = "{index}: size={0}, fft={1}")
+    @MethodSource("data")
+    public void testSingleSinusoid(int size, String fftName, FFT fftUnderTest, FFT referenceFFT) {
         if (size == 0) return;
         double[] real = generateSinusoid(size, size / 8.0, size, 1.0); // Freq = N/8 Hz, so k=N/8 bin
         double[] imag = new double[size];
@@ -178,8 +167,9 @@ public class TestFFTCorrectness {
         assertFFTResultsClose(fftName + " SingleSinusoid N=" + size, expectedResult, actualResult, LOOSER_DELTA);
     }
 
-    @Test
-    public void testMultipleSinusoids() {
+    @ParameterizedTest(name = "{index}: size={0}, fft={1}")
+    @MethodSource("data")
+    public void testMultipleSinusoids(int size, String fftName, FFT fftUnderTest, FFT referenceFFT) {
         if (size == 0) return;
         double[] real = generateMultipleSinusoids(size, size, 1.0);
         double[] imag = new double[size];
@@ -189,8 +179,9 @@ public class TestFFTCorrectness {
         assertFFTResultsClose(fftName + " MultiSinusoid N=" + size, expectedResult, actualResult, LOOSER_DELTA);
     }
 
-    @Test
-    public void testRandomSignal() {
+    @ParameterizedTest(name = "{index}: size={0}, fft={1}")
+    @MethodSource("data")
+    public void testRandomSignal(int size, String fftName, FFT fftUnderTest, FFT referenceFFT) {
         if (size == 0) return;
         double[] real = generateRandomSignal(size, (long)size * 10 + 1);
         double[] imag = generateRandomSignal(size, (long)size * 10 + 2);
@@ -200,8 +191,9 @@ public class TestFFTCorrectness {
         assertFFTResultsClose(fftName + " Random N=" + size, expectedResult, actualResult, LOOSER_DELTA);
     }
 
-    @Test
-    public void testReconstruction() {
+    @ParameterizedTest(name = "{index}: size={0}, fft={1}")
+    @MethodSource("data")
+    public void testReconstruction(int size, String fftName, FFT fftUnderTest, FFT referenceFFT) {
         if (size == 0) return;
         double[] originalReal = generateRandomSignal(size, (long)size * 20 + 1);
         double[] originalImag = generateRandomSignal(size, (long)size * 20 + 2);
@@ -209,8 +201,8 @@ public class TestFFTCorrectness {
         FFTResult forwardResult = fftUnderTest.transform(originalReal, originalImag, true);
         FFTResult reconstructedResult = fftUnderTest.transform(forwardResult.getRealParts(), forwardResult.getImaginaryParts(), false);
 
-        assertArrayEquals(fftName + " Reconstruction N=" + size + " Real", originalReal, reconstructedResult.getRealParts(), LOOSER_DELTA);
-        assertArrayEquals(fftName + " Reconstruction N=" + size + " Imag", originalImag, reconstructedResult.getImaginaryParts(), LOOSER_DELTA);
+        assertArrayEquals(originalReal, reconstructedResult.getRealParts(), LOOSER_DELTA, fftName + " Reconstruction N=" + size + " Real");
+        assertArrayEquals(originalImag, reconstructedResult.getImaginaryParts(), LOOSER_DELTA, fftName + " Reconstruction N=" + size + " Imag");
     }
 
 
@@ -232,8 +224,8 @@ public class TestFFTCorrectness {
             fail("FFTBase should throw for non-power-of-2 size N=96");
         } catch (IllegalArgumentException e) {
             String expectedMessage = "Array length must be a power of 2";
-            assertTrue("Unexpected error message from FFTBase for N=96: " + e.getMessage(),
-                    e.getMessage().startsWith(expectedMessage));
+            assertTrue(e.getMessage().startsWith(expectedMessage),
+                    "Unexpected error message from FFTBase for N=96: " + e.getMessage());
         }
     }
 }
