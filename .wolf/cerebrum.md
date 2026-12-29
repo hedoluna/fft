@@ -60,7 +60,7 @@ For the current FFT size and sign conventions, see [FFT.java](../src/main/java/c
 - **Silence in YIN yields cmnd=NaN** (0/0) which findBestTau rejects (NaN < min is false) -> unvoiced result; do not add a runningSum==0 guard that changes this.
 - [2026-12] Full session reconstruction + lessons: docs/implementation/SESSION_RECONSTRUCTION_DEC2026.md — read it before optimization/CI/coverage work.
 - [2026-12] Toolchain on this machine: C:\dev\tools\mvn.bat wraps Temurin 17 + Maven 3.9.16 (not on PATH). Bash prefix binary is rtk, not tk.
-- [2026-12] GitHub workflows are disabled_manually (bug-025): no remote CI exists; mvn verify locally is the only gate. Never claim CI green from the badge — check workflow state via API.
+- [2026-12] CI (`CI Build and Test`) was re-enabled on 29 Dec 2026 after being disabled_manually (bug-025). It runs on push and pull request only, with no manual trigger. Do not claim CI green from the badge: check the run of the commit.
 - [2026-12] JaCoCo excludes must live at plugin level (agent+report+check same list); demos excluded, LINE>=0.90 BRANCH>=0.80 measured honestly.
 - [2026-12] Timing tests: best-of-batches only, never single-shot nanoTime comparisons (structurally flaky).
 - [2026-12] Optimized FFT chain 8..65536: each size = 2×previous + twiddle combine via transformToInterleaved; coped pattern/template files FFTOptimized4096(+Test); grep output for leftover literals (fftoptimized64 characteristic bug).

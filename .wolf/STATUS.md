@@ -43,7 +43,7 @@ Full record, with who asked what and what did not work: [session notes, December
 
 - Benchmark warmup policy, decided 14 Dec 2026: every new measurement of optimized code uses at least 10,000 warmup iterations, as `CLAUDE.md` requires. The 10 Dec report keeps its original protocol (2 warmup, 200 ms) as a historical record and is not re-run. Any comparison that uses the old protocol must say so.
 - The 8192 dedicated kernel is the largest remaining cost among the dedicated sizes. The leaf-stride, radix-4 and buffer-passing hypotheses were not supported. A hardware-counter profile can test whether the combine passes are memory-bound. Use the local A/A spread when evaluating candidate gains.
-- GitHub reported `CI Build and Test` as `disabled_manually` on 15 Dec 2026. `Dependency Security Check` is active. The Java workflow needs an owner decision before it is re-enabled.
+- GitHub reported `CI Build and Test` as `disabled_manually` on 15 Dec 2026. The owner had it re-enabled on 29 Dec 2026: [run on `339a411`](https://github.com/hedoluna/fft/actions/runs/52629672601) passed on Java 17 and 21 and both JMH runner jobs.
 
 ## Tooling
 
