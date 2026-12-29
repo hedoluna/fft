@@ -73,6 +73,11 @@ For the current FFT size and sign conventions, see [FFT.java](../src/main/java/c
 - Use call when invoking mvn.cmd from a Windows batch file. Check if errorlevel 1 at runtime inside parenthesized blocks, assign classpath variables before percent expansion of those blocks, and escape literal CMD redirection characters in messages.
 - This Windows session ran Maven directly from C:/dev/tools/apache-maven-3.9.16/bin/mvn.cmd in PowerShell. Offline clean verification on Java 17 passed, including JaCoCo.
 
+## Learnings (December 29)
+- JDK 17 is now at `C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot` (older noted path is gone).
+- Parallel JMH cases need long warmup (`-wi 10 -w 1s`); with 1.5 s they were still speeding up during measurement.
+- `mvn clean` deletes JMH JSON in `target/`: copy results out before verifying.
+
 ## Learnings from the December 13 session (benchmarks, launchers, profiling)
 
 - Anchor JMH regexes with `$`. An unanchored `benchmarkFFT8_Optimized` also selects `benchmarkFFT8_Optimized_WithInputClone`, which gave a wrong first warmup comparison. Details: buglog bug-039.

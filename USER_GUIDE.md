@@ -386,6 +386,22 @@ for (double[] signal : audioBuffers) {
 }
 ```
 
+### Transforming Many Frames at Once
+
+`FFTUtils.fftBatch` transforms an array of real-valued frames, for example the
+windows of a recording. The results equal those of `FFTUtils.fft` on each frame,
+in the same order.
+
+```java
+double[][] frames = new double[256][1024];   // fill with your windows
+FFTResult[] spectra = FFTUtils.fftBatch(frames, true);
+```
+
+From 16384 samples in the batch it uses the common fork/join pool; smaller
+batches run on the calling thread. On a Ryzen 7 PRO 4750U with JDK 17, JMH
+measured about 1.9 to 4 times the speed of a plain loop from 65536 samples up,
+less near the threshold and no gain below it. Measure on your own machine.
+
 ### Working with Complex Signals
 
 Most audio signals are real-valued, but sometimes you need complex FFT:

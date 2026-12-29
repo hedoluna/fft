@@ -2,6 +2,10 @@
 
 Maintenance state as of December 14, 2026. Start with the [documentation index](../DOCUMENTATION_INDEX.md) for user and contributor guides.
 
+## Done on December 29
+
+- `FFTUtils.fftBatch` with test `FFTUtilsBatchTest` and JMH `FFTBatchBenchmark`; `USER_GUIDE.md` section. `mvn clean verify` passed (JDK 17, offline). Parallel from 16384 samples. The raw JMH JSON was lost to `mvn clean`; rerun before archiving numbers.
+
 ## Done on December 14
 
 - Documentation of the December 13 and 14 sessions merged into `main` as PR #69 (merge commit `f4aafa7`). Its branches were deleted, local and remote.

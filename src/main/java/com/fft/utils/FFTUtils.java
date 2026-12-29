@@ -5,6 +5,7 @@ import com.fft.core.FFTResult;
 import com.fft.factory.DefaultFFTFactory;
 import com.fft.factory.FFTFactory;
 import java.util.Locale;
+import java.util.stream.IntStream;
 
 /**
  * FFT Utility Class - Comprehensive helper methods and automatic implementation selection.
@@ -129,6 +130,49 @@ public class FFTUtils {
         return fft(inputReal, true);
     }
     
+    /**
+     * Samples in a batch from which {@link #fftBatch(double[][], boolean)} uses
+     * the common fork/join pool. Below it, handing work to other threads tends
+     * to cost more than it saves.
+     */
+    static final int PARALLEL_BATCH_SAMPLES = 1 << 14;
+
+    /**
+     * Transforms many real-valued frames, for example the windows of a signal.
+     *
+     * <p>Results are identical to calling {@link #fft(double[], boolean)} on each
+     * frame and keep the order of the input. Large batches are spread over the
+     * common fork/join pool; small ones run on the calling thread.</p>
+     *
+     * @param frames real-valued frames, each with a power-of-two length
+     * @param forward true for forward transform, false for inverse
+     * @return one result per frame
+     * @throws IllegalArgumentException if the batch or a frame is null, or a
+     *         length is not a positive power of two; nothing is transformed then
+     */
+    public static FFTResult[] fftBatch(double[][] frames, boolean forward) {
+        if (frames == null) {
+            throw new IllegalArgumentException("Frames must not be null");
+        }
+        long samples = 0;
+        for (double[] frame : frames) {
+            if (frame == null || !isPowerOfTwo(frame.length)) {
+                throw new IllegalArgumentException("Every frame must have a power of 2 length");
+            }
+            samples += frame.length;
+        }
+
+        IntStream indices = IntStream.range(0, frames.length);
+        if (runsInParallel(frames.length, samples)) {
+            indices = indices.parallel();
+        }
+        return indices.mapToObj(i -> fft(frames[i], forward)).toArray(FFTResult[]::new);
+    }
+
+    static boolean runsInParallel(int frames, long samples) {
+        return frames > 1 && samples >= PARALLEL_BATCH_SAMPLES;
+    }
+
     /**
      * Generates a sum of sinusoids.
      *
